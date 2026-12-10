@@ -1,0 +1,695 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.7
+//  \   \         Application : sch2hdl
+//  /   /         Filename : easydabv2_8192.vf
+// /___/   /\     Timestamp : 02/05/2016 17:02:07
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/convolution_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/framemux_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/map_interleave_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/timeinterleave_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/puncturing_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/eti_parser_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/prbs_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/dqpsk_modulator_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/deinterleave_samples_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/pre_ifft_reord_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/ipcore_dir -intstyle ise -family spartan6 -verilog /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/easydabv2_8192.vf -w /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/easydabv2_8192.sch
+//Design Name: easydabv2_8192
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 100 ps / 10 ps
+
+module FJKC_HXILINX_easydabv2_8192(Q, C, CLR, J, K);
+   
+   output             Q;
+
+   input 	      C;	
+   input 	      CLR;	
+   input              J;
+   input              K;
+   
+   parameter INIT = 1'b0;
+   reg                Q = INIT;
+
+
+   always @(posedge C or posedge CLR)
+     begin
+	if (CLR)
+	  Q <= 1'b0;
+	else
+        begin
+           if(!J)
+           begin
+              if(K)
+              Q <= 1'b0;
+           end
+           else
+           begin
+              if(!K)
+              Q <= 1'b1;
+              else 
+              Q <= !Q;
+           end
+        end
+     end
+   
+endmodule
+`timescale 1ns / 1ps
+
+module timeinterleave_wrapper_MUSER_easydabv2_8192(aclk, 
+                                                   aresetn, 
+                                                   m_axis_tready, 
+                                                   s_axis_tdata, 
+                                                   s_axis_tlast, 
+                                                   s_axis_tvalid, 
+                                                   m_axis_tdata, 
+                                                   m_axis_tlast, 
+                                                   m_axis_tvalid, 
+                                                   sram_addr, 
+                                                   sram_noe, 
+                                                   sram_nwe, 
+                                                   s_axis_tready, 
+                                                   sram_databus_io);
+
+    input aclk;
+    input aresetn;
+    input m_axis_tready;
+    input [7:0] s_axis_tdata;
+    input [0:0] s_axis_tlast;
+    input s_axis_tvalid;
+   output [7:0] m_axis_tdata;
+   output m_axis_tlast;
+   output m_axis_tvalid;
+   output [16:0] sram_addr;
+   output sram_noe;
+   output sram_nwe;
+   output s_axis_tready;
+    inout [7:0] sram_databus_io;
+   
+   wire [7:0] sram_databus_i;
+   wire [7:0] sram_databus_o;
+   wire XLXN_57;
+   
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_2 (.I(sram_databus_o[7]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[7]), 
+                 .IO(sram_databus_io[7]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_3 (.I(sram_databus_o[6]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[6]), 
+                 .IO(sram_databus_io[6]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_4 (.I(sram_databus_o[5]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[5]), 
+                 .IO(sram_databus_io[5]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_5 (.I(sram_databus_o[4]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[4]), 
+                 .IO(sram_databus_io[4]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_6 (.I(sram_databus_o[3]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[3]), 
+                 .IO(sram_databus_io[3]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_7 (.I(sram_databus_o[2]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[2]), 
+                 .IO(sram_databus_io[2]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_8 (.I(sram_databus_o[1]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[1]), 
+                 .IO(sram_databus_io[1]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_9 (.I(sram_databus_o[0]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[0]), 
+                 .IO(sram_databus_io[0]));
+   timeinterleave_top  XLXI_10 (.aclk(aclk), 
+                               .aresetn(aresetn), 
+                               .M_AXIS_TREADY(m_axis_tready), 
+                               .sram_databus_V_i(sram_databus_i[7:0]), 
+                               .S_AXIS_TDATA(s_axis_tdata[7:0]), 
+                               .S_AXIS_TLAST(s_axis_tlast[0]), 
+                               .S_AXIS_TVALID(s_axis_tvalid), 
+                               .M_AXIS_TDATA(m_axis_tdata[7:0]), 
+                               .M_AXIS_TLAST(m_axis_tlast), 
+                               .M_AXIS_TVALID(m_axis_tvalid), 
+                               .sram_addr_V(sram_addr[16:0]), 
+                               .sram_databus_t(XLXN_57), 
+                               .sram_databus_V_o(sram_databus_o[7:0]), 
+                               .sram_noe(sram_noe), 
+                               .sram_nwe(sram_nwe), 
+                               .S_AXIS_TREADY(s_axis_tready));
+endmodule
+`timescale 1ns / 1ps
+
+module dab_preparator_MUSER_easydabv2_8192(aclk, 
+                                           aresetn, 
+                                           in_tdata, 
+                                           in_tvalid, 
+                                           out_tready, 
+                                           aresetn_out, 
+                                           fft_overflow_err, 
+                                           in_tready, 
+                                           out_tdata, 
+                                           out_tvalid, 
+                                           sram_addr, 
+                                           sram_noe, 
+                                           sram_nwe, 
+                                           sram_databus);
+
+    input aclk;
+    input aresetn;
+    input [7:0] in_tdata;
+    input in_tvalid;
+    input out_tready;
+   output aresetn_out;
+   output fft_overflow_err;
+   output in_tready;
+   output [15:0] out_tdata;
+   output out_tvalid;
+   output [16:0] sram_addr;
+   output sram_noe;
+   output sram_nwe;
+    inout [7:0] sram_databus;
+   
+   wire [31:0] eti_parser_addr;
+   wire [31:0] puncturing_addr_bus;
+   wire XLXN_551;
+   wire XLXN_552;
+   wire XLXN_554;
+   wire XLXN_555;
+   wire [31:0] XLXN_557;
+   wire [0:0] XLXN_558;
+   wire [0:0] XLXN_567;
+   wire [0:0] XLXN_568;
+   wire [7:0] XLXN_569;
+   wire XLXN_570;
+   wire XLXN_585;
+   wire [7:0] XLXN_586;
+   wire [0:0] XLXN_587;
+   wire XLXN_604;
+   wire [0:0] XLXN_605;
+   wire [7:0] XLXN_608;
+   wire [7:0] XLXN_609;
+   wire [7:0] XLXN_610;
+   wire [0:0] XLXN_611;
+   wire XLXN_613;
+   wire XLXN_614;
+   wire [0:0] XLXN_619;
+   wire [7:0] XLXN_620;
+   wire XLXN_621;
+   wire XLXN_622;
+   wire XLXN_623;
+   wire [7:0] XLXN_624;
+   wire [0:0] XLXN_625;
+   wire XLXN_626;
+   wire XLXN_631;
+   wire XLXN_632;
+   wire XLXN_637;
+   wire XLXN_639;
+   wire [0:0] XLXN_640;
+   wire [7:0] XLXN_644;
+   wire [7:0] XLXN_645;
+   wire [0:0] XLXN_646;
+   wire [7:0] XLXN_647;
+   wire XLXN_666;
+   wire XLXN_667;
+   wire XLXN_668;
+   wire [7:0] XLXN_669;
+   wire [0:0] XLXN_670;
+   wire [0:0] XLXN_671;
+   wire XLXN_672;
+   wire XLXN_673;
+   wire XLXN_674;
+   wire [7:0] XLXN_675;
+   wire [0:0] XLXN_676;
+   wire [0:0] XLXN_677;
+   wire XLXN_680;
+   wire [31:0] XLXN_742;
+   wire XLXN_743;
+   wire XLXN_745;
+   wire [31:0] XLXN_754;
+   wire XLXN_755;
+   wire XLXN_756;
+   wire XLXN_757;
+   wire [39:0] XLXN_758;
+   wire aresetn_out_DUMMY;
+   
+   assign XLXN_757 = 1;
+   assign aresetn_out = aresetn_out_DUMMY;
+   convolution_top  XLXI_22 (.aclk(aclk), 
+                            .aresetn(aresetn_out_DUMMY), 
+                            .M_AXIS_TREADY(XLXN_622), 
+                            .S_AXIS_TDATA(XLXN_624[7:0]), 
+                            .S_AXIS_TLAST(XLXN_625[0]), 
+                            .S_AXIS_TVALID(XLXN_623), 
+                            .M_AXIS_TDATA(XLXN_620[7:0]), 
+                            .M_AXIS_TLAST(XLXN_619[0]), 
+                            .M_AXIS_TVALID(XLXN_621), 
+                            .S_AXIS_TREADY(XLXN_626));
+   framemux_top  XLXI_25 (.aclk(aclk), 
+                         .aresetn(aresetn_out_DUMMY), 
+                         .M_AXIS_TREADY(XLXN_667), 
+                         .S_AXIS_TDATA(XLXN_586[7:0]), 
+                         .S_AXIS_TLAST(XLXN_587[0]), 
+                         .S_AXIS_TVALID(XLXN_585), 
+                         .M_AXIS_TDATA(XLXN_675[7:0]), 
+                         .M_AXIS_TDEST(XLXN_677[0]), 
+                         .M_AXIS_TLAST(XLXN_676[0]), 
+                         .M_AXIS_TVALID(XLXN_673), 
+                         .S_AXIS_TREADY(XLXN_674));
+   timeinterleave_wrapper_MUSER_easydabv2_8192  XLXI_52 (.aclk(aclk), 
+                                                        
+         .aresetn(aresetn_out_DUMMY), 
+                                                        
+         .m_axis_tready(XLXN_674), 
+                                                        
+         .s_axis_tdata(XLXN_610[7:0]), 
+                                                        
+         .s_axis_tlast(XLXN_611[0]), 
+                                                        
+         .s_axis_tvalid(XLXN_680), 
+                                                        
+         .m_axis_tdata(XLXN_586[7:0]), 
+                                                        
+         .m_axis_tlast(XLXN_587[0]), 
+                                                        
+         .m_axis_tvalid(XLXN_585), 
+                                                        
+         .sram_addr(sram_addr[16:0]), 
+                                                        .sram_noe(sram_noe), 
+                                                        .sram_nwe(sram_nwe), 
+                                                        
+         .s_axis_tready(XLXN_613), 
+                                                        
+         .sram_databus_io(sram_databus[7:0]));
+   puncturing_top  XLXI_67 (.aclk(aclk), 
+                           .aresetn(aresetn_out_DUMMY), 
+                           .M_AXIS_TREADY(XLXN_613), 
+                           .packed_data_ext_V_Din_A(XLXN_609[7:0]), 
+                           .S_AXIS_TDATA(XLXN_620[7:0]), 
+                           .S_AXIS_TLAST(XLXN_619[0]), 
+                           .S_AXIS_TVALID(XLXN_621), 
+                           .M_AXIS_TDATA(XLXN_610[7:0]), 
+                           .M_AXIS_TLAST(XLXN_611[0]), 
+                           .M_AXIS_TVALID(XLXN_680), 
+                           
+         .packed_data_ext_V_Addr_A(puncturing_addr_bus[31:0]), 
+                           .packed_data_ext_V_Clk_A(XLXN_614), 
+                           .packed_data_ext_V_Dout_A(XLXN_608[7:0]), 
+                           .packed_data_ext_V_EN_A(XLXN_604), 
+                           .packed_data_ext_V_Rst_A(), 
+                           .packed_data_ext_V_WEN_A(XLXN_605[0]), 
+                           .S_AXIS_TREADY(XLXN_622));
+   eti_parser_top  XLXI_75 (.aclk(aclk), 
+                           .aresetn(aresetn), 
+                           .M_AXIS_TREADY(XLXN_631), 
+                           .stc_buff_V_Din_A(XLXN_647[7:0]), 
+                           .S_AXIS_TDATA(in_tdata[7:0]), 
+                           .S_AXIS_TVALID(in_tvalid), 
+                           .M_AXIS_TDATA(XLXN_645[7:0]), 
+                           .M_AXIS_TLAST(XLXN_646[0]), 
+                           .M_AXIS_TVALID(XLXN_632), 
+                           .out_aresetn(aresetn_out_DUMMY), 
+                           .stc_buff_V_Addr_A(eti_parser_addr[31:0]), 
+                           .stc_buff_V_Clk_A(XLXN_637), 
+                           .stc_buff_V_Dout_A(XLXN_644[7:0]), 
+                           .stc_buff_V_EN_A(XLXN_639), 
+                           .stc_buff_V_Rst_A(), 
+                           .stc_buff_V_WEN_A(XLXN_640[0]), 
+                           .S_AXIS_TREADY(in_tready));
+   prbs_top  XLXI_78 (.aclk(aclk), 
+                     .aresetn(aresetn_out_DUMMY), 
+                     .M_AXIS_TREADY(XLXN_626), 
+                     .S_AXIS_TDATA(XLXN_645[7:0]), 
+                     .S_AXIS_TLAST(XLXN_646[0]), 
+                     .S_AXIS_TVALID(XLXN_632), 
+                     .M_AXIS_TDATA(XLXN_624[7:0]), 
+                     .M_AXIS_TLAST(XLXN_625[0]), 
+                     .M_AXIS_TVALID(XLXN_623), 
+                     .S_AXIS_TREADY(XLXN_631));
+   dqpsk_modulator_top  XLXI_79 (.aclk(aclk), 
+                                .aresetn(aresetn_out_DUMMY), 
+                                .M_AXIS_TREADY(XLXN_672), 
+                                .S_AXIS_TDATA(XLXN_669[7:0]), 
+                                .S_AXIS_TDEST(XLXN_670[0]), 
+                                .S_AXIS_TLAST(XLXN_671[0]), 
+                                .S_AXIS_TVALID(XLXN_668), 
+                                .M_AXIS_TDATA(XLXN_569[7:0]), 
+                                .M_AXIS_TDEST(XLXN_568[0]), 
+                                .M_AXIS_TLAST(XLXN_567[0]), 
+                                .M_AXIS_TVALID(XLXN_570), 
+                                .S_AXIS_TREADY(XLXN_666));
+   map_interleave_top  XLXI_80 (.aclk(aclk), 
+                               .aresetn(aresetn_out_DUMMY), 
+                               .M_AXIS_TREADY(XLXN_666), 
+                               .S_AXIS_TDATA(XLXN_675[7:0]), 
+                               .S_AXIS_TDEST(XLXN_677[0]), 
+                               .S_AXIS_TLAST(XLXN_676[0]), 
+                               .S_AXIS_TVALID(XLXN_673), 
+                               .M_AXIS_TDATA(XLXN_669[7:0]), 
+                               .M_AXIS_TDEST(XLXN_670[0]), 
+                               .M_AXIS_TLAST(XLXN_671[0]), 
+                               .M_AXIS_TVALID(XLXN_668), 
+                               .S_AXIS_TREADY(XLXN_667));
+   dual_port_9k_bram  XLXI_82 (.addra(eti_parser_addr[9:0]), 
+                              .addrb(puncturing_addr_bus[9:0]), 
+                              .clka(XLXN_637), 
+                              .clkb(XLXN_614), 
+                              .dina(XLXN_644[7:0]), 
+                              .dinb(XLXN_608[7:0]), 
+                              .ena(XLXN_639), 
+                              .enb(XLXN_604), 
+                              .wea(XLXN_640[0]), 
+                              .web(XLXN_605[0]), 
+                              .douta(XLXN_647[7:0]), 
+                              .doutb(XLXN_609[7:0]));
+   deinterleave_samples_top  XLXI_83 (.aclk(aclk), 
+                                     .aresetn(aresetn_out_DUMMY), 
+                                     .M_AXIS_TREADY(out_tready), 
+                                     .S_AXIS_TDATA(XLXN_742[31:0]), 
+                                     .S_AXIS_TVALID(XLXN_745), 
+                                     .M_AXIS_TDATA(out_tdata[15:0]), 
+                                     .M_AXIS_TVALID(out_tvalid), 
+                                     .S_AXIS_TREADY(XLXN_743));
+   fifo_32bit  XLXI_85 (.m_axis_tready(XLXN_743), 
+                       .s_aclk(aclk), 
+                       .s_aresetn(aresetn_out_DUMMY), 
+                       .s_axis_tdata(XLXN_754[31:0]), 
+                       .s_axis_tvalid(XLXN_755), 
+                       .m_axis_tdata(XLXN_742[31:0]), 
+                       .m_axis_tvalid(XLXN_745), 
+                       .s_axis_tready(XLXN_756));
+   ifft  XLXI_86 (.aclk(aclk), 
+                 .aresetn(aresetn_out_DUMMY), 
+                 .m_axis_data_tready(XLXN_756), 
+                 .m_axis_status_tready(XLXN_757), 
+                 .s_axis_config_tdata(XLXN_758[39:0]), 
+                 .s_axis_config_tvalid(XLXN_552), 
+                 .s_axis_data_tdata(XLXN_557[31:0]), 
+                 .s_axis_data_tlast(XLXN_558[0]), 
+                 .s_axis_data_tvalid(XLXN_551), 
+                 .event_data_in_channel_halt(), 
+                 .event_data_out_channel_halt(), 
+                 .event_fft_overflow(fft_overflow_err), 
+                 .event_frame_started(), 
+                 .event_status_channel_halt(), 
+                 .event_tlast_missing(), 
+                 .event_tlast_unexpected(), 
+                 .m_axis_data_tdata(XLXN_754[31:0]), 
+                 .m_axis_data_tlast(), 
+                 .m_axis_data_tuser(), 
+                 .m_axis_data_tvalid(XLXN_755), 
+                 .m_axis_status_tdata(), 
+                 .m_axis_status_tvalid(), 
+                 .s_axis_config_tready(XLXN_555), 
+                 .s_axis_data_tready(XLXN_554));
+   pre_ifft_reord_top  XLXI_89 (.aclk(aclk), 
+                               .aresetn(aresetn_out_DUMMY), 
+                               .M_AXIS_TREADY(XLXN_554), 
+                               .M_CONFIG_TREADY(XLXN_555), 
+                               .S_AXIS_TDATA(XLXN_569[7:0]), 
+                               .S_AXIS_TDEST(XLXN_568[0]), 
+                               .S_AXIS_TLAST(XLXN_567[0]), 
+                               .S_AXIS_TVALID(XLXN_570), 
+                               .M_AXIS_TDATA(XLXN_557[31:0]), 
+                               .M_AXIS_TLAST(XLXN_558[0]), 
+                               .M_AXIS_TVALID(XLXN_551), 
+                               .M_CONFIG_TDATA(XLXN_758[39:0]), 
+                               .M_CONFIG_TVALID(XLXN_552), 
+                               .S_AXIS_TREADY(XLXN_672));
+endmodule
+`timescale 1ns / 1ps
+
+module easydabv2_8192(ADI_PDCLK, 
+                      clear_data_n, 
+                      IFCLK, 
+                      spi_flash_miso, 
+                      uart_rx, 
+                      ADI_D, 
+                      ADI_TXENABLE, 
+                      overflow, 
+                      overflow1, 
+                      overflow2, 
+                      spi_flash_clk, 
+                      spi_flash_mosi, 
+                      spi_ss, 
+                      sram_addr, 
+                      sram_nce, 
+                      sram_noe, 
+                      sram_nwe, 
+                      uart_tx, 
+                      sram_databus);
+
+    input ADI_PDCLK;
+    input clear_data_n;
+    input IFCLK;
+    input spi_flash_miso;
+    input uart_rx;
+   output [17:0] ADI_D;
+   output ADI_TXENABLE;
+   output overflow;
+   output overflow1;
+   output overflow2;
+   output spi_flash_clk;
+   output spi_flash_mosi;
+   output [5:0] spi_ss;
+   output [16:0] sram_addr;
+   output sram_nce;
+   output sram_noe;
+   output sram_nwe;
+   output uart_tx;
+    inout [7:0] sram_databus;
+   
+   wire XLXN_243;
+   wire [7:0] XLXN_600;
+   wire XLXN_601;
+   wire XLXN_602;
+   wire XLXN_659;
+   wire XLXN_678;
+   wire XLXN_683;
+   wire XLXN_698;
+   wire XLXN_704;
+   wire [7:0] XLXN_705;
+   wire XLXN_712;
+   wire XLXN_802;
+   wire XLXN_803;
+   wire [7:0] XLXN_804;
+   wire XLXN_807;
+   wire [7:0] XLXN_808;
+   wire XLXN_809;
+   wire XLXN_846;
+   wire XLXN_847;
+   wire XLXN_848;
+   wire XLXN_902;
+   wire XLXN_910;
+   wire XLXN_912;
+   wire XLXN_914;
+   wire XLXN_919;
+   wire XLXN_920;
+   wire [15:0] XLXN_953;
+   wire XLXN_1110;
+   wire XLXN_1111;
+   wire XLXN_1127;
+   wire XLXN_1129;
+   wire XLXN_1131;
+   wire XLXN_1135;
+   wire XLXN_1136;
+   wire XLXN_1142;
+   wire XLXN_1143;
+   wire XLXN_1144;
+   wire XLXN_1149;
+   wire XLXN_1173;
+   wire XLXN_1174;
+   wire [17:0] XLXN_1176;
+   wire XLXN_1187;
+   wire XLXN_1188;
+   wire [23:0] XLXN_1191;
+   wire XLXN_1192;
+   wire XLXN_1194;
+   wire XLXN_1195;
+   wire XLXN_1196;
+   wire XLXN_1197;
+   wire XLXN_1198;
+   wire XLXN_1200;
+   wire XLXN_1201;
+   wire XLXN_1205;
+   
+   assign XLXN_1111 = 0;
+   assign XLXN_1200 = 0;
+   assign XLXN_1205 = 0;
+   assign sram_nce = 0;
+   INV  XLXI_85 (.I(XLXN_1143), 
+                .O(XLXN_243));
+   async_reset2  XLXI_86 (.aclk(XLXN_1197), 
+                         .aresetn_in(XLXN_848), 
+                         .aresetn_out(XLXN_1143));
+   (* IOSTANDARD = "DEFAULT" *) (* IBUF_DELAY_VALUE = "0" *) 
+   IBUFG  XLXI_116 (.I(ADI_PDCLK), 
+                   .O(XLXN_678));
+   (* HU_SET = "XLXI_131_0" *) 
+   FJKC_HXILINX_easydabv2_8192  XLXI_131 (.C(XLXN_1197), 
+                                         .CLR(XLXN_659), 
+                                         .J(XLXN_1201), 
+                                         .K(XLXN_1205), 
+                                         .Q(XLXN_698));
+   async_reset2  XLXI_137 (.aclk(XLXN_678), 
+                          .aresetn_in(XLXN_1196), 
+                          .aresetn_out(XLXN_914));
+   async_reset2  XLXI_138 (.aclk(XLXN_1197), 
+                          .aresetn_in(XLXN_683), 
+                          .aresetn_out(XLXN_1142));
+   INV  XLXI_139 (.I(XLXN_1142), 
+                 .O(XLXN_659));
+   fifo_in  XLXI_140 (.m_aclk_en(XLXN_698), 
+                     .m_axis_tready(XLXN_601), 
+                     .s_aclk(XLXN_1197), 
+                     .s_aresetn(XLXN_1142), 
+                     .s_axis_tdata(XLXN_705[7:0]), 
+                     .s_axis_tvalid(XLXN_712), 
+                     .axis_prog_empty(), 
+                     .m_axis_tdata(XLXN_600[7:0]), 
+                     .m_axis_tvalid(XLXN_602), 
+                     .s_axis_tready(XLXN_704));
+   fifo_in_add  XLXI_141 (.m_axis_tready(XLXN_704), 
+                         .s_aclk(XLXN_1197), 
+                         .s_aresetn(XLXN_1142), 
+                         .s_axis_tdata(XLXN_804[7:0]), 
+                         .s_axis_tvalid(XLXN_802), 
+                         .m_axis_tdata(XLXN_705[7:0]), 
+                         .m_axis_tvalid(XLXN_712), 
+                         .s_axis_tready(XLXN_803));
+   fifo_in_add_1k  XLXI_147 (.m_axis_tready(XLXN_803), 
+                            .s_aclk(XLXN_1197), 
+                            .s_aresetn(XLXN_1142), 
+                            .s_axis_tdata(XLXN_808[7:0]), 
+                            .s_axis_tvalid(XLXN_807), 
+                            .axis_prog_full(XLXN_1201), 
+                            .m_axis_tdata(XLXN_804[7:0]), 
+                            .m_axis_tvalid(XLXN_802), 
+                            .s_axis_tready(XLXN_809));
+   clock_gen  XLXI_152 (.clk_in1(IFCLK), 
+                       .clk_out1(XLXN_1197), 
+                       .clk_valid(XLXN_846), 
+                       .locked(XLXN_847));
+   AND2  XLXI_154 (.I0(XLXN_846), 
+                  .I1(XLXN_847), 
+                  .O(XLXN_848));
+   dab_kcpsm6_spi_flash  XLXI_155 (.axis_m_tready(XLXN_809), 
+                                  .clear_data_n(clear_data_n), 
+                                  .clk(XLXN_1197), 
+                                  .cpu_rst(XLXN_243), 
+                                  .spi_miso(spi_flash_miso), 
+                                  .uart_rx(uart_rx), 
+                                  .axis_m_aresetn(XLXN_683), 
+                                  .axis_m_dout(XLXN_808[7:0]), 
+                                  .axis_m_tvalid(XLXN_807), 
+                                  .spi_mosi(spi_flash_mosi), 
+                                  .spi_sclk(spi_flash_clk), 
+                                  .spi_ss(spi_ss[5:0]), 
+                                  .uart_tx(uart_tx));
+   fifo_out_18bit  XLXI_158 (.din(XLXN_1176[17:0]), 
+                            .rd_clk(XLXN_678), 
+                            .rd_en(XLXN_914), 
+                            .rst(XLXN_902), 
+                            .wr_clk(XLXN_1197), 
+                            .wr_en(XLXN_1187), 
+                            .dout(ADI_D[17:0]), 
+                            .empty(XLXN_912), 
+                            .full(XLXN_910), 
+                            .valid(XLXN_920));
+   INV  XLXI_161 (.I(XLXN_1196), 
+                 .O(XLXN_902));
+   INV  XLXI_165 (.I(XLXN_910), 
+                 .O(XLXN_1188));
+   INV  XLXI_171 (.I(XLXN_912), 
+                 .O(XLXN_919));
+   AND2  XLXI_172 (.I0(XLXN_920), 
+                  .I1(XLXN_919), 
+                  .O(ADI_TXENABLE));
+   INV  XLXI_227 (.I(XLXN_1196), 
+                 .O(XLXN_1110));
+   INV  XLXI_254 (.I(XLXN_1192), 
+                 .O(XLXN_1149));
+   INV  XLXI_255 (.I(XLXN_1127), 
+                 .O(XLXN_1131));
+   AND3  XLXI_258 (.I0(XLXN_1129), 
+                  .I1(XLXN_1149), 
+                  .I2(XLXN_1187), 
+                  .O(XLXN_1136));
+   dab_preparator_MUSER_easydabv2_8192  XLXI_262 (.aclk(XLXN_1197), 
+                                                 .aresetn(XLXN_1143), 
+                                                 .in_tdata(XLXN_600[7:0]), 
+                                                 .in_tvalid(XLXN_602), 
+                                                 .out_tready(XLXN_1174), 
+                                                 .aresetn_out(XLXN_1196), 
+                                                 .fft_overflow_err(XLXN_1198), 
+                                                 .in_tready(XLXN_601), 
+                                                 .out_tdata(XLXN_953[15:0]), 
+                                                 .out_tvalid(XLXN_1173), 
+                                                 .sram_addr(sram_addr[16:0]), 
+                                                 .sram_noe(sram_noe), 
+                                                 .sram_nwe(sram_nwe), 
+                                                 
+         .sram_databus(sram_databus[7:0]));
+   delay_led  XLXI_264 (.aclk(XLXN_1197), 
+                       .aresetn(XLXN_1196), 
+                       .led_in(XLXN_1144), 
+                       .led_out(overflow2));
+   OR2  XLXI_265 (.I0(XLXN_1135), 
+                 .I1(XLXN_1136), 
+                 .O(XLXN_1144));
+   split24_20s_to_1x  XLXI_266 (.in_data(XLXN_1191[23:0]), 
+                               .d17(XLXN_1195), 
+                               .d18(XLXN_1194), 
+                               .d19(XLXN_1192), 
+                               .d20());
+   AND3  XLXI_270 (.I0(XLXN_1131), 
+                  .I1(XLXN_1192), 
+                  .I2(XLXN_1187), 
+                  .O(XLXN_1135));
+   OR2  XLXI_271 (.I0(XLXN_1195), 
+                 .I1(XLXN_1194), 
+                 .O(XLXN_1129));
+   AND2  XLXI_272 (.I0(XLXN_1194), 
+                  .I1(XLXN_1195), 
+                  .O(XLXN_1127));
+   (* HU_SET = "XLXI_274_1" *) 
+   FJKC_HXILINX_easydabv2_8192  XLXI_274 (.C(XLXN_1197), 
+                                         .CLR(XLXN_1110), 
+                                         .J(XLXN_1144), 
+                                         .K(XLXN_1111), 
+                                         .Q(overflow1));
+   fir_2x  XLXI_277 (.aclk(XLXN_1197), 
+                    .aresetn(XLXN_1196), 
+                    .m_axis_data_tready(XLXN_1188), 
+                    .s_axis_data_tdata(XLXN_953[15:0]), 
+                    .s_axis_data_tvalid(XLXN_1173), 
+                    .m_axis_data_tdata(XLXN_1191[23:0]), 
+                    .m_axis_data_tvalid(XLXN_1187), 
+                    .s_axis_data_tready(XLXN_1174));
+   (* HU_SET = "XLXI_282_2" *) 
+   FJKC_HXILINX_easydabv2_8192  XLXI_282 (.C(XLXN_1197), 
+                                         .CLR(XLXN_902), 
+                                         .J(XLXN_1198), 
+                                         .K(XLXN_1200), 
+                                         .Q(overflow));
+   bus24_20_to_18noovf  XLXI_285 (.data_in(XLXN_1191[23:0]), 
+                                 .data_out(XLXN_1176[17:0]));
+endmodule

@@ -1,0 +1,368 @@
+                       CONSTANT AXIS_port, 00000010'b
+
+send_debug_info:
+                       REGBANK B
+
+;                       TEST sE, 00 ; %32?
+
+                       ; ~ 60 seconds
+                       ADD sD, 1'd
+                       ADDCY sE, 0'd
+                       CALL C, send_CR
+
+                       COMPARE sD, FF
+                       TESTCY sE, 00000011'b ; %32?
+                       CALL Z, UART_TX
+                       REGBANK A
+                       RETURN
+
+
+
+eth_sock_eti_open:
+                       STAR s5, "."
+                       CALL send_debug_info
+                       JUMP NZ, delay_1ms
+;                       callstring(UART_TX, s5, `sEO') ;
+;                       CALL send_CR
+
+                       ; increase callbacks number, if more than 65535, then send webpage and close connection
+
+                       LOAD s9, 01 ; Sn_CR
+                       LOAD s8, 00001100'b ;Selects Socket 0 Register
+                       LOAD s7, 01 ; Initialize or open socket
+                       JUMP eth_write_8
+
+;eth_sock_eti_close:
+;                       CALL eth_sock_close
+;                       OUTPUTK SPI_transfer_axi_r, SPI_control_out_port
+;                       CALL delay_1ms
+;                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+;                       JUMP delay_20ms
+
+
+
+;                       LOAD s9, 03 ; Sn_SR
+;                       LOAD s8, 00101000'b ;Selects Socket 0 Register READ
+;                       CALL eth_read_8
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       CALL send_CR
+eth_sock_eti_connect_or_listen:
+                       STAR s5, "+"
+                       CALL send_debug_info
+
+                       LOAD s9, 01 ; Sn_CR
+                       LOAD s8, 00001100'b ;Selects Socket 0 Register
+;                       LOAD s7, 04 ; Connect in tcp client mode
+                       REGBANK B
+                       STAR s7, s1 ; s1 => ethernet initialized?
+                       REGBANK A
+                       CALL eth_write_8
+
+
+;                       STAR sE, 00 ; nulling counters
+                       JUMP delay_1ms
+
+;                       LOAD s9, 03 ; Sn_SR
+;                       LOAD s8, 00101000'b ;Selects Socket 0 Register READ
+;                       CALL eth_read_8
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;                       RETURN
+
+
+eth_socket_check_connecting:
+                       STAR s5, "*"
+                       JUMP send_debug_info
+
+
+;eth_sock_eti_send_timeout_event:
+;;                       callstring(UART_TX, s5, `T') ;
+;                       JUMP send_CR
+;;                       LOAD s8, 00001100'b ;Selects Socket 0 Register WRITE
+;;                       JUMP eth_sock_discon
+
+
+;increase_counters_on_timeout:
+;                       CALL send_debug_info_just_add ; sets C flag
+;;                       JUMP C, eth_sock_eti_send_timeout_event
+;                       JUMP C, send_CR
+;                       RETURN
+
+eth_sock_eti_established:
+;                       callstring(UART_TX, s5, `sE') ;
+
+;rsize=wizGetCtl16(SnRX_RSR);
+;rxrd=wizGetCtl16(SnRX_RD); //retrieve read data pointer
+;wizSetCtl16(SnRX_RD,rxrd+rsize); //replace read data pointer
+;wizCmd(CR_RECV); //tell the wiznet we`ve retrieved the data
+
+                       ;---------------------------
+                       ; receive avaliable data size
+                       ;---------------------------
+                       LOAD s9, 26 ;SnRX_RSR RX RECEIVED SIZE REGISTER
+                       LOAD s8, 00001000'b ;Selects Socket 0 Register READ
+                       CALL eth_read_16
+
+;                       COMPARE s6, 00
+;                       COMPARECY s7, 00
+;                       RETURN Z ; zero
+
+                       ; if have less than 4KB of data, exit...
+                       COMPARE s6, 00
+;                       COMPARECY s7, 08
+;                       COMPARECY s7, 08
+;                       COMPARECY s7, 18
+                       COMPARECY s7, 10
+;                       COMPARE s6, 00
+;                       COMPARECY s7, 0C
+                       RETURN C ; zero
+
+                       INPUT s2, SPI_status_in_port                 ; read spi status
+                       TEST s2, 02                                  ; test bit1 if is setted or not
+                       ;JUMP NZ, eth_axi_not_ready
+                       RETURN NZ
+
+;                       ; if have more than 6144 (one ETI frame) bytes of data, then process it...
+;                       COMPARE s6, 00
+;                       COMPARECY s7, 18
+;                       RETURN C ; zero
+
+;                       JUMP Z, increase_counters_on_timeout ; zero
+
+;                       STAR s5, "D"
+;                       CALL send_debug_info
+
+
+                       ; [s7,s6] -> size of request save to bank2
+                       STAR s6, s6
+                       STAR s7, s7
+
+                       ;STAR sD, 00 ; nulling counters
+                       ;STAR sE, 00 ; nulling counters
+                       ;STAR sD, 00 ; nulling counters
+
+
+;                       LOAD s5, "e"
+;                       CALL UART_TX
+;                       LOAD s5, "R"
+;                       CALL UART_TX
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       ;---------------------------
+                       ; receive read pointer of data
+                       ;---------------------------
+                       LOAD s9, 28 ;SnRX_RD RX Read Pointer
+                       LOAD s8, 00001000'b ;Selects Socket 0 Register READ
+                       CALL eth_read_16
+                       ; [s5,s4] -> pointer of request save to bank2
+                       STAR s5, s7
+                       STAR s4, s6
+
+;                       LOAD s5, "e"
+;                       CALL UART_TX
+;                       LOAD s5, "P"
+;                       CALL UART_TX
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+
+
+                       ;---------------------------
+                       ; set address to read the data (received in pointer)
+                       ;---------------------------
+                       OUTPUTK SPI_transfer_eth, SPI_control_out_port
+                       LOAD s2, s7
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s6
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, 00011000'b ;Selects Socket 0 RXD READ
+                       CALL SPI_ETH_tx_rx
+
+                       ;---------------------------
+                       ; revert saved amount of data
+                       ;---------------------------
+                       ; [s7,s6] -> size of request save to bank2
+                       ; [s5,s4] -> pointer of request save to bank2
+                       REGBANK B
+;                       LOAD s6, 00
+;                       LOAD s7, 0C
+;                       LOAD s6, 00
+;                       LOAD s7, 10
+;                       LOAD s6, 00
+;                       LOAD s7, 18
+                       LOAD s6, 00
+;                       LOAD s7, 08
+;                       LOAD s7, 08
+                       LOAD s7, 10
+                       STAR s6, s6
+                       STAR s7, s7
+                       REGBANK A
+;                      LOAD s5, "S"
+;                      LOAD s4, 00
+
+eth_sock_eti_read_contunie:
+                       ;======================================
+                       ; accelerated version of SPI_ETH_tx_rx:
+                       ; doing faster transfer to AXIS FIFO
+                       ;======================================
+                       OUTPUT s2, SPI_data_out_port                 ; write DO
+
+    wait_SPI_sock_eti: INPUT s2, SPI_status_in_port                 ; read spi status
+;                       TEST s2, 03                                  ; test bit0 & bit1 if is setted or not
+;                       CALL NZ, wait_SPI_sock_eti
+;                       JUMP
+;                       TEST s2, 02
+;                       JUMP Z, wait_SPI_sock_eti_out
+;                       LOAD s4, s2
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;                       JUMP wait_SPI_sock_eti
+;                       INPUT s2, SPI_status_in_port                 ; read spi status
+;wait_SPI_sock_eti_out:
+                       TEST s2, 03                                  ; test bit0 & bit1 if is setted or not
+                       JUMP NZ, wait_SPI_sock_eti                      ; is busy yet, waiting...
+;
+                       INPUT s2, SPI_data_in_port                   ;read DI
+                       OUTPUT s2, AXIS_port
+                       SUB s6, 1'd
+                       SUBCY s7, 0'd
+                       JUMP NZ, eth_sock_eti_read_contunie
+;;                       CALL send_CR
+;
+;;                       CALL eth_sock_eti_nodma
+
+
+; DMA transfer for > 256 BYTES!!!!
+;                       LOAD sB, FF
+;eth_sock_eti_dma:
+;                       COMPARE s6, sB
+;                       COMPARECY s7, 00
+;                       JUMP C, eth_sock_eti_read_dma_out ; less than 255
+;                       OUTPUT sB, DMA_transfer_out               ; write DO
+;eth_sock_eti_dma0:     INPUT sA, DMA_transfer_status                 ; read DMA status
+;
+;                       LOAD s4, sA
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;
+;                       COMPARE sA, 00                              ; 
+;                       JUMP NZ, eth_sock_eti_dma0                  ; is busy yet, waiting...
+;
+;                       SUB s6, sB
+;                       SUBCY s7, 00
+;                       LOAD s5, "T"
+;                       CALL UART_TX
+;                       CALL send_CR
+;
+;                       JUMP eth_sock_eti_dma
+;
+;eth_sock_eti_read_dma_out:
+;                       LOAD s5, "e"
+;                       CALL UART_TX
+;                       LOAD s5, "L"
+;                       CALL UART_TX
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+
+;                       COMPARE s6, 00
+;                       COMPARECY s7, 00
+;                       CALL NZ, eth_sock_eti_read_contunie
+                       ;---------------------------
+                       ; do last (its easier here)
+                       ;---------------------------
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+
+                       ;---------------------------
+                       ; revert size and pointer
+                       ;---------------------------
+                       REGBANK B
+;                       ADD s4, s6
+;                       ADDCY s5, s7
+
+                       STAR s4, s4
+                       STAR s5, s5
+                       STAR s6, s6
+                       STAR s7, s7
+                       REGBANK A
+
+                       ;---------------------------
+                       ; increase pointer by actually received size:
+                       ; [s7,s6] = [s7,s6] + [s5,s4] -> pointer of request save to bank2
+                       ;---------------------------
+;                       SUB s4, s6
+;                       SUBCY s5, s7
+;                       LOAD s6, s4
+;                       LOAD s7, s5
+
+                       ADD s6, s4
+                       ADDCY s7, s5
+
+;                       CALL send_CR
+;                       LOAD s5, "e"
+;                       CALL UART_TX
+;                       LOAD s5, "X"
+;                       CALL UART_TX
+;
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       ;---------------------------
+                       ; inform chip that we received that
+                       ;---------------------------
+                       LOAD s9, 28 ;SnRX_RD RX Read Pointer
+                       LOAD s8, 00001100'b ;Selects Socket 0 Register WRITE
+                       CALL eth_write_16
+
+                       LOAD s9, 01 ; Sn_CR
+                       LOAD s7, 40 ;CR_RECV          0x40  // Update Rx memory buffer pointer and receive data
+                       JUMP eth_write_8
+
+
+;test_for_stuck:
+;                      ADD s4, 1'd
+;                      CALL C, UART_TX
+;                      RETURN
+
+
+;eth_axi_not_ready:
+;                     callstring(UART_TX, s5, `AXI')
+;                     JUMP send_CR
+
+;------------------------------------------------
+; NON-DMA transfer
+;------------------------------------------------
+;eth_sock_eti_nodma:
+;                       ;======================================
+;                       ; accelerated version of SPI_ETH_tx_rx:
+;                       ; doing faster transfer to AXIS FIFO
+;                       ;======================================
+;                       OUTPUT s2, SPI_data_out_port                 ; write DO
+;
+;    wait_SPI_sock_eti: INPUT sA, SPI_status_in_port                 ; read spi status
+;                       TEST sA, 03                                  ; test bit0 & bit1 if is setted or not
+;                       JUMP NZ, wait_SPI_sock_eti                      ; is busy yet, waiting...
+;
+;                       INPUT s2, SPI_data_in_port                   ;read DI
+;                       OUTPUT s2, AXIS_port
+;                       SUB s6, 1'd
+;                       SUBCY s7, 0'd
+;                       JUMP NZ, eth_sock_eti_nodma
+;
+;                       CALL eth_write_8
+;                       RETURN

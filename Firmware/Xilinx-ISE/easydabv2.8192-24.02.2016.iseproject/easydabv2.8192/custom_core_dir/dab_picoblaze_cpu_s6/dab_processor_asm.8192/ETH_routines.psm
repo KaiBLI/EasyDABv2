@@ -1,0 +1,591 @@
+                       ;--------------------------------------------------------------------------------------
+                       ; Routine to Initialize WizNet W5500
+                       ;--------------------------------------------------------------------------------------
+    eth_io_temp:
+                       OUTPUTK SPI_transfer_eth, SPI_control_out_port
+                       LOAD s2, 00                                  ; addr_hi
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s9                                  ; addr_lo
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s8                                  ; control (write, common, var len)
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s7                                  ; val
+                       RETURN
+
+     eth_read_8:
+                       ; s9 = addr_low
+                       ; s8 = config
+                       ; s2 = val
+                       CALL eth_io_temp
+                       JUMP eth_io_last
+;                       CALL eth_io_last
+;                       LOAD s7, s2                                  ; val
+;                       RETURN
+
+
+     eth_read_16:
+                       ; s9 = addr_low
+                       ; s8 = config
+                       ; [s7,s6] = val
+                       CALL eth_io_temp
+                       CALL SPI_ETH_tx_rx
+                       LOAD s7, s2                                  ; val hi
+                       CALL eth_io_last
+                       LOAD s6, s2                                  ; val lo
+                       RETURN
+
+     eth_write_8:
+                       ; s9 = addr_low
+                       ; s8 = config
+                       ; [s7] = val
+                       OR s8, 00000100'b
+                       CALL eth_io_temp
+    eth_io_last:
+                       CALL SPI_ETH_tx_rx
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+                       RETURN
+
+     eth_write_16:
+                       ; s9 = addr_low
+                       ; s8 = config
+                       ; [s7,s6] = val hi
+                       OR s8, 00000100'b
+                       CALL eth_io_temp
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s6
+                       JUMP eth_io_last
+
+;     eth_write_32:
+;                       ; s9 = addr_low
+;                       ; s8 = config
+;                       ; [s7,s6,s5,s4] = val
+;                       OR s8, 00000100'b
+;                       CALL eth_io_temp
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, s6
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, s5
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, s4
+;                       JUMP eth_io_last
+
+     eth_write_bufsize:
+                       ; s9 = addr_low
+                       ; s8 = config
+                       ; [s7] = val
+                       LOAD s9, 1E ; Sn_RXBUF_SIZE
+                       CALL eth_write_8
+                       LOAD s9, 1F ; Sn_TXBUF_SIZE
+                       JUMP eth_write_8
+
+
+eth_init_defaults:
+;                       callstring(UART_TX, s5, `D')
+;                       CALL send_CR
+                       OUTPUTK SPI_transfer_eth, SPI_control_out_port
+                       ; first octet in MAC must be 00
+                       calltable(SPI_ETH_tx_rx, s2,  0,0, 0b00000100, 0b10000000, 192,168,1,1, 255,255,255,0, 0x00,0x08,0xDC,0x01,0x02,0x03, 192,168,1,2)
+; 80, C0,A8,01,01, FF,FF,FF,00, 01,02,03,FF,05,06, C0,A8,01,02
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+
+                       JUMP eth_init_buffers_and_http ; s1[B] => ethernet initialized! HTTP only!!!
+;                       RETURN
+
+
+
+; s5 = pos, s6 = last
+eth_initialize_SPM_byte:
+                       FETCH s2, (s6)
+;                       LOAD s4, s2
+                       CALL SPI_ETH_tx_rx
+
+;                       CALL send_hex_byte
+
+                       ADD s6, 1'd
+                       COMPARE s6, s7
+                       JUMP NZ, eth_initialize_SPM_byte
+;                       CALL send_CR
+                       RETURN
+
+
+eth_initialize_error:
+                      LOAD s5, "e"
+                      JUMP UART_TX
+
+eth_initialize:
+                       ;---------------------------
+                       ; read revision ID
+                       ;---------------------------
+;                       CALL SPI_ETH_tx_rx_first
+;                       LOAD s2, 39                                  ; addr_lo
+;                       CALL SPI_ETH_tx_rx
+;                       ;MR (Mode Register) [R/W] [0x0000] [0x00]
+;                       LOAD s2, 00000000'b                          ; control (write, common, var len)
+;                       CALL SPI_ETH_tx_rx
+;                       ;---------------------------
+;                       ; get REV
+;                       ;---------------------------
+;                       CALL SPI_ETH_tx_rx_last
+
+;                       callstring(UART_TX, s5, `E')
+
+                       LOAD s9, 39 ; Chip version (VERSIONR)
+                       LOAD s8, 00000000'b ;Selects Socket 1 Register
+                       CALL eth_read_8
+
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+
+                       ; Is this W5500 ?
+                       COMPARE s2, 04
+;                       JUMP NZ, eth_init_error
+                       JUMP NZ, eth_initialize_error
+
+
+                       FETCH s2, 00 ; must be 0x80 for ethernet initialize from FLASH
+                       COMPARE s2, 80
+                       JUMP NZ, eth_init_defaults
+                       ;---------------------------
+                       ; init ethernet control interface from SPM here....
+                       ;---------------------------
+;                       callstring(UART_TX, s5, `F')
+;                       CALL send_CR
+
+                       ;JUMP eth_init_defaults
+
+                       ; IP config
+                       OUTPUTK SPI_transfer_eth, SPI_control_out_port
+                       calltable(SPI_ETH_tx_rx, s2,  0,0, 0b00000100)
+                       ;start
+                       ;LOAD s9, 00 ; addr: 00
+                       ;LOAD s8, 00001100'b ; control (write, common, var len)
+                       ;CALL eth_io_temp
+                       LOAD s6, 00
+                       LOAD s7, 19'd ; 1 + 4 + 4 + 6 + 4 = 19
+                       CALL eth_initialize_SPM_byte
+;                       calltable(SPI_ETH_tx_rx, s2,  0b10000000, 192,168,1,1, 255,255,255,0, 0x00,0x08,0xDC,0x01,0x02,0x03, 192,168,1,2)
+;                       calltable(SPI_ETH_tx_rx, s2,  0b10000000, 192,168,1,1, 255,255,255,0, 0x00,0x08,0xDC,0x01,0x02,0x04, 192,168,1,2)
+;                       calltable(SPI_ETH_tx_rx, s2,  0b10000000, 192,168,1,1, 255,255,255,0, 0x00,0x08,0xDC,0x01,0x02,0x04, 192,168,1,2)
+;                       calltable(SPI_ETH_tx_rx, s2,   0x80,0xC0,0xA8,0x01,0x01,0xFF,0xFF,0xFF,0x00,      0x01,0x02,0x03,0xAC,0x05,0x06, 0xC0,0xA8,0x01,0x02)
+;                       calltable(SPI_ETH_tx_rx, s2,  0b10000000, 192,168,1,1, 255,255,255,0, 0x00,0xFF,0x03,0xAC,0x05,0x06, 192,168,1,2)
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+
+                       ; DEBUG
+                       ;CALL eth_init_buffers_and_http
+                       ;STAR s1, 01 ; s1 => ethernet initialized!
+                       ;RETURN
+
+                       ; 0x01, //Sn_MR => MR_TCP socket is tcp
+                       ; this is socket 0 tcp/udp mode register
+                       LOAD s9, 00 ; Sn_MR
+                       LOAD s8, 00001000'b ;Selects Socket 0 Register
+                       FETCH s7, 19'd
+                       CALL eth_write_8
+
+;                       FETCH s1, 28'd ;
+;                       COMPARE s1, 04
+;                       JUMP NZ, eth_eti_not_listening
+                       ; LISTENING PORT
+                       LOAD s9, 04;
+                       FETCH s7, 20'd ; this is socket 0 Sn_PORT source TCP port
+                       FETCH s6, 21'd ; this is socket 0 Sn_PORT source TCP port
+                       CALL eth_write_16
+;eth_eti_not_listening:
+                       ; DEST IP/PORT
+                       OUTPUTK SPI_transfer_eth, SPI_control_out_port
+                       LOAD s9, 0C ; addr: 10 port...ip
+                       LOAD s8, 00001100'b ; control (write, common, var len)
+                       CALL eth_io_temp
+                       ;start
+                       LOAD s6, 22'd ; 0x16...0x1C
+                       LOAD s7, 28'd ; 1 + 4 + 4 + 6 + 4 = 19
+                       CALL eth_initialize_SPM_byte
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+
+                       ; init HTTP
+                       CALL eth_init_buffers_and_http ; s1[B] => ethernet initialized! HTTP only!!!
+
+;                       ; eti CONNECT/LISTEN?
+;                       LOAD s9, 01 ; Sn_CR
+;                       LOAD s8, 00001000'b ;Selects Socket 0 Register
+;                       FETCH s7, 28'd ; MR_TCP
+;                       CALL eth_write_8
+;
+;                       callstring(UART_TX, s5, `sE:')
+;                       FETCH s4, 28'd
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;
+                       FETCH s1, 28'd ; MR_TCP
+                       COMPARE s1, FF
+                       RETURN Z ; unrecognized condition, cant be due HTTP will be off!
+
+                       STAR s1, s1 ; s1 => ethernet initialized HTTP & ETI
+                       RETURN
+
+;                       FETCH s2, 22'd ; this is socket 0 DEST eti-server port 8000
+;                       FETCH s2, 23'd ; this is socket 0 DEST eti-server port 8000
+;                       ; 192, 168, 1, 20, //eti-server IP
+;                       FETCH s2, 24'd ; this is socket 0 DEST IP
+;                       FETCH s2, 25'd ; this is socket 0 DEST IP
+;                       FETCH s2, 26'd ; this is socket 0 DEST IP
+;                       FETCH s2, 27'd ; this is socket 0 DEST IP
+
+;                       04, //04=tcp client, 01=tcp server
+
+
+;                       LOAD s2, 00                                  ; addr_hi first reg is MR=0x0000
+;                       CALL SPI_ETH_tx_rx_first
+;                       LOAD s2, 00                                  ; addr_lo
+;                       CALL SPI_ETH_tx_rx
+;                       ;MR (Mode Register) [R/W] [0x0000] [0x00]
+;                       LOAD s2, 00000100'b                          ; control (write, common, var len)
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 10000000'b                          ; reset all registers
+;                       CALL SPI_ETH_tx_rx
+;                       ;GAR (Gateway IP Address Register) [R/W] [0x0001 – 0x0004] [0x00]
+;                       LOAD s2, C0
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, A8
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 01
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 01
+;                       CALL SPI_ETH_tx_rx
+;                       ;SUBR (Subnet Mask Register) [R/W] [0x0005 – 0x0008] [0x00]
+;                       LOAD s2, FF
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, FF
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, FF
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 00
+;                       CALL SPI_ETH_tx_rx
+;                       ;SHAR (Source Hardware Address Register) [R/W] [0x0009 – 0x000E] [0x00]
+;                       LOAD s2, 00
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 08
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, DC
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 01
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 02
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 03
+;                       CALL SPI_ETH_tx_rx
+;                       ;SIPR (Source IP Address Register) [R/W] [0x000F – 0x0012] [0x00]
+;                       LOAD s2, C0
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, A8
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 01
+;                       CALL SPI_ETH_tx_rx
+;                       LOAD s2, 02
+;                       CALL SPI_ETH_tx_rx_last
+
+;                       JUMP SPI_ETH_tx_rx_last
+                       ; INTLEVEL (Interrupt Low Level Timer Register) [R/W] [0x0013 – 0x0014] [0x0000]
+                       ; IR (Interrupt Register) [R/W] [0x0015] [0x00]
+                       ; IMR (Interrupt Mask Register) [R/W][0x0016][0x00]
+                       ; SIR (Socket Interrupt Register) [R/W] [0x0017] [0x00]
+                       ; SIMR (Socket Interrupt Mask Register) [R/W] [0x0018] [0x00]
+                       ; RTR (Retry Time-value Register) [R/W] [0x0019 – 0x001A] [0x07D0]
+                       ; RCR (Retry Count Register) [R/W] [0x001B] [0x08]
+                       ; PTIMER (PPP Link Control Protocol Request Timer Register) [R/W] [0x001C] [0x0028]
+                       ; PMAGIC (PPP Link Control Protocol Magic number Register) [R/W] [0x001D] [0x00]
+                       ; PHAR (Destination Hardware Address Register in PPPoE mode) [R/W] [0x001E-0x0023] [0x0000]
+                       ; PSID (Session ID Register in PPPoE mode) [R/W] [0x0024-0x0025] [0x0000]
+                       ; PMRU (Maximum Receive Unit in PPPoE mode) [R/W] [0x0026-0x0027] [0xFFFF]
+                       ; UIPR (Unreachable IP Address Register) [R] [0x0028-0x002B] [0x00000000]
+                       ; UPORTR (Unreachable Port Register) [R] [0x002C-0x002D] [0x0000]
+                       ; PHYCFGR (W5500 PHY Configuration Register) [R/W] [0x002E] [0b10111XXX]
+                       ; VERSIONR (W5500 Chip Version Register) [R] [0x0039] [0x04]
+                       ; SOcket Registers:
+                       ; Sn_MR (Socket n Mode Register) [R/W] [0x0000] [0x00]
+                       ; Sn_CR (Socket n Command Register) [R/W] [0x0001] [0x00]
+                       ; Sn_IR (Socket n Interrupt Register) [R] [0x0002] [0x00]
+                       ; Sn_SR (Socket n Status Register) [R] [0x0003] [0x00]
+                       ; Sn_PORT (Socket n Source Port Register) [R/W] [0x0004-0x0005] [0x0000]
+                       ; Sn_DHAR (Socket n Destination Hardware Address Register) [R/W] [0x0006-0x000B] [0xFFFFFFFFFFFF]
+                       ; Sn_DIPR (Socket n Destination IP Address Register) [R/W] [0x000C-0x000F] [0x00000000]
+                       ; Sn_DPORT (Socket n Destination Port Register) [R/W] [0x0010-0x0011] [0x00]
+                       ; Sn_MSSR (Socket n Maximum Segment Size Register) [R/W] [0x0012-0x0013] [0x0000]
+                       ; Sn_TOS (Socket n IP Type of Service Register) [R/W] [0x0015] [0x00]
+                       ; Sn_TTL (Socket n TTL Register) [R/W] [0x0016] [0x80]
+                       ; Sn_RXBUF_SIZE (Socket n RX Buffer Size Register) [R/W] [0x001E] [0x02]
+                       ; Sn_TXBUF_SIZE (Socket n TX Buffer Size Register) [R/W] [0x001F] [0x02]
+                       ; Sn_TX_FSR (Socket n TX Free Size Register) [R] [0x0020-0x0021] [0x0800]
+                       ; Sn_TX_RD (Socket n TX Read Pointer Register) [R] [0x0022-0x0023] [0x0000]
+                       ; Sn_TX_WR (Socket n TX Write Pointer Register) [R/W] [0x0024-0x0025] [0x0000]
+                       ; Sn_RX_RSR (Socket n Received Size Register) [R] [0x0026-0x0027] [0x0000]
+                       ; Sn_RX_RD (Socket n RX Read Data Pointer Register) [R/W] [0x0028-0x0029] [0x0000]
+                       ; Sn_RX_WR (Socket n RX Write Pointer Register) [R] [0x002A-0x002B] [0x0000]
+                       ; Sn_IMR (Socket n Interrupt Mask Register) [R/W] [0x002C] [0xFF]
+                       ; Sn_FRAG (Socket n Fragment Register) [R/W] [0x002D-0x002E] [0x4000]
+                       ; Sn_KPALVTR (Socket n Keep Alive Time Register) [R/W] [0x002F] [0x00]
+
+;wizCmd(CR_CLOSE); //make sure port is closed
+;wizSetCtl8(SnIR,0xFF); //reset interrupt reg
+;wizSetCtl8(SnMR,MR_TCP); //set mode register to tcp
+;wizSetCtl16(SnPORT,80); //set tcp port to 80
+;wizCmd(CR_OPEN); //open the port
+;wizCmd(CR_LISTEN); //listen for a conection
+
+                       ; Sn_RXBUF_SIZE (Socket n RX Buffer Size Register) [R/W] [0x001E] [0x02]
+
+
+
+;                       ;-----------------------------------------------
+;                       ; Use socket0 for TCP connection to DabMux
+;                       ;-----------------------------------------------
+;                       LOAD s9, 00 ; Sn_MR
+;                       LOAD s8, 00001000'b ;Selects Socket 1 Register
+;                       LOAD s7, 01 ; MR_TCP
+;                       CALL eth_write_8
+;
+;                        ;Sn_DIPR0 = server_ip; /* set TCP SERVER IP address*/
+;                        ;Sn_DPORT0 = server_port; /* set TCP SERVER listen port number*/
+;                       LOAD s9, 10 ;       // Destination Port
+;                       LOAD s7, 1F ; port = 8080
+;                       LOAD s6, 90 ;
+;                       CALL eth_write_16
+;
+;                       LOAD s9, 0C ; SnDIPR      0x000C      // Destination IP Addr
+;                       LOAD s7, C0 ; IP to connect: 192.168.1.1
+;                       LOAD s6, A8 ;
+;                       LOAD s5, 01
+;                       LOAD s4, 01
+;                       CALL eth_write_32
+;
+
+;this would be done on main loop...
+;                       CALL eth_sock0_open
+;                       CALL eth_sock1_open
+
+
+
+;eth_init_error:
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       callstring(UART_TX, s5, `IE!')
+;                       JUMP send_CR
+
+;-----------------------------------
+; args:
+; s8 = socket X register value
+;-----------------------------------
+eth_sock_close:
+;                       callstring(UART_TX, s5, `C')
+;                       LOAD s4, s8
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       LOAD s9, 01 ; Sn_CR
+;                       LOAD s8, 00001100'b ;Selects Socket 0 Register
+                       LOAD s7, 10 ;0x10 CLOSE Close Socket n
+                       CALL delay_1ms
+                       JUMP eth_write_8
+;                       CALL eth_write_8
+;                       RETURN
+
+eth_sock_eti_discon:
+;                       CALL eth_sock_discon
+;                       CALL delay_1s
+;                       CALL delay_1s
+;                       CALL delay_1s
+;                       CALL delay_1s
+;                       CALL delay_1s
+                       CALL delay_20ms
+;                       OUTPUT s0, SPI_control_AXI_port
+                       OUTPUTK SPI_transfer_axi_r, SPI_control_out_port ; will be cleaned by other spi calls
+                       CALL delay_20ms
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+                       CALL delay_1s
+
+eth_sock_discon:
+;                       callstring(UART_TX, s5, `D')
+;                       LOAD s4, s8
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       LOAD s9, 01 ; Sn_CR
+;                       LOAD s8, 00001100'b ;Selects Socket 0 Register
+                       LOAD s7, 08 ;0x08 DISCON Socket n
+                       CALL delay_1ms
+                       JUMP eth_write_8
+;                       CALL eth_write_8
+;                       RETURN
+
+
+eth_main_queue_loop:
+                       ;---------------------------
+                       ; Is chip initialized?
+                       ;---------------------------
+                       REGBANK B
+                       STAR s1, s1 ; s1 => ethernet initialized?
+                       REGBANK A
+                       COMPARE s1, FF
+                       RETURN Z
+
+                       ;---------------------------
+                       ; HTTP event QUEUE
+                       ;---------------------------
+                       LOAD s9, 03 ; Sn_SR
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register READ
+                       CALL eth_read_8
+
+                       ; if nothing happens in HTTP, go to checking ETI socket...
+                       COMPARE s2, 14 ;SOCK_LISTEN
+                       JUMP Z, next_socket_check
+
+                       ; open HTTP socket...
+                       COMPARE s2, 00 ;SOCK_CLOSED
+                       JUMP Z, eth_sock_http_open
+
+                       ;---------------------------
+                       ; Having HTTP connection?
+                       ;---------------------------
+                       COMPARE s2, 17 ;SOCK_ESTABLISHED
+                       JUMP Z, eth_sock_http_established
+
+                       ; use socket 1
+                       LOAD s8, 00101100'b ;Selects Socket 0 Register WRITE
+
+                       COMPARE s2, 1C ;SOCK_CLOSE_WAIT
+;                       JUMP Z, eth_sock_close
+                       JUMP Z, eth_sock_discon
+                       COMPARE s2, 18 ;SOCK_FIN_WAIT
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 1A ;SOCK_CLOSING
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 1B ;SOCK_TIME_WAIT
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 1D ;SOCK_LAST_ACK
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 1E ;SOCK_?????????
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 13 ;SOCK_INIT
+                       JUMP Z, eth_sock_listen
+
+
+
+
+
+;                       CALL send_CR
+                       callstring(UART_TX, s5, `?')
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+next_socket_check:
+;                       REGBANK B
+;                       STAR s1, s1 ; s1 => ethernet initialized?
+;                       REGBANK A
+                       COMPARE s1, 00
+                       RETURN Z ; we are neither listen nor connect
+
+                       ;---------------------------
+                       ; ETI event QUEUE
+                       ;---------------------------
+
+                       LOAD s9, 03 ; Sn_SR
+                       LOAD s8, 00001000'b ;Selects Socket 0 Register READ
+                       CALL eth_read_8
+
+                       ; open ETI socket...
+                       COMPARE s2, 00 ;SOCK_CLOSED
+                       JUMP Z, eth_sock_eti_open
+
+                       ;---------------------------
+                       ; Having ETI connection?
+                       ;---------------------------
+                       COMPARE s2, 17 ;SOCK_ESTABLISHED
+                       JUMP Z, eth_sock_eti_established
+
+                       LOAD s8, 00001100'b ;Selects Socket 0 Register WRITE
+
+                       COMPARE s2, 1C ;SOCK_CLOSE_WAIT
+;                       JUMP Z, eth_sock_close
+                       JUMP Z, eth_sock_eti_discon
+                       COMPARE s2, 18 ;SOCK_FIN_WAIT
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 1A ;SOCK_CLOSING
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 1B ;SOCK_TIME_WAIT
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 1D ;SOCK_LAST_ACK
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 1E ;SOCK_?????????
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 10 ;SOCK_?????????
+                       JUMP Z, eth_sock_close
+                       COMPARE s2, 13 ;SOCK_INIT
+                       JUMP Z, eth_sock_eti_connect_or_listen
+                       COMPARE s2, 15 ;SOCK_SYNSENT
+                       JUMP Z, eth_socket_check_connecting
+                       COMPARE s2, 14 ;SOCK_LISTEN
+                       JUMP Z, next_socket_check_exit
+
+;                       CALL send_CR
+                       callstring(UART_TX, s5, `E')
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       CALL send_CR
+next_socket_check_exit:
+                       RETURN
+
+
+
+
+eth_init_buffers_and_http:
+                       LOAD s7, 08 ; 8 kB
+                       LOAD s8, 00001000'b ;Selects Socket 0 Register
+                       CALL eth_write_bufsize
+
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register
+                       CALL eth_write_bufsize
+
+                       LOAD s7, 00 ; 0 kB
+                       LOAD s8, 01001000'b ;Selects Socket 2 Register
+                       CALL eth_write_bufsize
+
+                       LOAD s8, 01101000'b ;Selects Socket 3 Register
+                       CALL eth_write_bufsize
+
+                       LOAD s8, 10001000'b ;Selects Socket 4 Register
+                       CALL eth_write_bufsize
+
+                       LOAD s8, 10101000'b ;Selects Socket 5 Register
+                       CALL eth_write_bufsize
+
+                       LOAD s8, 11001000'b ;Selects Socket 6 Register
+                       CALL eth_write_bufsize
+
+                       LOAD s8, 11101000'b ;Selects Socket 7 Register
+                       CALL eth_write_bufsize
+
+
+                       LOAD s8, 00001000'b ;Selects Socket 0 Register
+                       CALL eth_sock_close
+
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register
+                       CALL eth_sock_close
+
+
+                       ;-----------------------------------------------
+                       ; Use socket1 for HTTP 80 port
+                       ;-----------------------------------------------
+                       LOAD s9, 00 ; Sn_MR
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register
+                       LOAD s7, 01 ; MR_TCP
+                       CALL eth_write_8
+
+                       STAR s1, 00 ; s1 => ethernet initialized! HTTP only
+
+                       LOAD s9, 04 ; Sn_PORT
+                       LOAD s7, 00 ; port = 80
+                       LOAD s6, 50 ;
+                       JUMP eth_write_16
+
+

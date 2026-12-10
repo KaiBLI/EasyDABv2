@@ -1,0 +1,121 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.7
+//  \   \         Application : sch2hdl
+//  /   /         Filename : timeinterleave_wrapper.vf
+// /___/   /\     Timestamp : 02/04/2016 22:12:33
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/convolution_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/framemux_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/map_interleave_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/timeinterleave_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/puncturing_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/eti_parser_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/prbs_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/dqpsk_modulator_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/deinterleave_samples_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/custom_core_dir/pre_ifft_reord_top_v1_00_a/netlist -sympath /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/ipcore_dir -intstyle ise -family spartan6 -verilog /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/timeinterleave_wrapper.vf -w /media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/timeinterleave_wrapper.sch
+//Design Name: timeinterleave_wrapper
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module timeinterleave_wrapper(aclk, 
+                              aresetn, 
+                              m_axis_tready, 
+                              s_axis_tdata, 
+                              s_axis_tlast, 
+                              s_axis_tvalid, 
+                              m_axis_tdata, 
+                              m_axis_tlast, 
+                              m_axis_tvalid, 
+                              sram_addr, 
+                              sram_noe, 
+                              sram_nwe, 
+                              s_axis_tready, 
+                              sram_databus_io);
+
+    input aclk;
+    input aresetn;
+    input m_axis_tready;
+    input [7:0] s_axis_tdata;
+    input [0:0] s_axis_tlast;
+    input s_axis_tvalid;
+   output [7:0] m_axis_tdata;
+   output m_axis_tlast;
+   output m_axis_tvalid;
+   output [16:0] sram_addr;
+   output sram_noe;
+   output sram_nwe;
+   output s_axis_tready;
+    inout [7:0] sram_databus_io;
+   
+   wire [7:0] sram_databus_i;
+   wire [7:0] sram_databus_o;
+   wire XLXN_57;
+   
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_2 (.I(sram_databus_o[7]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[7]), 
+                 .IO(sram_databus_io[7]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_3 (.I(sram_databus_o[6]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[6]), 
+                 .IO(sram_databus_io[6]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_4 (.I(sram_databus_o[5]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[5]), 
+                 .IO(sram_databus_io[5]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_5 (.I(sram_databus_o[4]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[4]), 
+                 .IO(sram_databus_io[4]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_6 (.I(sram_databus_o[3]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[3]), 
+                 .IO(sram_databus_io[3]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_7 (.I(sram_databus_o[2]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[2]), 
+                 .IO(sram_databus_io[2]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_8 (.I(sram_databus_o[1]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[1]), 
+                 .IO(sram_databus_io[1]));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_9 (.I(sram_databus_o[0]), 
+                 .T(XLXN_57), 
+                 .O(sram_databus_i[0]), 
+                 .IO(sram_databus_io[0]));
+   timeinterleave_top  XLXI_10 (.aclk(aclk), 
+                               .aresetn(aresetn), 
+                               .M_AXIS_TREADY(m_axis_tready), 
+                               .sram_databus_V_i(sram_databus_i[7:0]), 
+                               .S_AXIS_TDATA(s_axis_tdata[7:0]), 
+                               .S_AXIS_TLAST(s_axis_tlast[0]), 
+                               .S_AXIS_TVALID(s_axis_tvalid), 
+                               .M_AXIS_TDATA(m_axis_tdata[7:0]), 
+                               .M_AXIS_TLAST(m_axis_tlast), 
+                               .M_AXIS_TVALID(m_axis_tvalid), 
+                               .sram_addr_V(sram_addr[16:0]), 
+                               .sram_databus_t(XLXN_57), 
+                               .sram_databus_V_o(sram_databus_o[7:0]), 
+                               .sram_noe(sram_noe), 
+                               .sram_nwe(sram_nwe), 
+                               .S_AXIS_TREADY(s_axis_tready));
+endmodule

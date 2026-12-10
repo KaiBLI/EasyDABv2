@@ -1,0 +1,20 @@
+# Output products list for <ifft>
+_xmsgs/pn_parser.xmsgs
+demo_tb/tb_ifft.vhd
+ifft/cmodel/xfft_v8_0_bitacc_cmodel_lin.zip
+ifft/cmodel/xfft_v8_0_bitacc_cmodel_lin64.zip
+ifft/cmodel/xfft_v8_0_bitacc_cmodel_nt.zip
+ifft/cmodel/xfft_v8_0_bitacc_cmodel_nt64.zip
+ifft/doc/ds808_xfft.pdf
+ifft/doc/xfft_v8_0_readme.txt
+ifft/doc/xfft_v8_0_vinfo.html
+ifft.asy
+ifft.gise
+ifft.ngc
+ifft.sym
+ifft.v
+ifft.veo
+ifft.xco
+ifft.xise
+ifft_flist.txt
+ifft_xmdf.tcl

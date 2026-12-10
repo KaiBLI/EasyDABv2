@@ -1,0 +1,251 @@
+
+
+;---------------------------------------------------
+; Set 3 wire SPI
+;---------------------------------------------------
+
+; set s3 as power down feature
+dac_initialize:
+                      OUTPUTK SPI_transfer_dac, SPI_control_out_port
+                      ;STORE s8, 00 ; reg id val is first pos
+                      ; read DAC status
+                      ; CFR1: clear cci, inv sic filer enable
+                      ;LOAD sF, s3
+; FIX 28-12-2015
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(00, 00, 00, 00)) ; CFR1
+                      calltable(SPI_DAC_tx_rx, s2,  pbhex(00, 00, 60, 00)) ; CFR1
+                      LOAD s2, s3
+                      OR s2, 00000010'b ; SPI 3 wire mode!!!
+                      CALL SPI_DAC_tx_rx
+
+                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+;                      OUTPUTK SPI_transfer_spi_r, SPI_control_out_port
+
+;                      CALL send_CR
+
+                      JUMP dac_transfer_update
+;                       RETURN
+
+
+;SPI_DAC_noisy_io:
+;                       LOAD sF, s2
+;                       LOAD s4, s2
+;                       CALL send_hex_byte
+;                       LOAD s5, "|"
+;                       CALL UART_TX
+;                       LOAD s2, sF
+;                       CALL SPI_DAC_tx_rx
+;                       LOAD s4, s2
+;                       CALL send_hex_byte
+;                       JUMP send_space
+;
+;                       JUMP SPI_DAC_tx_rx
+;                       RETURN
+
+
+dac_configure_all:
+;                      callstring(UART_TX, s5, `DAC:')
+                      LOAD s3, 00
+                      CALL dac_initialize
+
+                      CALL delay_20ms
+; SAMPLE:
+;0x00: 0x00,0x00,0x00,0x02
+;0x01: 0x00,0x04,0x28,0x20
+;0x02: 0x0D,0x0F,0x41,0x50
+;0x03: 0x00,0x00,0x7F,0xFF
+;0x0E: 0xF0,0x80,0x00,0x00,0x2D,0x8D,0xDD,0xDD //f=174.928MHz
+
+;My:
+;80    00 40 00 02
+;81    00 00 0c 20
+;82    09 1f 41 2a
+;83    00 00 7f ff
+                      OUTPUTK SPI_transfer_dac, SPI_control_out_port
+                      ;//CFR2: profile reg as ASF source | PDCLK Enable | PDCLK Invert | sync timing validation disable
+                      ;//spi_simple2_write(dh, 0x01, 0x01000C20,4);
+                      ;sdrtx_spi_write (dh, 0x01, 0x01000C20, 4);
+                      ;FIX 25.12.2015
+                      ;calltable(SPI_DAC_tx_rx, s2,  pbhex(01, 01, 00, 0C, 20)) ; CFR2
+;FIX 28-12-2015 (less power):
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(01, 00, 00, 0C, 20)) ; CFR2
+                      calltable(SPI_DAC_tx_rx, s2,  pbhex(01, 00, 00, 0C, 20)) ; CFR2
+                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+                      CALL delay_20ms
+;FIX 28-12-2015 (less power):
+                      OUTPUTK SPI_transfer_dac, SPI_control_out_port
+                      ;sdrtx_spi_write (dh, 0x03, 0x000000ff, 4); //Auxiliary DAC Control Registe
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(03, 00, 00, 00, 7F)) ; CFR2
+                      calltable(SPI_DAC_tx_rx, s2,  pbhex(03, 00, 00, 7F, FF)) ; CFR2
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(03, 00, 00, 7F, FF)) ; CFR2
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(03, 00, 00, 7F, 7F)) ; CFR2
+                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+                      CALL delay_20ms
+
+
+; UPDATE 04.02.2016, calculated:
+;PLL Frequency: 516.096 MHz, SR=2048, CCI_RATE=63, N=21, vco_sel=0x01 CFR3=0x1138c12a
+;PLL Frequency: 540.672 MHz, SR=4096, CCI_RATE=33, N=22, vco_sel=0x02 CFR3=0x1238c12c
+;PLL Frequency: 516.096 MHz, SR=6144, CCI_RATE=21, N=21, vco_sel=0x01 CFR3=0x1138c12a
+;PLL Frequency: 589.824 MHz, SR=8192, CCI_RATE=18, N=24, vco_sel=0x02 CFR3=0x1238c130
+;PLL Frequency: 540.672 MHz, SR=12288, CCI_RATE=11, N=22, vco_sel=0x02 CFR3=0x1238c12c
+;PLL Frequency: 589.824 MHz, SR=16384, CCI_RATE=9, N=24, vco_sel=0x02 CFR3=0x1238c130
+
+;(63⋅4 ⋅ 2048000)/24576000 => 21 =>  516096000
+;(63⋅4 ⋅ 4096000)/24576000 => 42 => 1032192000
+;(42⋅4 ⋅ 6144000)/24576000 => 42 => 1032192000 ( 2x value )
+;(60⋅4 ⋅ 4096000)/24576000 => 40 =>  983040000
+;(30⋅4 ⋅ 8192000)/24576000 => 40 =>  983040000
+
+                      OUTPUTK SPI_transfer_dac, SPI_control_out_port
+                      ;//CFR3: DRV0=1 | VCO_SEL=1 | I_CP=2 | REFCLK_IN_BYPASS | N=0x2A
+                      ;//sr=2048 spi_simple2_write(0x02, 4, 0x1118c12a);
+                      ;//CFR3: DRV0=1 | VCO_SEL=101 | I_CP=2 | REFCLK_IN_BYPASS | N=0x54
+                      ;//sr=4096 spi_simple2_write(0x02, 4, 0x1518c154);
+                      ;FIX 25.12.2015
+                      ;calltable(SPI_DAC_tx_rx, s2,  pbhex(02, 11, 18, C1, 2A)) ; CFR3
+                      ;//CFR3: DRV0=0 | VCO_SEL=1 | I_CP=2 | REFCLK_IN_BYPASS | N=0x2A
+;FIX 28-12-2015 (less cp current):
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(02, 09, 1F, 41, 2A)) ; CFR3
+;FIX 28-12-2015 (upsampled to 1032192000):
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(02, 09, 1F, 41, 54)) ; CFR3
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(02, 0D, 1F, 41, 54)) ; CFR3
+
+;FIX 04-02-2016 (upsampled to 589824000):
+                      calltable(SPI_DAC_tx_rx, s2,  pbhex(02, 0A, 1F, 41, 30)) ; CFR3
+
+;;FIX 29-12-2015 (upsampled to 983040000):
+;                      calltable(SPI_DAC_tx_rx, s2,  pbhex(02, 0D, 1F, 41, 50)) ; CFR3
+                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+                      CALL delay_20ms
+;;FTW: 2^32 / (24576000 * 21) * 194064000 => 1615006800 or: 0x60430C00
+
+
+
+                      FETCH s2, 00 ; must be 0x80 for dac initialize from FLASH
+                      FETCH s3, 1D ; must be 0x0e for dac register id
+                      COMPARE s2, 80
+                      COMPARECY s3, 0E
+                      JUMP NZ, dac_transfer_update
+;                      JUMP NZ, dac_init_freq_ampli_def
+;                      callstring(UART_TX, s5, `F')
+;                      JUMP dac_init_freq_ampli
+;dac_init_freq_ampli_def:
+;                      callstring(UART_TX, s5, `D')
+;                      ; Default is 45.000 MHz
+;                      storetable(0x1D, s3, pbhex(0E, FC, 7F, 00, 00, 16, 52, 49, 00))
+;dac_init_freq_ampli:
+                      LOAD s3, 1D ; spm ptr
+                      CALL dac_io_custom_8_spm
+;
+dac_transfer_update:
+                      ; update DAC register
+                      CALL delay_20ms
+                      OUTPUTK SPI_transfer_dac_u, SPI_control_out_port
+                      CALL delay_20ms
+                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+                      RETURN
+
+;                      OUTPUTK SPI_transfer_dac, SPI_control_out_port
+;                      ;qduc
+;                      calltable(SPI_DAC_noisy_io, s2,  pbhex(0E, FC, FF, 00, 00, 60, 43, 0C, 31)) ; CFR2
+;                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+;                      OUTPUTK SPI_transfer_dac, SPI_control_out_port
+;
+;                      LOAD s2, 81
+;                      CALL SPI_DAC_tx_rx
+;                      CALL delay_1ms
+;                      CALL SPI_DAC_tx_rx
+;                      LOAD s4, s2
+;                      CALL send_hex_byte
+;                      CALL SPI_DAC_tx_rx
+;                      LOAD s4, s2
+;                      CALL send_hex_byte
+;                      CALL SPI_DAC_tx_rx
+;                      LOAD s4, s2
+;                      CALL send_hex_byte
+;                      CALL SPI_DAC_tx_rx
+;                      LOAD s4, s2
+;                      CALL send_hex_byte
+;
+;                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+;                      JUMP send_CR
+
+; values is in SPM [s3]
+dac_io_custom_8_spm:
+                      OUTPUTK SPI_transfer_dac, SPI_control_out_port
+                      LOAD s4, s3 ; spm ptr
+                      ADD s4, 9'd ; spm ptr last pos
+dac_io_8_spm:
+                      FETCH s2, (s3)
+                      CALL SPI_DAC_tx_rx
+                      STORE s2, (s3)
+                      ADD s3, 1'd
+                      COMPARE s3, s4
+                      JUMP NZ, dac_io_8_spm
+                      ;JUMP C, dac_io_8_spm ; lower
+
+                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+;                      OUTPUTK SPI_transfer_spi_r, SPI_control_out_port
+                      RETURN
+
+;                      JUMP send_CR
+;                       LOAD s2, 81 ; read CFR2
+;                       CALL SPI_DAC_tx_rx_first
+;                       ;FAKE LOAD s2, 81 ; read CFR2
+;                       CALL SPI_DAC_tx_rx
+;                       LOAD s4, s2
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;
+;                       CALL SPI_DAC_tx_rx
+;                       LOAD s4, s2
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;
+;                       CALL SPI_DAC_tx_rx
+;                       LOAD s4, s2
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;
+;                       CALL SPI_DAC_tx_rx_last
+;                       LOAD s4, s2
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;                       RETURN
+
+
+; s8 = bytes to i/o transfer
+; s9 = FF= write only, less == location in SPM to write answer
+;dac_transfer_message:
+;                      OUTPUTK SPI_transfer_dac, SPI_control_out_port
+;
+;dac_transfer_message0:
+;                      CALL@ (sB, sA)
+;                      COMPARE s2, 00                    ;terminate on NUL character
+;                      RETURN Z
+;
+;;                      LOAD s4, s2
+;;                      CALL send_hex_byte
+;;
+;;                      CALL SPI_DAC_tx_rx
+;                      CALL SPI_DAC_noisy_io
+;                      COMPARE s9, FF
+;                      JUMP Z, dac_transfer_not_read ; writing only?
+;                      STORE s2, (s9) ; save readed
+;
+;dac_transfer_not_read:
+;                      TEST s8, 00001111'b
+;                      CALL Z, send_CR
+;
+;                      ADD sB, 1'd
+;                      ADDCY sA, 0'd
+;
+;                      SUB s8, 1'd
+;                      JUMP NZ, dac_transfer_message0
+;
+;                      OUTPUTK SPI_transfer_end, SPI_control_out_port
+;
+;                      COMPARE s9, FF
+;                      RETURN NZ ; is read operation, no need for update
+

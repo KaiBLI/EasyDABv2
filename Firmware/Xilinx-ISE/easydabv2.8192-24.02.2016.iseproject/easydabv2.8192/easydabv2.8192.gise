@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<generated_project xmlns="http://www.xilinx.com/XMLSchema" xmlns:xil_pn="http://www.xilinx.com/XMLSchema">
+
+  <!--                                                          -->
+
+  <!--             For tool use only. Do not edit.              -->
+
+  <!--                                                          -->
+
+  <!-- ProjectNavigator created generated project file.         -->
+
+  <!-- For use in tracking generated file and other information -->
+
+  <!-- allowing preservation of process status.                 -->
+
+  <!--                                                          -->
+
+  <!-- Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved. -->
+
+  <version xmlns="http://www.xilinx.com/XMLSchema">11.1</version>
+
+  <sourceproject xmlns="http://www.xilinx.com/XMLSchema" xil_pn:fileType="FILE_XISE" xil_pn:name="easydabv2.8192.xise"/>
+
+  <files xmlns="http://www.xilinx.com/XMLSchema">
+    <file xil_pn:fileType="FILE_DIRECTORY" xil_pn:name="_ngo"/>
+    <file xil_pn:fileType="FILE_XMSGS" xil_pn:name="_xmsgs/bitgen.xmsgs"/>
+    <file xil_pn:fileType="FILE_XMSGS" xil_pn:name="_xmsgs/map.xmsgs"/>
+    <file xil_pn:fileType="FILE_XMSGS" xil_pn:name="_xmsgs/ngdbuild.xmsgs"/>
+    <file xil_pn:fileType="FILE_XMSGS" xil_pn:name="_xmsgs/par.xmsgs"/>
+    <file xil_pn:fileType="FILE_XMSGS" xil_pn:name="_xmsgs/trce.xmsgs"/>
+    <file xil_pn:fileType="FILE_XMSGS" xil_pn:name="_xmsgs/xst.xmsgs"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_VERILOG" xil_pn:name="dab_preparator.vf"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_BITGEN_REPORT" xil_pn:name="easydabv2_8192.bgn" xil_pn:subbranch="FPGAConfiguration"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_BIT" xil_pn:name="easydabv2_8192.bit" xil_pn:subbranch="FPGAConfiguration"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_NGDBUILD_LOG" xil_pn:name="easydabv2_8192.bld"/>
+    <file xil_pn:fileType="FILE_CMD_LOG" xil_pn:name="easydabv2_8192.cmd_log"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_BITGEN_DRC" xil_pn:name="easydabv2_8192.drc" xil_pn:subbranch="FPGAConfiguration"/>
+    <file xil_pn:fileType="FILE_JHD" xil_pn:name="easydabv2_8192.jhd"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_LSO" xil_pn:name="easydabv2_8192.lso"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_NCD" xil_pn:name="easydabv2_8192.ncd" xil_pn:subbranch="Par"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_NGC" xil_pn:name="easydabv2_8192.ngc"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_NGD" xil_pn:name="easydabv2_8192.ngd"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_NGR" xil_pn:name="easydabv2_8192.ngr"/>
+    <file xil_pn:fileType="FILE_PAD_MISC" xil_pn:name="easydabv2_8192.pad"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_PAR_REPORT" xil_pn:name="easydabv2_8192.par" xil_pn:subbranch="Par"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_PCF" xil_pn:name="easydabv2_8192.pcf" xil_pn:subbranch="Map"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_XST_PROJECT" xil_pn:name="easydabv2_8192.prj"/>
+    <file xil_pn:fileType="FILE_TRCE_MISC" xil_pn:name="easydabv2_8192.ptwx"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_XST_STX" xil_pn:name="easydabv2_8192.stx"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_XST_REPORT" xil_pn:name="easydabv2_8192.syr"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_TIMING_TXT_REPORT" xil_pn:name="easydabv2_8192.twr" xil_pn:subbranch="Par"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_TIMING_XML_REPORT" xil_pn:name="easydabv2_8192.twx" xil_pn:subbranch="Par"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_UNROUTES" xil_pn:name="easydabv2_8192.unroutes" xil_pn:subbranch="Par"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_BITGEN_REPORT" xil_pn:name="easydabv2_8192.ut" xil_pn:subbranch="FPGAConfiguration"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_VERILOG" xil_pn:name="easydabv2_8192.vf"/>
+    <file xil_pn:fileType="FILE_XPI" xil_pn:name="easydabv2_8192.xpi"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_XST" xil_pn:name="easydabv2_8192.xst"/>
+    <file xil_pn:fileType="FILE_HTML" xil_pn:name="easydabv2_8192_envsettings.html"/>
+    <file xil_pn:fileType="FILE_NCD" xil_pn:name="easydabv2_8192_guide.ncd" xil_pn:origination="imported"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_MAP_REPORT" xil_pn:name="easydabv2_8192_map.map" xil_pn:subbranch="Map"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_MAP_REPORT" xil_pn:name="easydabv2_8192_map.mrp" xil_pn:subbranch="Map"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_NCD" xil_pn:name="easydabv2_8192_map.ncd" xil_pn:subbranch="Map"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_NGM" xil_pn:name="easydabv2_8192_map.ngm" xil_pn:subbranch="Map"/>
+    <file xil_pn:fileType="FILE_XRPT" xil_pn:name="easydabv2_8192_map.xrpt"/>
+    <file xil_pn:fileType="FILE_XRPT" xil_pn:name="easydabv2_8192_ngdbuild.xrpt"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_PAD_EXCEL_REPORT" xil_pn:name="easydabv2_8192_pad.csv" xil_pn:subbranch="Par"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_PAD_TXT_REPORT" xil_pn:name="easydabv2_8192_pad.txt" xil_pn:subbranch="Par"/>
+    <file xil_pn:fileType="FILE_XRPT" xil_pn:name="easydabv2_8192_par.xrpt"/>
+    <file xil_pn:fileType="FILE_HTML" xil_pn:name="easydabv2_8192_summary.html"/>
+    <file xil_pn:fileType="FILE_FITTER_REPORT" xil_pn:name="easydabv2_8192_summary.xml"/>
+    <file xil_pn:fileType="FILE_WEBTALK" xil_pn:name="easydabv2_8192_usage.xml"/>
+    <file xil_pn:fileType="FILE_XRPT" xil_pn:name="easydabv2_8192_xst.xrpt"/>
+    <file xil_pn:fileType="FILE_LOG" xil_pn:name="ipcore_dir/coregen.log"/>
+    <file xil_pn:fileType="FILE_ASY" xil_pn:name="ipcore_dir/dual_port_9k_bram.asy" xil_pn:origination="imported"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_NGC" xil_pn:name="ipcore_dir/dual_port_9k_bram.ngc" xil_pn:origination="imported"/>
+    <file xil_pn:fileType="FILE_SYMBOL" xil_pn:name="ipcore_dir/dual_port_9k_bram.sym" xil_pn:origination="imported"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_VERILOG" xil_pn:name="ipcore_dir/dual_port_9k_bram.v" xil_pn:origination="imported"/>
+    <file xil_pn:fileType="FILE_VEO" xil_pn:name="ipcore_dir/dual_port_9k_bram.veo" xil_pn:origination="imported"/>
+    <file xil_pn:branch="Implementation" xil_pn:fileType="FILE_VERILOG" xil_pn:name="timeinterleave_wrapper.vf"/>
+    <file xil_pn:fileType="FILE_HTML" xil_pn:name="usage_statistics_webtalk.html"/>
+    <file xil_pn:fileType="FILE_LOG" xil_pn:name="webtalk.log"/>
+    <file xil_pn:fileType="FILE_FITTER_REPORT" xil_pn:name="webtalk_pn.xml"/>
+    <file xil_pn:fileType="FILE_DIRECTORY" xil_pn:name="xlnx_auto_0_xdb"/>
+    <file xil_pn:fileType="FILE_DIRECTORY" xil_pn:name="xst"/>
+  </files>
+
+  <transforms xmlns="http://www.xilinx.com/XMLSchema">
+    <transform xil_pn:end_ts="1454616752" xil_pn:name="TRAN_copyInitialToXSTAbstractSynthesis" xil_pn:start_ts="1454616752">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+    </transform>
+    <transform xil_pn:end_ts="1454684527" xil_pn:in_ck="4820739308692477212" xil_pn:name="TRAN_schematicsToHdl" xil_pn:prop_ck="-4341238916975302526" xil_pn:start_ts="1454684526">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <outfile xil_pn:name="dab_preparator.vf"/>
+      <outfile xil_pn:name="easydabv2_8192.vf"/>
+      <outfile xil_pn:name="timeinterleave_wrapper.vf"/>
+    </transform>
+    <transform xil_pn:end_ts="1454685534" xil_pn:in_ck="7826804938072385255" xil_pn:name="TRAN_regenerateCores" xil_pn:prop_ck="5412899598527880536" xil_pn:start_ts="1454685534">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <outfile xil_pn:name="ipcore_dir/clock_gen.v"/>
+      <outfile xil_pn:name="ipcore_dir/dual_port_9k_bram.ngc"/>
+      <outfile xil_pn:name="ipcore_dir/dual_port_9k_bram.v"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_32bit.ngc"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_32bit.v"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_in.ngc"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_in.v"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_in_add.ngc"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_in_add.v"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_in_add_1k.ngc"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_in_add_1k.v"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_out_18bit.ngc"/>
+      <outfile xil_pn:name="ipcore_dir/fifo_out_18bit.v"/>
+      <outfile xil_pn:name="ipcore_dir/fir_2x.ngc"/>
+      <outfile xil_pn:name="ipcore_dir/fir_2x.v"/>
+      <outfile xil_pn:name="ipcore_dir/ifft.ngc"/>
+      <outfile xil_pn:name="ipcore_dir/ifft.v"/>
+    </transform>
+    <transform xil_pn:name="TRAN_SubProjectAbstractToPreProxy">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+    </transform>
+    <transform xil_pn:end_ts="1454616753" xil_pn:name="TRAN_xawsTohdl" xil_pn:prop_ck="7840701240150318468" xil_pn:start_ts="1454616753">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+    </transform>
+    <transform xil_pn:end_ts="1454616753" xil_pn:in_ck="2776404200655252234" xil_pn:name="TRAN_SubProjectPreToStructuralProxy" xil_pn:prop_ck="250970745955965653" xil_pn:start_ts="1454616753">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+    </transform>
+    <transform xil_pn:end_ts="1454616753" xil_pn:name="TRAN_platgen" xil_pn:prop_ck="7572643125253615778" xil_pn:start_ts="1454616753">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+    </transform>
+    <transform xil_pn:end_ts="1454685567" xil_pn:in_ck="-3326879734888232553" xil_pn:name="TRANEXT_xstsynthesize_spartan6" xil_pn:prop_ck="2734462968378350677" xil_pn:start_ts="1454685534">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="WarningsGenerated"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <status xil_pn:value="OutOfDateForOutputs"/>
+      <status xil_pn:value="OutputChanged"/>
+      <outfile xil_pn:name="_xmsgs/xst.xmsgs"/>
+      <outfile xil_pn:name="easydabv2_8192.jhd"/>
+      <outfile xil_pn:name="easydabv2_8192.lso"/>
+      <outfile xil_pn:name="easydabv2_8192.ngc"/>
+      <outfile xil_pn:name="easydabv2_8192.ngr"/>
+      <outfile xil_pn:name="easydabv2_8192.prj"/>
+      <outfile xil_pn:name="easydabv2_8192.stx"/>
+      <outfile xil_pn:name="easydabv2_8192.syr"/>
+      <outfile xil_pn:name="easydabv2_8192.xst"/>
+      <outfile xil_pn:name="easydabv2_8192_xst.xrpt"/>
+      <outfile xil_pn:name="webtalk_pn.xml"/>
+      <outfile xil_pn:name="xst"/>
+    </transform>
+    <transform xil_pn:end_ts="1454616780" xil_pn:in_ck="-2583005250125830803" xil_pn:name="TRAN_compileBCD2" xil_pn:prop_ck="9072203302365035926" xil_pn:start_ts="1454616780">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+    </transform>
+    <transform xil_pn:end_ts="1454685576" xil_pn:in_ck="5043782899968738818" xil_pn:name="TRANEXT_ngdbuild_FPGA" xil_pn:prop_ck="-5032080460231243143" xil_pn:start_ts="1454685567">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="WarningsGenerated"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <outfile xil_pn:name="_ngo"/>
+      <outfile xil_pn:name="_xmsgs/ngdbuild.xmsgs"/>
+      <outfile xil_pn:name="easydabv2_8192.bld"/>
+      <outfile xil_pn:name="easydabv2_8192.ngd"/>
+      <outfile xil_pn:name="easydabv2_8192_ngdbuild.xrpt"/>
+    </transform>
+    <transform xil_pn:end_ts="1454685703" xil_pn:in_ck="678337949590362760" xil_pn:name="TRANEXT_map_spartan6" xil_pn:prop_ck="1448924893915930207" xil_pn:start_ts="1454685576">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="WarningsGenerated"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <status xil_pn:value="OutOfDateForOutputs"/>
+      <status xil_pn:value="OutputChanged"/>
+      <outfile xil_pn:name="_xmsgs/map.xmsgs"/>
+      <outfile xil_pn:name="easydabv2_8192.pcf"/>
+      <outfile xil_pn:name="easydabv2_8192_map.map"/>
+      <outfile xil_pn:name="easydabv2_8192_map.mrp"/>
+      <outfile xil_pn:name="easydabv2_8192_map.ncd"/>
+      <outfile xil_pn:name="easydabv2_8192_map.ngm"/>
+      <outfile xil_pn:name="easydabv2_8192_map.xrpt"/>
+      <outfile xil_pn:name="easydabv2_8192_summary.xml"/>
+      <outfile xil_pn:name="easydabv2_8192_usage.xml"/>
+    </transform>
+    <transform xil_pn:end_ts="1454685786" xil_pn:in_ck="-7289536234157838943" xil_pn:name="TRANEXT_par_spartan6" xil_pn:prop_ck="-6780099238861732004" xil_pn:start_ts="1454685703">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="WarningsGenerated"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <outfile xil_pn:name="_xmsgs/par.xmsgs"/>
+      <outfile xil_pn:name="easydabv2_8192.ncd"/>
+      <outfile xil_pn:name="easydabv2_8192.pad"/>
+      <outfile xil_pn:name="easydabv2_8192.par"/>
+      <outfile xil_pn:name="easydabv2_8192.ptwx"/>
+      <outfile xil_pn:name="easydabv2_8192.unroutes"/>
+      <outfile xil_pn:name="easydabv2_8192.xpi"/>
+      <outfile xil_pn:name="easydabv2_8192_pad.csv"/>
+      <outfile xil_pn:name="easydabv2_8192_pad.txt"/>
+      <outfile xil_pn:name="easydabv2_8192_par.xrpt"/>
+    </transform>
+    <transform xil_pn:end_ts="1454685809" xil_pn:in_ck="6508493099739631383" xil_pn:name="TRANEXT_bitFile_spartan6" xil_pn:prop_ck="5341574683187206424" xil_pn:start_ts="1454685786">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="WarningsGenerated"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <outfile xil_pn:name="_xmsgs/bitgen.xmsgs"/>
+      <outfile xil_pn:name="easydabv2_8192.bgn"/>
+      <outfile xil_pn:name="easydabv2_8192.bit"/>
+      <outfile xil_pn:name="easydabv2_8192.drc"/>
+      <outfile xil_pn:name="easydabv2_8192.ut"/>
+      <outfile xil_pn:name="usage_statistics_webtalk.html"/>
+      <outfile xil_pn:name="webtalk.log"/>
+      <outfile xil_pn:name="webtalk_pn.xml"/>
+    </transform>
+    <transform xil_pn:end_ts="1454670265" xil_pn:in_ck="6508493099739618529" xil_pn:name="TRAN_configureTargetDevice" xil_pn:prop_ck="-5324886243551662533" xil_pn:start_ts="1454670264">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <status xil_pn:value="OutOfDateForInputs"/>
+      <status xil_pn:value="InputChanged"/>
+    </transform>
+    <transform xil_pn:end_ts="1454690954" xil_pn:in_ck="6508493099739618529" xil_pn:name="TRAN_genImpactFile" xil_pn:prop_ck="7525096600467727589" xil_pn:start_ts="1454690953">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="ReadyToRun"/>
+    </transform>
+    <transform xil_pn:end_ts="1454685786" xil_pn:in_ck="678337949590362628" xil_pn:name="TRAN_postRouteTrce" xil_pn:prop_ck="445577401284416184" xil_pn:start_ts="1454685774">
+      <status xil_pn:value="SuccessfullyRun"/>
+      <status xil_pn:value="WarningsGenerated"/>
+      <status xil_pn:value="ReadyToRun"/>
+      <outfile xil_pn:name="_xmsgs/trce.xmsgs"/>
+      <outfile xil_pn:name="easydabv2_8192.twr"/>
+      <outfile xil_pn:name="easydabv2_8192.twx"/>
+    </transform>
+  </transforms>
+
+</generated_project>

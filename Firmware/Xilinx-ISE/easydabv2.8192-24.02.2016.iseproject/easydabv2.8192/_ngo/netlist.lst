@@ -1,0 +1,20 @@
+/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/easydabv2_8192.ngc 1454685567
+ipcore_dir/fifo_out_18bit.ngc 1454614603
+ipcore_dir/fifo_in_add_1k.ngc 1454614366
+ipcore_dir/fifo_in.ngc 1454614526
+ipcore_dir/fifo_in_add.ngc 1454614444
+ipcore_dir/fir_2x.ngc 1454685519
+ipcore_dir/fifo_32bit.ngc 1454614288
+ipcore_dir/ifft.ngc 1454614768
+ipcore_dir/dual_port_9k_bram.ngc 1454614201
+custom_core_dir/eti_parser_top_v1_00_a/netlist/eti_parser.ngc 1440173647
+custom_core_dir/convolution_top_v1_00_a/netlist/convolution.ngc 1439666519
+custom_core_dir/framemux_top_v1_00_a/netlist/framemux.ngc 1439671848
+custom_core_dir/timeinterleave_top_v1_00_a/netlist/timeinterleave.ngc 1439671288
+custom_core_dir/puncturing_top_v1_00_a/netlist/puncturing.ngc 1439676743
+custom_core_dir/prbs_top_v1_00_a/netlist/prbs.ngc 1439666059
+custom_core_dir/dqpsk_modulator_top_v1_00_a/netlist/dqpsk_modulator.ngc 1434390415
+custom_core_dir/map_interleave_top_v1_00_a/netlist/map_interleave.ngc 1434386737
+custom_core_dir/deinterleave_samples_top_v1_00_a/netlist/deinterleave_samples.ngc 1451559368
+custom_core_dir/pre_ifft_reord_top_v1_00_a/netlist/pre_ifft_reord.ngc 1454504565
+OK

@@ -1,0 +1,3 @@
+MODULE timeinterleave_wrapper
+	SUBMODULE timeinterleave_top
+		INSTANCE XLXI_10

@@ -1,0 +1,989 @@
+--------------------------------------------------------------------------------
+Release 14.7 Trace  (lin64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+
+/media/sda3/opt/Xilinx/14.7/ISE_DS/ISE/bin/lin64/unwrapped/trce -intstyle ise
+-v 3 -s 2 -n 3 -fastpaths -xml easydabv2_8192.twx easydabv2_8192.ncd -o
+easydabv2_8192.twr easydabv2_8192.pcf -ucf easydabv2.ucf
+
+Design file:              easydabv2_8192.ncd
+Physical constraint file: easydabv2_8192.pcf
+Device,package,speed:     xc6slx9,tqg144,C,-2 (PRODUCTION 1.23 2013-10-13)
+Report level:             verbose report
+
+Environment Variable      Effect 
+--------------------      ------ 
+NONE                      No environment variables were set
+--------------------------------------------------------------------------------
+
+INFO:Timing:3412 - To improve timing, see the Timing Closure User Guide (UG612).
+INFO:Timing:2752 - To get complete path coverage, use the unconstrained paths 
+   option. All paths that are not constrained will be reported in the 
+   unconstrained paths section(s) of the report.
+INFO:Timing:3339 - The clock-to-out numbers in this timing report are based on 
+   a 50 Ohm transmission line loading model.  For the details of this model, 
+   and for more information on accounting for different loading conditions, 
+   please see the device datasheet.
+
+================================================================================
+Timing constraint: TS_IFCLK = PERIOD TIMEGRP "IFCLK" 40 ns HIGH 50%;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 0 paths analyzed, 0 endpoints analyzed, 0 failing endpoints
+ 0 timing errors detected. (0 component switching limit errors)
+ Minimum period is  16.000ns.
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: TS_IFCLK = PERIOD TIMEGRP "IFCLK" 40 ns HIGH 50%;
+--------------------------------------------------------------------------------
+Slack: 7.000ns (period - min period limit)
+  Period: 10.000ns
+  Min period limit: 3.000ns (333.333MHz) (Tdcmper_CLKFX)
+  Physical resource: XLXI_152/dcm_sp_inst/CLKFX
+  Logical resource: XLXI_152/dcm_sp_inst/CLKFX
+  Location pin: DCM_X0Y2.CLKFX
+  Clock network: XLXI_152/clkfx
+--------------------------------------------------------------------------------
+Slack: 24.000ns (period - (min low pulse limit / (low pulse / period)))
+  Period: 40.000ns
+  Low pulse: 20.000ns
+  Low pulse limit: 8.000ns (Tdcmpw_CLKIN_25_50)
+  Physical resource: XLXI_152/dcm_sp_inst/CLKIN
+  Logical resource: XLXI_152/dcm_sp_inst/CLKIN
+  Location pin: DCM_X0Y2.CLKIN
+  Clock network: XLXI_152/dcm_sp_inst_ML_NEW_DIVCLK
+--------------------------------------------------------------------------------
+Slack: 24.000ns (period - (min high pulse limit / (high pulse / period)))
+  Period: 40.000ns
+  High pulse: 20.000ns
+  High pulse limit: 8.000ns (Tdcmpw_CLKIN_25_50)
+  Physical resource: XLXI_152/dcm_sp_inst/CLKIN
+  Logical resource: XLXI_152/dcm_sp_inst/CLKIN
+  Location pin: DCM_X0Y2.CLKIN
+  Clock network: XLXI_152/dcm_sp_inst_ML_NEW_DIVCLK
+--------------------------------------------------------------------------------
+
+================================================================================
+Timing constraint: TS_ADI_PDCLK = PERIOD TIMEGRP "ADI_PDCLK" 61 ns HIGH 50%;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 322 paths analyzed, 208 endpoints analyzed, 0 failing endpoints
+ 0 timing errors detected. (0 setup errors, 0 hold errors, 0 component switching limit errors)
+ Minimum period is   4.788ns.
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i (SLICE_X16Y29.AX), 38 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     56.212ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_5 (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i (FF)
+  Requirement:          61.000ns
+  Data Path Delay:      4.740ns (Levels of Logic = 3)
+  Clock Path Skew:      -0.013ns (0.294 - 0.307)
+  Source Clock:         XLXN_678_BUFG rising at 0.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.035ns
+
+  Clock Uncertainty:          0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.000ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_5 to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X13Y27.BQ      Tcko                  0.430   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin<1>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_5
+    SLICE_X10Y25.C5      net (fanout=2)        1.407   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin<5>
+    SLICE_X10Y25.COUT    Topcyc                0.325   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.carrynet<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/v1<2>1
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.gm[3].gms.ms
+    SLICE_X10Y26.CIN     net (fanout=1)        0.003   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.carrynet<3>
+    SLICE_X10Y26.AMUX    Tcina                 0.240   XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/data_p2<6>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.gm[4].gms.ms
+    SLICE_X19Y26.A6      net (fanout=1)        1.087   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0
+    SLICE_X19Y26.A       Tilo                  0.259   XLXN_920
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0_comp1_OR_6_o1
+    SLICE_X16Y29.AX      net (fanout=1)        0.904   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0_comp1_OR_6_o
+    SLICE_X16Y29.CLK     Tdick                 0.085   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    -------------------------------------------------  ---------------------------
+    Total                                      4.740ns (1.339ns logic, 3.401ns route)
+                                                       (28.2% logic, 71.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     56.284ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_0 (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i (FF)
+  Requirement:          61.000ns
+  Data Path Delay:      4.668ns (Levels of Logic = 3)
+  Clock Path Skew:      -0.013ns (0.294 - 0.307)
+  Source Clock:         XLXN_678_BUFG rising at 0.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.035ns
+
+  Clock Uncertainty:          0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.000ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_0 to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X13Y27.AQ      Tcko                  0.430   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin<1>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_0
+    SLICE_X10Y25.A4      net (fanout=2)        1.188   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin<0>
+    SLICE_X10Y25.COUT    Topcya                0.472   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.carrynet<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/v1<0>1
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.gm[3].gms.ms
+    SLICE_X10Y26.CIN     net (fanout=1)        0.003   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.carrynet<3>
+    SLICE_X10Y26.AMUX    Tcina                 0.240   XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/data_p2<6>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.gm[4].gms.ms
+    SLICE_X19Y26.A6      net (fanout=1)        1.087   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0
+    SLICE_X19Y26.A       Tilo                  0.259   XLXN_920
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0_comp1_OR_6_o1
+    SLICE_X16Y29.AX      net (fanout=1)        0.904   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0_comp1_OR_6_o
+    SLICE_X16Y29.CLK     Tdick                 0.085   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    -------------------------------------------------  ---------------------------
+    Total                                      4.668ns (1.486ns logic, 3.182ns route)
+                                                       (31.8% logic, 68.2% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     56.293ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_1 (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i (FF)
+  Requirement:          61.000ns
+  Data Path Delay:      4.659ns (Levels of Logic = 3)
+  Clock Path Skew:      -0.013ns (0.294 - 0.307)
+  Source Clock:         XLXN_678_BUFG rising at 0.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.035ns
+
+  Clock Uncertainty:          0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.000ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_1 to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X13Y27.CQ      Tcko                  0.430   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin<1>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin_1
+    SLICE_X10Y25.A1      net (fanout=2)        1.179   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_bin<1>
+    SLICE_X10Y25.COUT    Topcya                0.472   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.carrynet<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/v1<0>1
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.gm[3].gms.ms
+    SLICE_X10Y26.CIN     net (fanout=1)        0.003   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.carrynet<3>
+    SLICE_X10Y26.AMUX    Tcina                 0.240   XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/data_p2<6>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/c0/gmux.gm[4].gms.ms
+    SLICE_X19Y26.A6      net (fanout=1)        1.087   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0
+    SLICE_X19Y26.A       Tilo                  0.259   XLXN_920
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0_comp1_OR_6_o1
+    SLICE_X16Y29.AX      net (fanout=1)        0.904   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/comp0_comp1_OR_6_o
+    SLICE_X16Y29.CLK     Tdick                 0.085   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    -------------------------------------------------  ---------------------------
+    Total                                      4.659ns (1.486ns logic, 3.173ns route)
+                                                       (31.9% logic, 68.1% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_5 (SLICE_X15Y25.CE), 2 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     57.042ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_5 (FF)
+  Requirement:          61.000ns
+  Data Path Delay:      3.897ns (Levels of Logic = 1)
+  Clock Path Skew:      -0.026ns (0.285 - 0.311)
+  Source Clock:         XLXN_678_BUFG rising at 0.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.035ns
+
+  Clock Uncertainty:          0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.000ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_5
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X16Y29.AQ      Tcko                  0.525   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    SLICE_X11Y29.D3      net (fanout=2)        1.119   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    SLICE_X11Y29.D       Tilo                  0.259   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/ram_rd_en_i1
+    SLICE_X15Y25.CE      net (fanout=4)        1.586   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/ram_rd_en
+    SLICE_X15Y25.CLK     Tceck                 0.408   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count<5>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_5
+    -------------------------------------------------  ---------------------------
+    Total                                      3.897ns (1.192ns logic, 2.705ns route)
+                                                       (30.6% logic, 69.4% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     57.159ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_137/reset_sync_n_7 (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_5 (FF)
+  Requirement:          61.000ns
+  Data Path Delay:      3.784ns (Levels of Logic = 1)
+  Clock Path Skew:      -0.022ns (0.285 - 0.307)
+  Source Clock:         XLXN_678_BUFG rising at 0.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.035ns
+
+  Clock Uncertainty:          0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.000ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_137/reset_sync_n_7 to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_5
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X12Y27.DMUX    Tshcko                0.576   XLXI_137/reset_sync_n<3>
+                                                       XLXI_137/reset_sync_n_7
+    SLICE_X11Y29.D4      net (fanout=3)        0.955   XLXI_137/reset_sync_n<7>
+    SLICE_X11Y29.D       Tilo                  0.259   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/ram_rd_en_i1
+    SLICE_X15Y25.CE      net (fanout=4)        1.586   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/ram_rd_en
+    SLICE_X15Y25.CLK     Tceck                 0.408   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count<5>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_5
+    -------------------------------------------------  ---------------------------
+    Total                                      3.784ns (1.243ns logic, 2.541ns route)
+                                                       (32.8% logic, 67.2% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_3 (SLICE_X15Y25.CE), 2 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     57.045ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_3 (FF)
+  Requirement:          61.000ns
+  Data Path Delay:      3.894ns (Levels of Logic = 1)
+  Clock Path Skew:      -0.026ns (0.285 - 0.311)
+  Source Clock:         XLXN_678_BUFG rising at 0.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.035ns
+
+  Clock Uncertainty:          0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.000ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_3
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X16Y29.AQ      Tcko                  0.525   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    SLICE_X11Y29.D3      net (fanout=2)        1.119   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_fb_i
+    SLICE_X11Y29.D       Tilo                  0.259   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/ram_rd_en_i1
+    SLICE_X15Y25.CE      net (fanout=4)        1.586   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/ram_rd_en
+    SLICE_X15Y25.CLK     Tceck                 0.405   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count<5>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_3
+    -------------------------------------------------  ---------------------------
+    Total                                      3.894ns (1.189ns logic, 2.705ns route)
+                                                       (30.5% logic, 69.5% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     57.162ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_137/reset_sync_n_7 (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_3 (FF)
+  Requirement:          61.000ns
+  Data Path Delay:      3.781ns (Levels of Logic = 1)
+  Clock Path Skew:      -0.022ns (0.285 - 0.307)
+  Source Clock:         XLXN_678_BUFG rising at 0.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.035ns
+
+  Clock Uncertainty:          0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.000ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_137/reset_sync_n_7 to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_3
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X12Y27.DMUX    Tshcko                0.576   XLXI_137/reset_sync_n<3>
+                                                       XLXI_137/reset_sync_n_7
+    SLICE_X11Y29.D4      net (fanout=3)        0.955   XLXI_137/reset_sync_n<7>
+    SLICE_X11Y29.D       Tilo                  0.259   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/ram_rd_en_i1
+    SLICE_X15Y25.CE      net (fanout=4)        1.586   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/ram_rd_en
+    SLICE_X15Y25.CLK     Tceck                 0.405   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count<5>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_3
+    -------------------------------------------------  ---------------------------
+    Total                                      3.781ns (1.240ns logic, 2.541ns route)
+                                                       (32.8% logic, 67.2% route)
+
+--------------------------------------------------------------------------------
+
+Hold Paths: TS_ADI_PDCLK = PERIOD TIMEGRP "ADI_PDCLK" 61 ns HIGH 50%;
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_137/reset_sync_n_3 (SLICE_X12Y27.DX), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.439ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               XLXI_137/reset_sync_n_2 (FF)
+  Destination:          XLXI_137/reset_sync_n_3 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.439ns (Levels of Logic = 0)
+  Clock Path Skew:      0.000ns
+  Source Clock:         XLXN_678_BUFG rising at 61.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: XLXI_137/reset_sync_n_2 to XLXI_137/reset_sync_n_3
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X12Y27.CQ      Tcko                  0.234   XLXI_137/reset_sync_n<3>
+                                                       XLXI_137/reset_sync_n_2
+    SLICE_X12Y27.DX      net (fanout=1)        0.164   XLXI_137/reset_sync_n<2>
+    SLICE_X12Y27.CLK     Tckdi       (-Th)    -0.041   XLXI_137/reset_sync_n<3>
+                                                       XLXI_137/reset_sync_n_3
+    -------------------------------------------------  ---------------------------
+    Total                                      0.439ns (0.275ns logic, 0.164ns route)
+                                                       (62.6% logic, 37.4% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg (SLICE_X13Y44.A6), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.440ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.440ns (Levels of Logic = 1)
+  Clock Path Skew:      0.000ns
+  Source Clock:         XLXN_678_BUFG rising at 61.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X13Y44.AQ      Tcko                  0.198   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg
+    SLICE_X13Y44.A6      net (fanout=3)        0.027   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg
+    SLICE_X13Y44.CLK     Tah         (-Th)    -0.215   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/Mmux_rd_rst_asreg_GND_12_o_MUX_2_o11
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/rstblk/rd_rst_asreg
+    -------------------------------------------------  ---------------------------
+    Total                                      0.440ns (0.413ns logic, 0.027ns route)
+                                                       (93.9% logic, 6.1% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg_0 (SLICE_X11Y29.AX), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.447ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[1].rd_stg_inst/Q_reg_0 (FF)
+  Destination:          XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg_0 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.450ns (Levels of Logic = 0)
+  Clock Path Skew:      0.003ns (0.042 - 0.039)
+  Source Clock:         XLXN_678_BUFG rising at 61.000ns
+  Destination Clock:    XLXN_678_BUFG rising at 61.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[1].rd_stg_inst/Q_reg_0 to XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg_0
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X10Y28.AQ      Tcko                  0.200   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/D<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[1].rd_stg_inst/Q_reg_0
+    SLICE_X11Y29.AX      net (fanout=1)        0.191   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/D<0>
+    SLICE_X11Y29.CLK     Tckdi       (-Th)    -0.059   XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg<3>
+                                                       XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[2].rd_stg_inst/Q_reg_0
+    -------------------------------------------------  ---------------------------
+    Total                                      0.450ns (0.259ns logic, 0.191ns route)
+                                                       (57.6% logic, 42.4% route)
+
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: TS_ADI_PDCLK = PERIOD TIMEGRP "ADI_PDCLK" 61 ns HIGH 50%;
+--------------------------------------------------------------------------------
+Slack: 57.430ns (period - min period limit)
+  Period: 61.000ns
+  Min period limit: 3.570ns (280.112MHz) (Trper_CLKB(Fmax))
+  Physical resource: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM9.ram/CLKBRDCLK
+  Logical resource: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM9.ram/CLKBRDCLK
+  Location pin: RAMB8_X0Y15.CLKBRDCLK
+  Clock network: XLXN_678_BUFG
+--------------------------------------------------------------------------------
+Slack: 58.334ns (period - min period limit)
+  Period: 61.000ns
+  Min period limit: 2.666ns (375.094MHz) (Tbcper_I)
+  Physical resource: XLXN_678_BUFG/I0
+  Logical resource: XLXN_678_BUFG/I0
+  Location pin: BUFGMUX_X2Y4.I0
+  Clock network: XLXN_678
+--------------------------------------------------------------------------------
+Slack: 60.520ns (period - min period limit)
+  Period: 61.000ns
+  Min period limit: 0.480ns (2083.333MHz) (Tcp)
+  Physical resource: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/gsync_stage[1].wr_stg_inst/D<7>/CLK
+  Logical resource: XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_pntr_gc_0/CK
+  Location pin: SLICE_X8Y24.CLK
+  Clock network: XLXN_678_BUFG
+--------------------------------------------------------------------------------
+
+================================================================================
+Timing constraint: TS_XLXI_152_clkfx = PERIOD TIMEGRP "XLXI_152_clkfx" TS_IFCLK 
+/ 4 HIGH 50%;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 139469 paths analyzed, 23609 endpoints analyzed, 0 failing endpoints
+ 0 timing errors detected. (0 setup errors, 0 hold errors, 0 component switching limit errors)
+ Minimum period is   9.691ns.
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_155/spi_ss_4 (OLOGIC_X11Y60.OCE), 10 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     0.309ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi_ss_4 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.954ns (Levels of Logic = 3)
+  Clock Path Skew:      0.498ns (1.159 - 0.661)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi_ss_4
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA4    Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X0Y36.C1       net (fanout=7)        1.106   XLXI_155/instruction<4>
+    SLICE_X0Y36.CMUX     Tilo                  0.326   XLXI_155/processor/KCPSM6_REG0
+                                                       XLXI_155/processor/lower_reg_banks_RAMC
+    SLICE_X9Y35.C5       net (fanout=2)        1.101   XLXI_155/processor/sy<2>
+    SLICE_X9Y35.CMUX     Tilo                  0.337   XLXI_155/processor/KCPSM6_PORT_ID
+                                                       XLXI_155/processor/data_path_loop[2].output_data.sy_kk_mux_lut/LUT5
+    SLICE_X9Y33.D3       net (fanout=43)       0.702   XLXI_155/port_id<2>
+    SLICE_X9Y33.D        Tilo                  0.259   XLXI_262/XLXI_67/puncturing_S_AXIS_if_U/input_V_data_V_fifo/full
+                                                       XLXI_155/_n0057_inv1
+    OLOGIC_X11Y60.OCE    net (fanout=7)        3.014   XLXI_155/_n0057_inv
+    OLOGIC_X11Y60.CLK0   Tooceck               1.009   XLXI_155/spi_ss<4>
+                                                       XLXI_155/spi_ss_4
+    -------------------------------------------------  ---------------------------
+    Total                                      9.954ns (4.031ns logic, 5.923ns route)
+                                                       (40.5% logic, 59.5% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     0.465ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi_ss_4 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.798ns (Levels of Logic = 3)
+  Clock Path Skew:      0.498ns (1.159 - 0.661)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi_ss_4
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA6    Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X0Y36.C3       net (fanout=7)        0.950   XLXI_155/instruction<6>
+    SLICE_X0Y36.CMUX     Tilo                  0.326   XLXI_155/processor/KCPSM6_REG0
+                                                       XLXI_155/processor/lower_reg_banks_RAMC
+    SLICE_X9Y35.C5       net (fanout=2)        1.101   XLXI_155/processor/sy<2>
+    SLICE_X9Y35.CMUX     Tilo                  0.337   XLXI_155/processor/KCPSM6_PORT_ID
+                                                       XLXI_155/processor/data_path_loop[2].output_data.sy_kk_mux_lut/LUT5
+    SLICE_X9Y33.D3       net (fanout=43)       0.702   XLXI_155/port_id<2>
+    SLICE_X9Y33.D        Tilo                  0.259   XLXI_262/XLXI_67/puncturing_S_AXIS_if_U/input_V_data_V_fifo/full
+                                                       XLXI_155/_n0057_inv1
+    OLOGIC_X11Y60.OCE    net (fanout=7)        3.014   XLXI_155/_n0057_inv
+    OLOGIC_X11Y60.CLK0   Tooceck               1.009   XLXI_155/spi_ss<4>
+                                                       XLXI_155/spi_ss_4
+    -------------------------------------------------  ---------------------------
+    Total                                      9.798ns (4.031ns logic, 5.767ns route)
+                                                       (41.1% logic, 58.9% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     0.477ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi_ss_4 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.786ns (Levels of Logic = 3)
+  Clock Path Skew:      0.498ns (1.159 - 0.661)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi_ss_4
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA5    Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X0Y36.C2       net (fanout=7)        0.938   XLXI_155/instruction<5>
+    SLICE_X0Y36.CMUX     Tilo                  0.326   XLXI_155/processor/KCPSM6_REG0
+                                                       XLXI_155/processor/lower_reg_banks_RAMC
+    SLICE_X9Y35.C5       net (fanout=2)        1.101   XLXI_155/processor/sy<2>
+    SLICE_X9Y35.CMUX     Tilo                  0.337   XLXI_155/processor/KCPSM6_PORT_ID
+                                                       XLXI_155/processor/data_path_loop[2].output_data.sy_kk_mux_lut/LUT5
+    SLICE_X9Y33.D3       net (fanout=43)       0.702   XLXI_155/port_id<2>
+    SLICE_X9Y33.D        Tilo                  0.259   XLXI_262/XLXI_67/puncturing_S_AXIS_if_U/input_V_data_V_fifo/full
+                                                       XLXI_155/_n0057_inv1
+    OLOGIC_X11Y60.OCE    net (fanout=7)        3.014   XLXI_155/_n0057_inv
+    OLOGIC_X11Y60.CLK0   Tooceck               1.009   XLXI_155/spi_ss<4>
+                                                       XLXI_155/spi_ss_4
+    -------------------------------------------------  ---------------------------
+    Total                                      9.786ns (4.031ns logic, 5.755ns route)
+                                                       (41.2% logic, 58.8% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_155/spi/tx_reg_7 (OLOGIC_X10Y0.D1), 11 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     0.404ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi/tx_reg_7 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.855ns (Levels of Logic = 3)
+  Clock Path Skew:      0.494ns (1.248 - 0.754)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi/tx_reg_7
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA8    Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X4Y37.D1       net (fanout=6)        1.119   XLXI_155/instruction<8>
+    SLICE_X4Y37.D        Tilo                  0.254   XLXI_155/processor/KCPSM6_REG1
+                                                       XLXI_155/processor/upper_reg_banks_RAMD_D1
+    SLICE_X4Y36.A3       net (fanout=6)        0.576   XLXI_155/processor/sx<7>
+    SLICE_X4Y36.A        Tilo                  0.254   XLXI_155/processor/KCPSM6_OUT_PORT
+                                                       XLXI_155/processor/data_path_loop[6].second_operand.out_port_lut/LUT6
+    SLICE_X21Y2.C4       net (fanout=3)        3.552   XLXN_808<7>
+    SLICE_X21Y2.C        Tilo                  0.259   XLXI_262/XLXI_22/convolution_U/p_027_1_i_reg_263<6>
+                                                       XLXI_155/spi/Mmux_tx_reg[7]_tx_reg[6]_mux_11_OUT81
+    OLOGIC_X10Y0.D1      net (fanout=1)        0.563   XLXI_155/spi/tx_reg[7]_tx_reg[6]_mux_11_OUT<7>
+    OLOGIC_X10Y0.CLK0    Todck                 1.178   XLXI_155/spi/tx_reg<7>
+                                                       XLXI_155/spi/tx_reg_7
+    -------------------------------------------------  ---------------------------
+    Total                                      9.855ns (4.045ns logic, 5.810ns route)
+                                                       (41.0% logic, 59.0% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     0.429ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi/tx_reg_7 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.830ns (Levels of Logic = 3)
+  Clock Path Skew:      0.494ns (1.248 - 0.754)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi/tx_reg_7
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA9    Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X4Y37.D2       net (fanout=6)        1.094   XLXI_155/instruction<9>
+    SLICE_X4Y37.D        Tilo                  0.254   XLXI_155/processor/KCPSM6_REG1
+                                                       XLXI_155/processor/upper_reg_banks_RAMD_D1
+    SLICE_X4Y36.A3       net (fanout=6)        0.576   XLXI_155/processor/sx<7>
+    SLICE_X4Y36.A        Tilo                  0.254   XLXI_155/processor/KCPSM6_OUT_PORT
+                                                       XLXI_155/processor/data_path_loop[6].second_operand.out_port_lut/LUT6
+    SLICE_X21Y2.C4       net (fanout=3)        3.552   XLXN_808<7>
+    SLICE_X21Y2.C        Tilo                  0.259   XLXI_262/XLXI_22/convolution_U/p_027_1_i_reg_263<6>
+                                                       XLXI_155/spi/Mmux_tx_reg[7]_tx_reg[6]_mux_11_OUT81
+    OLOGIC_X10Y0.D1      net (fanout=1)        0.563   XLXI_155/spi/tx_reg[7]_tx_reg[6]_mux_11_OUT<7>
+    OLOGIC_X10Y0.CLK0    Todck                 1.178   XLXI_155/spi/tx_reg<7>
+                                                       XLXI_155/spi/tx_reg_7
+    -------------------------------------------------  ---------------------------
+    Total                                      9.830ns (4.045ns logic, 5.785ns route)
+                                                       (41.1% logic, 58.9% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     0.442ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi/tx_reg_7 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.817ns (Levels of Logic = 3)
+  Clock Path Skew:      0.494ns (1.248 - 0.754)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi/tx_reg_7
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA11   Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X4Y37.D4       net (fanout=6)        1.081   XLXI_155/instruction<11>
+    SLICE_X4Y37.D        Tilo                  0.254   XLXI_155/processor/KCPSM6_REG1
+                                                       XLXI_155/processor/upper_reg_banks_RAMD_D1
+    SLICE_X4Y36.A3       net (fanout=6)        0.576   XLXI_155/processor/sx<7>
+    SLICE_X4Y36.A        Tilo                  0.254   XLXI_155/processor/KCPSM6_OUT_PORT
+                                                       XLXI_155/processor/data_path_loop[6].second_operand.out_port_lut/LUT6
+    SLICE_X21Y2.C4       net (fanout=3)        3.552   XLXN_808<7>
+    SLICE_X21Y2.C        Tilo                  0.259   XLXI_262/XLXI_22/convolution_U/p_027_1_i_reg_263<6>
+                                                       XLXI_155/spi/Mmux_tx_reg[7]_tx_reg[6]_mux_11_OUT81
+    OLOGIC_X10Y0.D1      net (fanout=1)        0.563   XLXI_155/spi/tx_reg[7]_tx_reg[6]_mux_11_OUT<7>
+    OLOGIC_X10Y0.CLK0    Todck                 1.178   XLXI_155/spi/tx_reg<7>
+                                                       XLXI_155/spi/tx_reg_7
+    -------------------------------------------------  ---------------------------
+    Total                                      9.817ns (4.045ns logic, 5.772ns route)
+                                                       (41.2% logic, 58.8% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_155/spi_ss_0 (OLOGIC_X1Y2.OCE), 10 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     0.594ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi_ss_0 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.701ns (Levels of Logic = 3)
+  Clock Path Skew:      0.530ns (1.284 - 0.754)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi_ss_0
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA4    Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X0Y36.C1       net (fanout=7)        1.106   XLXI_155/instruction<4>
+    SLICE_X0Y36.CMUX     Tilo                  0.326   XLXI_155/processor/KCPSM6_REG0
+                                                       XLXI_155/processor/lower_reg_banks_RAMC
+    SLICE_X9Y35.C5       net (fanout=2)        1.101   XLXI_155/processor/sy<2>
+    SLICE_X9Y35.CMUX     Tilo                  0.337   XLXI_155/processor/KCPSM6_PORT_ID
+                                                       XLXI_155/processor/data_path_loop[2].output_data.sy_kk_mux_lut/LUT5
+    SLICE_X9Y33.D3       net (fanout=43)       0.702   XLXI_155/port_id<2>
+    SLICE_X9Y33.D        Tilo                  0.259   XLXI_262/XLXI_67/puncturing_S_AXIS_if_U/input_V_data_V_fifo/full
+                                                       XLXI_155/_n0057_inv1
+    OLOGIC_X1Y2.OCE      net (fanout=7)        2.761   XLXI_155/_n0057_inv
+    OLOGIC_X1Y2.CLK0     Tooceck               1.009   XLXI_155/spi_ss<0>
+                                                       XLXI_155/spi_ss_0
+    -------------------------------------------------  ---------------------------
+    Total                                      9.701ns (4.031ns logic, 5.670ns route)
+                                                       (41.6% logic, 58.4% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     0.750ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi_ss_0 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.545ns (Levels of Logic = 3)
+  Clock Path Skew:      0.530ns (1.284 - 0.754)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi_ss_0
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA6    Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X0Y36.C3       net (fanout=7)        0.950   XLXI_155/instruction<6>
+    SLICE_X0Y36.CMUX     Tilo                  0.326   XLXI_155/processor/KCPSM6_REG0
+                                                       XLXI_155/processor/lower_reg_banks_RAMC
+    SLICE_X9Y35.C5       net (fanout=2)        1.101   XLXI_155/processor/sy<2>
+    SLICE_X9Y35.CMUX     Tilo                  0.337   XLXI_155/processor/KCPSM6_PORT_ID
+                                                       XLXI_155/processor/data_path_loop[2].output_data.sy_kk_mux_lut/LUT5
+    SLICE_X9Y33.D3       net (fanout=43)       0.702   XLXI_155/port_id<2>
+    SLICE_X9Y33.D        Tilo                  0.259   XLXI_262/XLXI_67/puncturing_S_AXIS_if_U/input_V_data_V_fifo/full
+                                                       XLXI_155/_n0057_inv1
+    OLOGIC_X1Y2.OCE      net (fanout=7)        2.761   XLXI_155/_n0057_inv
+    OLOGIC_X1Y2.CLK0     Tooceck               1.009   XLXI_155/spi_ss<0>
+                                                       XLXI_155/spi_ss_0
+    -------------------------------------------------  ---------------------------
+    Total                                      9.545ns (4.031ns logic, 5.514ns route)
+                                                       (42.2% logic, 57.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     0.762ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:          XLXI_155/spi_ss_0 (FF)
+  Requirement:          10.000ns
+  Data Path Delay:      9.533ns (Levels of Logic = 3)
+  Clock Path Skew:      0.530ns (1.284 - 0.754)
+  Source Clock:         XLXN_1197 rising at 0.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.235ns
+
+  Clock Uncertainty:          0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Total Input Jitter (TIJ):   0.000ns
+    Discrete Jitter (DJ):       0.400ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom to XLXI_155/spi_ss_0
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    RAMB16_X0Y18.DOA5    Trcko_DOA             2.100   XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+                                                       XLXI_155/program_rom/ram_1k_generate.s6.kcpsm6_rom
+    SLICE_X0Y36.C2       net (fanout=7)        0.938   XLXI_155/instruction<5>
+    SLICE_X0Y36.CMUX     Tilo                  0.326   XLXI_155/processor/KCPSM6_REG0
+                                                       XLXI_155/processor/lower_reg_banks_RAMC
+    SLICE_X9Y35.C5       net (fanout=2)        1.101   XLXI_155/processor/sy<2>
+    SLICE_X9Y35.CMUX     Tilo                  0.337   XLXI_155/processor/KCPSM6_PORT_ID
+                                                       XLXI_155/processor/data_path_loop[2].output_data.sy_kk_mux_lut/LUT5
+    SLICE_X9Y33.D3       net (fanout=43)       0.702   XLXI_155/port_id<2>
+    SLICE_X9Y33.D        Tilo                  0.259   XLXI_262/XLXI_67/puncturing_S_AXIS_if_U/input_V_data_V_fifo/full
+                                                       XLXI_155/_n0057_inv1
+    OLOGIC_X1Y2.OCE      net (fanout=7)        2.761   XLXI_155/_n0057_inv
+    OLOGIC_X1Y2.CLK0     Tooceck               1.009   XLXI_155/spi_ss<0>
+                                                       XLXI_155/spi_ss_0
+    -------------------------------------------------  ---------------------------
+    Total                                      9.533ns (4.031ns logic, 5.502ns route)
+                                                       (42.3% logic, 57.7% route)
+
+--------------------------------------------------------------------------------
+
+Hold Paths: TS_XLXI_152_clkfx = PERIOD TIMEGRP "XLXI_152_clkfx" TS_IFCLK / 4 HIGH 50%;
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_262/XLXI_86/blk00000001/blk00000318 (DSP48_X0Y2.OPMODE7), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.303ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               XLXI_262/XLXI_86/blk00000001/blk00000a2d (FF)
+  Destination:          XLXI_262/XLXI_86/blk00000001/blk00000318 (DSP)
+  Requirement:          0.000ns
+  Data Path Delay:      0.317ns (Levels of Logic = 0)
+  Clock Path Skew:      0.014ns (0.106 - 0.092)
+  Source Clock:         XLXN_1197 rising at 10.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: XLXI_262/XLXI_86/blk00000001/blk00000a2d to XLXI_262/XLXI_86/blk00000001/blk00000318
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X11Y9.CQ       Tcko                  0.198   XLXI_262/XLXI_86/blk00000001/sig0000051f
+                                                       XLXI_262/XLXI_86/blk00000001/blk00000a2d
+    DSP48_X0Y2.OPMODE7   net (fanout=1)        0.322   XLXI_262/XLXI_86/blk00000001/sig0000050d
+    DSP48_X0Y2.CLK       Tdspckd_OPMODE_OPMODEREG(-Th)     0.203   XLXI_262/XLXI_86/blk00000001/blk00000318
+                                                       XLXI_262/XLXI_86/blk00000001/blk00000318
+    -------------------------------------------------  ---------------------------
+    Total                                      0.317ns (-0.005ns logic, 0.322ns route)
+                                                       (-1.6% logic, 101.6% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM18.ram (RAMB16_X1Y14.ADDRB4), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.304ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1_1 (FF)
+  Destination:          XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM18.ram (RAM)
+  Requirement:          0.000ns
+  Data Path Delay:      0.304ns (Levels of Logic = 0)
+  Clock Path Skew:      0.000ns
+  Source Clock:         XLXN_1197 rising at 10.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1_1 to XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM18.ram
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X19Y31.AQ      Tcko                  0.198   XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1<4>
+                                                       XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1_1
+    RAMB16_X1Y14.ADDRB4  net (fanout=4)        0.172   XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1<1>
+    RAMB16_X1Y14.CLKB    Trckc_ADDRB (-Th)     0.066   XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM18.ram
+                                                       XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM18.ram
+    -------------------------------------------------  ---------------------------
+    Total                                      0.304ns (0.132ns logic, 0.172ns route)
+                                                       (43.4% logic, 56.6% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point XLXI_262/XLXI_86/blk00000001/blk0000038e/blk000003a0 (RAMB16_X0Y2.ADDRA5), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.308ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               XLXI_262/XLXI_86/blk00000001/blk0000029e (FF)
+  Destination:          XLXI_262/XLXI_86/blk00000001/blk0000038e/blk000003a0 (RAM)
+  Requirement:          0.000ns
+  Data Path Delay:      0.310ns (Levels of Logic = 0)
+  Clock Path Skew:      0.002ns (0.113 - 0.111)
+  Source Clock:         XLXN_1197 rising at 10.000ns
+  Destination Clock:    XLXN_1197 rising at 10.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: XLXI_262/XLXI_86/blk00000001/blk0000029e to XLXI_262/XLXI_86/blk00000001/blk0000038e/blk000003a0
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X1Y5.CQ        Tcko                  0.198   XLXI_262/XLXI_86/blk00000001/sig00000405
+                                                       XLXI_262/XLXI_86/blk00000001/blk0000029e
+    RAMB16_X0Y2.ADDRA5   net (fanout=4)        0.178   XLXI_262/XLXI_86/blk00000001/sig00000404
+    RAMB16_X0Y2.CLKA     Trckc_ADDRA (-Th)     0.066   XLXI_262/XLXI_86/blk00000001/blk0000038e/blk000003a0
+                                                       XLXI_262/XLXI_86/blk00000001/blk0000038e/blk000003a0
+    -------------------------------------------------  ---------------------------
+    Total                                      0.310ns (0.132ns logic, 0.178ns route)
+                                                       (42.6% logic, 57.4% route)
+
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: TS_XLXI_152_clkfx = PERIOD TIMEGRP "XLXI_152_clkfx" TS_IFCLK / 4 HIGH 50%;
+--------------------------------------------------------------------------------
+Slack: 6.430ns (period - min period limit)
+  Period: 10.000ns
+  Min period limit: 3.570ns (280.112MHz) (Trper_CLKA(Fmax))
+  Physical resource: XLXI_262/XLXI_85/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM9.ram/CLKAWRCLK
+  Logical resource: XLXI_262/XLXI_85/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM9.ram/CLKAWRCLK
+  Location pin: RAMB8_X0Y5.CLKAWRCLK
+  Clock network: XLXN_1197
+--------------------------------------------------------------------------------
+Slack: 6.430ns (period - min period limit)
+  Period: 10.000ns
+  Min period limit: 3.570ns (280.112MHz) (Trper_CLKB(Fmax))
+  Physical resource: XLXI_262/XLXI_85/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM9.ram/CLKBRDCLK
+  Logical resource: XLXI_262/XLXI_85/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM9.ram/CLKBRDCLK
+  Location pin: RAMB8_X0Y5.CLKBRDCLK
+  Clock network: XLXN_1197
+--------------------------------------------------------------------------------
+Slack: 6.430ns (period - min period limit)
+  Period: 10.000ns
+  Min period limit: 3.570ns (280.112MHz) (Trper_CLKA(Fmax))
+  Physical resource: XLXI_147/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM9.ram/CLKAWRCLK
+  Logical resource: XLXI_147/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/s6_noinit.ram/SDP.SIMPLE_PRIM9.ram/CLKAWRCLK
+  Location pin: RAMB8_X0Y14.CLKAWRCLK
+  Clock network: XLXN_1197
+--------------------------------------------------------------------------------
+
+
+Derived Constraint Report
+Derived Constraints for TS_IFCLK
++-------------------------------+-------------+-------------+-------------+-------------+-------------+-------------+-------------+
+|                               |   Period    |       Actual Period       |      Timing Errors        |      Paths Analyzed       |
+|           Constraint          | Requirement |-------------+-------------|-------------+-------------|-------------+-------------|
+|                               |             |   Direct    | Derivative  |   Direct    | Derivative  |   Direct    | Derivative  |
++-------------------------------+-------------+-------------+-------------+-------------+-------------+-------------+-------------+
+|TS_IFCLK                       |     40.000ns|     16.000ns|     38.764ns|            0|            0|            0|       139469|
+| TS_XLXI_152_clkfx             |     10.000ns|      9.691ns|          N/A|            0|            0|       139469|            0|
++-------------------------------+-------------+-------------+-------------+-------------+-------------+-------------+-------------+
+
+All constraints were met.
+
+
+Data Sheet report:
+-----------------
+All values displayed in nanoseconds (ns)
+
+Clock to Setup on destination clock ADI_PDCLK
+---------------+---------+---------+---------+---------+
+               | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
+Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
+---------------+---------+---------+---------+---------+
+ADI_PDCLK      |    4.788|         |         |         |
+---------------+---------+---------+---------+---------+
+
+Clock to Setup on destination clock IFCLK
+---------------+---------+---------+---------+---------+
+               | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
+Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
+---------------+---------+---------+---------+---------+
+IFCLK          |    9.691|         |         |         |
+---------------+---------+---------+---------+---------+
+
+
+Timing summary:
+---------------
+
+Timing errors: 0  Score: 0  (Setup/Max: 0, Hold: 0)
+
+Constraints cover 139791 paths, 0 nets, and 26677 connections
+
+Design statistics:
+   Minimum period:  16.000ns{1}   (Maximum frequency:  62.500MHz)
+
+
+------------------------------------Footnotes-----------------------------------
+1)  The minimum period statistic assumes all single cycle delays.
+
+Analysis completed Fri Feb  5 17:23:05 2016 
+--------------------------------------------------------------------------------
+
+Trace Settings:
+-------------------------
+Trace Settings 
+
+Peak Memory Usage: 502 MB
+
+
+

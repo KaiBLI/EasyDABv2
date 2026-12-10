@@ -1,0 +1,27 @@
+MODULE dab_preparator
+	SUBMODULE convolution_top
+		INSTANCE XLXI_22
+	SUBMODULE framemux_top
+		INSTANCE XLXI_25
+	SUBMODULE map_interleave_top
+		INSTANCE XLXI_80
+	SUBMODULE timeinterleave_wrapper
+		INSTANCE XLXI_52
+	SUBMODULE puncturing_top
+		INSTANCE XLXI_67
+	SUBMODULE eti_parser_top
+		INSTANCE XLXI_75
+	SUBMODULE prbs_top
+		INSTANCE XLXI_78
+	SUBMODULE dqpsk_modulator_top
+		INSTANCE XLXI_79
+	SUBMODULE dual_port_9k_bram
+		INSTANCE XLXI_82
+	SUBMODULE deinterleave_samples_top
+		INSTANCE XLXI_83
+	SUBMODULE fifo_32bit
+		INSTANCE XLXI_85
+	SUBMODULE ifft
+		INSTANCE XLXI_86
+	SUBMODULE pre_ifft_reord_top
+		INSTANCE XLXI_89

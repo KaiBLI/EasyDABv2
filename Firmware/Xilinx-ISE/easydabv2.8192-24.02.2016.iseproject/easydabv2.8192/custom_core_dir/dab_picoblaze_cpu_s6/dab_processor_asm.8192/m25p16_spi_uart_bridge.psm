@@ -1,0 +1,592 @@
+
+          cold_start: CALL delay_1s
+                      ;CALL delay_1s
+                      ;
+;                      LOAD s5, "R"
+;                      CALL UART_TX
+;                      CALL UART_TX
+
+;                      CALL PERIPH_initialise               ;initialise SPI bus
+
+                       OUTPUTK SPI_transfer_r, SPI_control_out_port
+                       CALL delay_20ms
+;                       OUTPUT s0, SPI_control_AXI_port
+;                       CALL delay_20ms
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+                       CALL delay_1s
+;                       CALL delay_1s
+                       STAR s1, FF ; s1 => ethernet NOT initialized!
+
+                       OUTPUTK UART_reset, reset_UART_port
+                       OUTPUTK UART_operate, reset_UART_port
+
+                      ;
+;                      CALL reset_UART_macros            ;Reset buffers in UART macros
+
+;                      CALL welcome_message
+                      LOAD s5, 0C
+                      CALL UART_TX
+
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Confirm SPI communication with Micron/Numonyx M25P16 device
+                      ;------------------------------------------------------------------------------------------
+;                      LOAD sB, SPI_check1_msg'upper
+;                      LOAD sA, SPI_check1_msg'lower
+;                      CALL send_message
+
+;                      LOAD s5, "S"                      ;For all other inputs display ??
+;                      CALL UART_TX
+                      ;
+                      ; M25P16 'RDID' Instruction
+;                      CALL read_spi_flash_ID            ;Read Flash ID into ; [s9,s8,s7]
+;                      LOAD s4, s9                       ; display response
+;                      CALL send_hex_byte
+;;                      CALL send_space
+;                      LOAD s4, s8
+;                      CALL send_hex_byte
+;;                      CALL send_space
+;                      LOAD s4, s7
+;                      CALL send_hex_byte
+;                      CALL send_CR
+;                      ;
+;                      COMPARE s9, 20                    ;test for expected response
+;                      COMPARECY s8, 20
+;                      COMPARECY s7, 15
+
+                      LOAD s2, 9F                                  ;RDID instruction
+                      CALL SPI_FLASH_tx_rx                         ;transmit instruction
+                      CALL SPI_FLASH_tx_rx                         ;receive Manufacturer ID
+                      LOAD s9, s2
+                      CALL SPI_FLASH_tx_rx                         ;receive Memory Type
+                      LOAD s8, s2
+                      CALL SPI_FLASH_tx_rx_last                    ;receive Memory Capacity
+                      COMPARE s9, 20                    ;test for expected response
+                      COMPARECY s8, 20
+                      COMPARECY s2, 15
+                      JUMP Z, M25P16_detected
+
+                      LOAD s5, "f"
+                      CALL UART_TX
+
+                      ;
+                      ; Unexpected response from RDID attempt
+                      ;
+;                      CALL PicoTerm_text_Red
+
+
+;                      LOAD sB, SPI_fail_msg'upper
+;                      LOAD sA, SPI_fail_msg'lower
+;                      CALL send_message
+       SPI_halt_here: JUMP SPI_halt_here                ;Halt program.
+                      ;
+                      ;
+                      ; Text messages for this section
+                      ;
+                      ;STRING SPI_check1$, "Reading M25P16 DevID "
+                      ;STRING SPI_fail1$, "ERROR, Cant detect M25P16."
+;                      table SPI_flash_check#,  [dec2pbhex(cstr(`M25P16 ID='))]
+;                      table SPI_flash_fail#,  [dec2pbhex(cstr(`E: NO M25P16.'))]
+                      ;
+;      SPI_check1_msg: LOAD&RETURN s5, SPI_flash_check#
+;        SPI_fail_msg: LOAD&RETURN s5, SPI_flash_fail#
+                      ;
+
+
+    M25P16_detected:  ; load configuration to SPM...
+;                      LOAD s0, 00
+                      LOAD s9, 07
+                      LOAD s8, 00
+                      LOAD s7, 00
+
+                      INPUT s0, UART_status_port
+                      TEST s0, UART_clear_config             ;Z=0 and C=1 when data present
+                      JUMP NZ, M25P16_read_config
+
+                      LOAD s5, "R"
+                      CALL UART_TX
+
+                      CALL erase_spi_sector
+
+   M25P16_read_config:  ; load configuration to SPM...
+    
+                      CALL read_spi_flash_2spm
+                      ; Configure devices...
+                      CALL eth_initialize
+                      ;LOAD s3, 00 ; DAC CFR1[4] = 0x00 (inner:| 0x02)
+                      CALL dac_configure_all
+                      ;------------------------------------------------------------------------------------------
+                      ; Main Program
+                      ;------------------------------------------------------------------------------------------
+;      main_with_menu: 
+;                      CALL display_menu
+                      ;
+                      ; Display prompt and wait for user input.
+                      ; Then test input for valid section and either invoke operation or display message.
+                      ;
+         main_prompt:
+;                      CALL send_CR                      ;prompt user to enter a command
+;                      LOAD s5, ">"
+;                      CALL UART_TX
+;                      CALL send_space
+;                      ;
+           wait_main:
+                      CALL eth_main_queue_loop
+;                      CALL UART_RX                      ;wait for user input
+;                      LOAD s1, 1'd                            ;Timeout = 167 x (6 instructions x 2 clock cycles)
+;                      CALL rx_timeout
+;
+;                      JUMP Z, wait_main
+;                      CALL upper_case                   ;accept upper or lower case inputs
+;                      CALL UART_TX                      ;echo user input
+                      ;
+;                      COMPARE s5, "H"                   ;Help
+;                      JUMP Z, main_with_menu
+                      ;
+;                      COMPARE s5, "?"                   ;Help
+;                      JUMP Z, main_with_menu
+                      ;
+;                      COMPARE s5, "R"                   ;Read Page
+;                      JUMP Z, read_page_command
+                      ;
+;                      COMPARE s5, "W"                   ;Write Byte
+;                      JUMP Z, write_byte_command
+                      ;
+;                      COMPARE s5, "E"                   ;Erase Sector
+;                      JUMP Z, erase_sector_command
+                      ;
+;                      COMPARE s5, "I"
+;                      JUMP Z, init_ethernet
+                      ;
+;                      COMPARE s5, "D"
+;                      JUMP Z, init_dac_def
+                      ;
+;                      COMPARE s5, "B"
+;                      JUMP Z, stack_overflow
+                      ;
+;                      LOAD s5, "?"                      ;For all other inputs display ??
+;                      CALL UART_TX
+;                      CALL UART_TX
+                      JUMP main_prompt
+
+
+;       init_ethernet: CALL eth_initialize
+;                      JUMP main_prompt
+
+;        init_dac_def: LOAD s2, FF
+;                      STORE s2, 00 ; force defaults
+;                      CALL dac_configure_all
+;                      JUMP main_prompt
+
+
+                      ;------------------------------------------------------------------------------------------
+                      ; 'R' Read Page Command
+                      ;------------------------------------------------------------------------------------------
+                      ; Obtain a 24-bit address from the user and then read and display the 256 bytes of Flash
+                      ; memory in which that address is present.
+                      ; There are 32 Sectors formed of 256 pages. So in practical terms...
+                      ;       address[23:16] = Sector       (Register 's9')
+                      ;       address[15:9]  = Page         (Register 's8')
+                      ;       address[7:0]   = Byte         (Register 's7')
+;   read_page_command: CALL obtain_address               ;24-bit address in [s9,s8,s7]
+;                      LOAD s7, 00                       ;clear byte address for start of page
+;                      ;
+;                      ;CALL PicoTerm_text_Magenta
+;                      CALL send_CR
+;      read_line_loop: LOAD s6, 16'd                     ;16 bytes per line
+;                      CALL send_CR
+;                      LOAD s4, s9                       ;display 24-bit address
+;                      CALL send_hex_byte
+;                      LOAD s4, s8
+;                      CALL send_hex_byte
+;                      LOAD s4, s7
+;                      CALL send_hex_byte
+;                      CALL send_space
+;                      CALL send_space
+;                      CALL send_space
+;      read_byte_loop: CALL read_spi_flash_byte                ;read byte into 's2'
+;                      LOAD s4, s2                       ;display byte
+;                      CALL send_hex_byte
+;                      CALL send_space
+;                      ADD s7, 01                        ;count bytes
+;                      JUMP C, end_read_SPI_page
+;                      SUB s6, 1'd
+;                      JUMP NZ, read_byte_loop
+;                      JUMP read_line_loop
+;                      ;
+;   end_read_SPI_page: CALL send_CR
+;                      JUMP main_prompt
+
+                      ;------------------------------------------------------------------------------------------
+                      ; 'W' Write Byte Command
+                      ;------------------------------------------------------------------------------------------
+                      ; Obtain a 24-bit address and 8-bit data value from the user and then write to Flash
+                      ; memory. Remember that bits can only be changed from '1' to '0' when writing.
+;  write_byte_command: CALL obtain_address               ;24-bit address in [s9,s8,s7]
+;                      CALL obtain_data                  ;8-bit data in s2
+;                      ;
+;                      CALL write_spi_byte               ;write 's2' into [s9,s8,s7]
+;                      ;
+;                      ;CALL PicoTerm_text_Green
+;                      CALL send_Ok
+;                      JUMP main_prompt
+
+                      ;------------------------------------------------------------------------------------------
+                      ; 'E' Erase Sector Command
+                      ;------------------------------------------------------------------------------------------
+                      ; Obtain a 24-bit address from the user and then erase the sector in which that address
+                      ; falls. The M25P16 memory is 16M-bytes and organised into 32 Sectors. Each Sector
+                      ; contains 256 Pages which in turn contain 256 Bytes. So in terms of the 24-bit address...
+                      ;       address[23:16] = Sector       (Register 's9')
+                      ;       address[15:9]  = Page         (Register 's8')
+                      ;       address[7:0]   = Byte         (Register 's7')
+                      ; Hence it is address[23:16] that defines the Sector that will be erased and will result
+                      ; in 65,536 bytes (64KB) being cleared to FF hex.
+;erase_sector_command: ;CALL PicoTerm_text_Black
+;                      LOAD sB, erase_msg'upper          ;prompt for address
+;                      LOAD sA, erase_msg'lower
+;                      CALL send_CR
+;                      CALL send_message
+;                      ;
+;                      CALL obtain_address               ;24-bit address in [s9,s8,s7]
+;                      ;
+;                      CALL erase_spi_sector             ;erase sector with address [s9,s8,s7]
+;                      ;
+;                      ;CALL PicoTerm_text_Green
+;                      CALL send_Ok
+;                      JUMP main_prompt
+
+                      ; Text message used in this section
+                      ;
+                      ;STRING erase1$, "WARN! Erase 64KB!"
+;                      table erase1#,  [dec2pbhex(cstr(`WARN! Erase 64KB!'))]
+;                      ;
+;           erase_msg: LOAD&RETURN s5, erase1#
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Obtain 24-bit address from user
+                      ;------------------------------------------------------------------------------------------
+                      ;
+                      ; Prompt user to enter a 24-bit address and return it in [s9,s8,s7].
+                      ; If user makes a mistake then keep prompting until they get it right!
+                      ;
+;      obtain_address: ;CALL PicoTerm_text_Black
+;                      LOAD sB, prompt_address_msg'upper ;prompt for address
+;                      LOAD sA, prompt_address_msg'lower
+;                      CALL send_CR
+;                      CALL send_message
+;                      ;
+;                      LOAD sE, 6'd                      ;obtain 6-digit value
+;                      CALL obtain_value                 ;24-bit value returned in [sC,sB,sA]
+;                      JUMP C, bad_address_input         ;Carry set for a bad hex value
+;                      LOAD s9, sC                       ;return address in [s9,s8,s7]
+;                      LOAD s8, sB
+;                      LOAD s7, sA
+;                      RETURN 
+                  ;
+;   bad_address_input: ;CALL PicoTerm_text_Red
+;                      LOAD sB, bad_address_msg'upper
+;                      LOAD sA, bad_address_msg'lower
+;                      CALL send_CR
+;                      CALL send_message
+;                      JUMP obtain_address
+;
+;                      ; Text messages used in this section
+;                      ;STRING prompt_address$, "Enter hex addr > "
+;                      ;STRING bad_address$, "Bad 6-digit hex addr!"
+;;                      table prompt_address#,  [dec2pbhex(cstr(`Enter hx adr > '))]
+;                      table bad_address#,  [dec2pbhex(cstr(`Bad 6-hx adr!'))]
+;                      ;
+; prompt_address_msg: LOAD&RETURN s5, prompt_address#
+;     bad_address_msg: LOAD&RETURN s5, bad_address#
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Obtain 8-bit data from user
+                      ;------------------------------------------------------------------------------------------
+                      ; Prompt user to enter an 8-bit data byte and return it in 's2'.
+                      ; If user makes a mistake then keep prompting until they get it right!
+;         obtain_data: ;CALL PicoTerm_text_Black
+;                      LOAD sB, prompt_data_msg'upper    ;prompt for address
+;                      LOAD sA, prompt_data_msg'lower
+;                      CALL send_message
+;                      ;
+;                      LOAD sE, 2'd                      ;obtain 2-digit value
+;                      CALL obtain_value                 ;8-bit value returned in sA
+;                      JUMP C, bad_data_input            ;Carry set for a bad hex value
+;                      LOAD s2, sA                       ;return data in s2
+;                      RETURN 
+                      ;
+;      bad_data_input: ;CALL PicoTerm_text_Red
+;                      LOAD sB, bad_data_msg'upper
+;                      LOAD sA, bad_data_msg'lower
+;                      CALL send_message
+;                      JUMP obtain_data
+                      ;
+                      ;
+                      ; Text messages used in this section
+                      ;
+                      ;STRING prompt_data$, "Enter hex val > "
+                      ;STRING bad_data$, "Invalid HEX!"
+;                      table prompt_data#,  [dec2pbhex(cstr(`\r\nEnter hx val > '))]
+;                      table bad_data#,  [dec2pbhex(cstr(`\r\nBad HEX!\r\n'))]
+;                      ;
+;     prompt_data_msg: LOAD&RETURN s5, prompt_data#
+;        bad_data_msg: LOAD&RETURN s5, bad_data#
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Welcome Message.
+                      ;------------------------------------------------------------------------------------------
+                      ; The welcome message includes a display of the version information available from the
+                      ; assembler and the 'hwbuild' from the instantiation of KCPSM6 in the hardware design.
+;     welcome_message: LOAD sB, welcome_msg'upper
+;                      LOAD sA, welcome_msg'lower
+;                      CALL send_message
+;                      HWBUILD s5                        ;hardware version defines ASCII letter
+;                      CALL UART_TX
+;                      CALL send_CR
+;                      RETURN
+;                      ;
+;                      ; Welcome message
+;                      ;
+;;                      STRING welcome3$, "Date: "
+;;                     STRING welcome5$, "ASM Ver: "
+;                      STRING welcome6$, "HW Rev: "
+;
+;         welcome_msg: LOAD&RETURN s5, 0C ; new page
+;                      LOAD&RETURN s5, welcome3$
+;                      LOAD&RETURN s5, datestamp$
+;                      LOAD&RETURN s5, " "
+;                      LOAD&RETURN s5, timestamp$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, welcome6$
+;                      LOAD&RETURN s5, NUL
+
+
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Routine to transmit a simple 'Menu'.
+                      ;------------------------------------------------------------------------------------------
+;        display_menu: LOAD sB, menu_msg'upper
+;                      LOAD sA, menu_msg'lower
+;                      CALL send_message
+;                      RETURN 
+;                      ;
+;                      ; Menu message
+;                      ;
+;                      STRING menu1$, "Menu"
+;                      STRING menu2$, " H - Display menu"
+;                      STRING menu3$, " R - Read Page"
+;                      STRING menu4$, " W - Write Byte"
+;                      STRING menu5$, " E - Erase Sector"
+;                      STRING menu6$, " I - Init Eth"
+;                      STRING menu7$, " D - Init Dac"
+;                      STRING menu8$, " B - Reboot"
+;                      ;
+;            menu_msg: LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, menu1$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, menu2$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, menu3$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, menu4$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, menu5$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, menu6$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, menu7$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, menu8$
+;                      LOAD&RETURN s5, CR
+;                      LOAD&RETURN s5, LF
+;                      LOAD&RETURN s5, NUL
+;
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Send a message to the UART
+                      ;------------------------------------------------------------------------------------------
+                      ; A message is transmitted to the USB-UART.
+                      ; The start address of the message must be provided in [sB,sA].
+                      ; Terminate the transmission with a NULL character (00 hex).
+        send_message: CALL@ (sB, sA)
+                      COMPARE s5, 00                    ;terminate on NUL character
+                      JUMP Z, send_CR
+                      CALL UART_TX
+                      ADD sA, 1'd
+                      ADDCY sB, 0'd
+                      JUMP send_message
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Send Carriage Return to UART
+                      ;------------------------------------------------------------------------------------------
+                      ; Registers used s0, s1, s2, and s5.
+             send_CR: LOAD s5, CR
+                      ;JUMP UART_TX                      ;includes RETURN
+                      CALL UART_TX
+                      LOAD s5, LF
+                      JUMP UART_TX                      ;includes RETURN
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Send Carriage Return, 'Ok' and Carriage Return to UART
+                      ;------------------------------------------------------------------------------------------
+                      ; Registers used s0, s1, s2, and s5.
+;             send_Ok: CALL send_CR
+;                      LOAD s5, "O"
+;                      CALL UART_TX
+;                      LOAD s5, "k"
+;                      CALL UART_TX
+;                      JUMP send_CR                      ;includes RETURN
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Send a Space to UART
+                      ;------------------------------------------------------------------------------------------
+                      ; Registers used s0, s1, s2, and s5.
+;          send_space: LOAD s5, " "
+;                      JUMP UART_TX                      ;includes RETURN
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Send Hex Value of Byte to UART
+                      ;------------------------------------------------------------------------------------------
+                      ; Value provided in register 's4' is sent as ASCII HEX to the UART transmitter.
+                      ; Registers used s0, s4 (preserved) and s5.
+;       send_hex_byte: LOAD s5, s4                       ;isolate upper nibble
+;                      SR0 s5
+;                      SR0 s5
+;                      SR0 s5
+;                      SR0 s5
+;                      CALL hex_to_ASCII                 ; convert to ASCII
+;                      CALL UART_TX                      ;send upper digit to UART
+;                      LOAD s5, s4                       ;isolate lower nibble
+;                      AND s5, 0F
+;                      CALL hex_to_ASCII                 ; convert to ASCII
+;                      CALL UART_TX                      ;send lower digit to UART
+;                      RETURN
+
+                      ; Convert value 00 to 0F provided in 's5' into ASCII character in 's5'
+                      ; Register used s5
+        hex_to_ASCII: SUB s5, 0A                        ;test if value is in range 0 to 9
+                      JUMP C, number_char
+                      ADD s5, 07                        ;ASCII char A to F in range 41 to 46
+         number_char: ADD s5, 3A                        ;ASCII char 0 to 9 in range 30 to 40
+                      RETURN 
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Converts character to upper case
+                      ;------------------------------------------------------------------------------------------
+                      ; Tests and converts character in 's5' (if necessary).
+                      ; To convert character to upper case
+                      ; If the character is in the range 'a' to 'z', it is converted
+                      ; to the equivalent upper case character in the range 'A' to 'Z'.
+                      ; All other characters remain unchanged.
+          upper_case: COMPARE s5, "a"                   ;eliminate character codes below 'a' (61 hex)
+                      RETURN C
+                      COMPARE s5, 7B                    ;eliminate character codes above 'z' (7A hex)
+                      RETURN NC
+                      AND s5, 11011111'b                ;force bit5 Low to convert to upper case
+                      RETURN 
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Convert ASCII character to an equivalent HEX value.
+                      ;------------------------------------------------------------------------------------------
+                      ; Converts the ASCII character presented in 's5' to an equivalent HEX value.
+                      ; If character is not valid for hex, then CARRY is set on return.
+                      ; Register used s5
+        ASCII_to_hex: ADD s5, B9                        ;test for above ASCII code 46 ('F')
+                      RETURN C
+                      SUB s5, E9                        ;normalise 0 to 9 with A-F in 11 to 16 hex
+                      RETURN C                          ;reject below ASCII code 30 ('0')
+                      SUB s5, 11                        ;isolate A-F down to 00 to 05 hex
+                      JUMP NC, ASCII_letter
+                      ADD s5, 07                        ;test for above ASCII code 46 ('F')
+                      RETURN C
+                      SUB s5, F6                        ;convert to range 00 to 09
+                      RETURN 
+        ASCII_letter: ADD s5, 0A                        ;convert to range 0A to 0F
+                      RETURN
+
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Read ASCII-HEX value up to 8-digits (for 32-bit value) from UART
+                      ;------------------------------------------------------------------------------------------
+                      ; Read up to 8 hex characters from UART and convert to a binary value in the [sD,sC,sB,sA]
+                      ; register set. The number of characters to be read must be defined in sE. When less than
+                      ; 8 characters are read the value is returned in the least significant bits of the register
+                      ; set with the 8-bits above the defined value being zero to ensure ensuring that the upper
+                      ; nibble will be zero if an odd number of digits are read.
+                      ;
+                      ; If any character received from the UART is not in the range 0 to F then the routine will
+                      ; end immediately with the CARRY flag set and this should be checked my the calling process
+                      ; upon return.
+;        obtain_value: LOAD sA, 00                       ;initialise potentially unused bits to zero
+;        obtain_digit: CALL UART_RX                      ;wait for a character and return in s5
+;                      JUMP Z, obtain_digit              ;continue to wait if timeout occurs
+;                      CALL UART_TX                      ;echo character as entered
+;                      CALL upper_case                   ;convert to upper case if necessary
+;                      CALL ASCII_to_hex                 ;convert value in s5 to hex nibble
+;                      RETURN C                          ;If invalid hex digit then return immediately
+;                      LOAD s0, 4'd                      ;shift [sD,sC,sB,sA] left by 4 bits
+;         build_value: SL0 sA                            ;  to make space for new digit value
+;                      SLA sB
+;                      SLA sC
+;                      SLA sD
+;                      SUB s0, 1'd
+;                      JUMP NZ, build_value
+;                      OR sA, s5                         ;merge value of new digit into existing value
+;                      SUB sE, 01                        ;count number of digits obtained
+;                      JUMP NZ, obtain_digit
+;                      RETURN 
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Include PSM files
+                      ;------------------------------------------------------------------------------------------
+                      ; The INCLUDE directive enables commonly routines to be kept in their own PSM files and
+                      ; easily reused in different programs (i.e. avoiding 'cut and paste'). It also allows
+                      ; each PSM to remain a more manageable size.
+                      ; Routines that implement interface with UART macros and control PicoTerm.
+                      ; ------------------------------------------------------------------------
+                      INCLUDE "PicoTerm_routines.psm"
+
+                      ; Software Delays
+                      ; ---------------
+                      INCLUDE "soft_delays_100mhz.psm"
+
+                      ; SPI communication with Micron/Numonyx M25P16 device
+                      ; ----------------------------------------------------
+                      INCLUDE "SPI_routines.psm"
+
+                      INCLUDE "ETH_routines.psm"
+                      INCLUDE "ETH_http_routines.psm"
+                      INCLUDE "ETH_eti_routines.psm"
+
+                      INCLUDE "DAC_routines.psm"
+
+                      INCLUDE "FLASH_routines.psm"
+
+                      ;------------------------------------------------------------------------------------------
+                      ; Interrupt Service Routine (ISR)
+                      ;------------------------------------------------------------------------------------------
+                      ; Interrupts are not currently used in this program but in preparation the location of
+                      ; the ISR has been defined to corresponding with the 'interrupt_vector' address defined
+                      ; in the instantiation of KCPSM6. In this instance the vector is 7F0 hex which means there
+                      ; are 16 instructions available before reaching the end of a 2K program memory. Of course
+                      ; this can all be modified.
+
+;                      ADDRESS 7F0
+;                      ADDRESS 3FF
+;
+;                 ISR: RETURNI DISABLE
+
+
+                      ;------------------------------------------------------------------------------------------
+                      ; End of Program
+                      ;------------------------------------------------------------------------------------------

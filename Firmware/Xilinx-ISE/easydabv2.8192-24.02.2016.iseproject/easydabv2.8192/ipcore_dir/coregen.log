@@ -1,0 +1,77 @@
+INFO:sim:172 - Generating IP...
+Applying current project options...
+Finished applying current project options.
+WARNING:sim - Verilog simulation file type 'Behavioral' is not valid for this
+   core. Overriding with simulation file type 'Structural'.
+WARNING:sim - A core named 'fir_2x' already exists in the project. Output
+   products for this core may be overwritten.
+Resolving generics for 'fir_2x'...
+WARNING:sim - Verilog simulation file type 'Behavioral' is not valid for this
+   core. Overriding with simulation file type 'Structural'.
+WARNING:sim - A core named 'fir_2x' already exists in the project. Output
+   products for this core may be overwritten.
+Applying external generics to 'fir_2x'...
+Finished delivering C-model simulation files.
+Delivering associated files for 'fir_2x'...
+Delivering EJava files for 'fir_2x'...
+Generating implementation netlist for 'fir_2x'...
+INFO:sim - Pre-processing HDL files for 'fir_2x'...
+Running synthesis for 'fir_2x'
+Running ngcbuild...
+Writing VEO instantiation template for 'fir_2x'...
+WARNING:sim - Verilog simulation file type 'Behavioral' is not valid for this
+   core. Overriding with simulation file type 'Structural'.
+Writing Verilog structural simulation model for 'fir_2x'...
+WARNING:sim - Verilog simulation file type 'Behavioral' is not valid for this
+   core. Overriding with simulation file type 'Structural'.
+Delivered 3 files into directory
+/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.81
+92/ipcore_dir/tmp/_cg/fir_2x
+Delivered 1 file into directory
+/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.81
+92/ipcore_dir/tmp/_cg/fir_2x
+Generating ASY schematic symbol...
+INFO:sim:949 - Finished generation of ASY schematic symbol.
+Generating SYM schematic symbol for 'fir_2x'...
+Generating metadata file...
+Regenerating ISE project file for 'fir_2x'...
+Generating ISE project...
+XCO file found: fir_2x.xco
+XMDF file found: fir_2x_xmdf.tcl
+Adding
+/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.81
+92/ipcore_dir/tmp/_cg/fir_2x.asy -view all -origin_type imported
+Adding
+/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.81
+92/ipcore_dir/tmp/_cg/fir_2x.ngc -view all -origin_type created
+Checking file
+"/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8
+192/ipcore_dir/tmp/_cg/fir_2x.ngc" for project device match ...
+File
+"/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8
+192/ipcore_dir/tmp/_cg/fir_2x.ngc" device information matches project device.
+Adding
+/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.81
+92/ipcore_dir/tmp/_cg/fir_2x.sym -view all -origin_type imported
+Adding
+/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.81
+92/ipcore_dir/tmp/_cg/fir_2x.v -view all -origin_type created
+INFO:HDLCompiler:1845 - Analyzing Verilog file
+   "/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv
+   2.8192/ipcore_dir/tmp/_cg/fir_2x.v" into library work
+INFO:ProjectMgmt - Parsing design hierarchy completed successfully.
+Adding
+/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.81
+92/ipcore_dir/tmp/_cg/fir_2x.veo -view all -origin_type imported
+INFO:TclTasksC:2116 - The automatic calculation of top has been turned-off.
+   Please set the new top explicitly by running the "project set top" command.
+   To re-calculate the new top automatically, set the "Auto Implementation Top"
+   property to true.
+Top level has been set to "/fir_2x"
+Generating README file...
+Generating FLIST file...
+INFO:sim:948 - Finished FLIST file generation.
+Launching README viewer...
+Moving files to output directory...
+Finished moving files to output directory
+Wrote CGP file for project 'fir_2x'.

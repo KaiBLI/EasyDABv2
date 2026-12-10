@@ -1,0 +1,8 @@
+INTSTYLE=ise
+INFILE=/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/easydabv2_8192.ncd
+OUTFILE=/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192/easydabv2_8192.bit
+FAMILY=Spartan6
+PART=xc6slx9-2tqg144
+WORKINGDIR=/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8192
+LICENSE=WebPack
+USER_INFO=_

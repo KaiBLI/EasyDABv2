@@ -1,0 +1,1413 @@
+Release 14.7 Map P.20131013 (lin64)
+Xilinx Mapping Report File for Design 'easydabv2_8192'
+
+Design Information
+------------------
+Command Line   : map -intstyle ise -p xc6slx9-tqg144-2 -w -logic_opt off -ol
+high -t 1 -xt 0 -register_duplication off -r 4 -global_opt off -mt off -ir off
+-pr off -lc off -power off -o easydabv2_8192_map.ncd easydabv2_8192.ngd
+easydabv2_8192.pcf 
+Target Device  : xc6slx9
+Target Package : tqg144
+Target Speed   : -2
+Mapper Version : spartan6 -- $Revision: 1.55 $
+Mapped Date    : Fri Feb  5 17:19:38 2016
+
+Design Summary
+--------------
+Number of errors:      0
+Number of warnings:    2
+Slice Logic Utilization:
+  Number of Slice Registers:                 4,724 out of  11,440   41%
+    Number used as Flip Flops:               4,720
+    Number used as Latches:                      0
+    Number used as Latch-thrus:                  0
+    Number used as AND/OR logics:                4
+  Number of Slice LUTs:                      4,711 out of   5,720   82%
+    Number used as logic:                    3,938 out of   5,720   68%
+      Number using O6 output only:           2,641
+      Number using O5 output only:             152
+      Number using O5 and O6:                1,145
+      Number used as ROM:                        0
+    Number used as Memory:                     464 out of   1,440   32%
+      Number used as Dual Port RAM:             28
+        Number using O6 output only:             0
+        Number using O5 output only:             0
+        Number using O5 and O6:                 28
+      Number used as Single Port RAM:           40
+        Number using O6 output only:            32
+        Number using O5 output only:             0
+        Number using O5 and O6:                  8
+      Number used as Shift Register:           396
+        Number using O6 output only:            83
+        Number using O5 output only:             0
+        Number using O5 and O6:                313
+    Number used exclusively as route-thrus:    309
+      Number with same-slice register load:    254
+      Number with same-slice carry load:        55
+      Number with other load:                    0
+
+Slice Logic Distribution:
+  Number of occupied Slices:                 1,414 out of   1,430   98%
+  Number of MUXCYs used:                       732 out of   2,860   25%
+  Number of LUT Flip Flop pairs used:        5,066
+    Number with an unused Flip Flop:         1,290 out of   5,066   25%
+    Number with an unused LUT:                 355 out of   5,066    7%
+    Number of fully used LUT-FF pairs:       3,421 out of   5,066   67%
+    Number of unique control sets:             384
+    Number of slice register sites lost
+      to control set restrictions:           1,451 out of  11,440   12%
+
+  A LUT Flip Flop pair for this architecture represents one LUT paired with
+  one Flip Flop within a slice.  A control set is a unique combination of
+  clock, reset, set, and enable signals for a registered element.
+  The Slice Logic Distribution report is not meaningful if the design is
+  over-mapped for a non-slice resource or if Placement fails.
+
+IO Utilization:
+  Number of bonded IOBs:                        64 out of     102   62%
+    Number of LOCed IOBs:                       64 out of      64  100%
+    IOB Flip Flops:                             10
+
+Specific Feature Utilization:
+  Number of RAMB16BWERs:                        29 out of      32   90%
+  Number of RAMB8BWERs:                          6 out of      64    9%
+  Number of BUFIO2/BUFIO2_2CLKs:                 1 out of      32    3%
+    Number used as BUFIO2s:                      1
+    Number used as BUFIO2_2CLKs:                 0
+  Number of BUFIO2FB/BUFIO2FB_2CLKs:             0 out of      32    0%
+  Number of BUFG/BUFGMUXs:                       3 out of      16   18%
+    Number used as BUFGs:                        3
+    Number used as BUFGMUX:                      0
+  Number of DCM/DCM_CLKGENs:                     1 out of       4   25%
+    Number used as DCMs:                         1
+    Number used as DCM_CLKGENs:                  0
+  Number of ILOGIC2/ISERDES2s:                   1 out of     200    1%
+    Number used as ILOGIC2s:                     1
+    Number used as ISERDES2s:                    0
+  Number of IODELAY2/IODRP2/IODRP2_MCBs:         0 out of     200    0%
+  Number of OLOGIC2/OSERDES2s:                   9 out of     200    4%
+    Number used as OLOGIC2s:                     9
+    Number used as OSERDES2s:                    0
+  Number of BSCANs:                              1 out of       4   25%
+  Number of BUFHs:                               0 out of     128    0%
+  Number of BUFPLLs:                             0 out of       8    0%
+  Number of BUFPLL_MCBs:                         0 out of       4    0%
+  Number of DSP48A1s:                            7 out of      16   43%
+  Number of ICAPs:                               0 out of       1    0%
+  Number of MCBs:                                0 out of       2    0%
+  Number of PCILOGICSEs:                         0 out of       2    0%
+  Number of PLL_ADVs:                            0 out of       2    0%
+  Number of PMVs:                                0 out of       1    0%
+  Number of STARTUPs:                            0 out of       1    0%
+  Number of SUSPEND_SYNCs:                       0 out of       1    0%
+
+Average Fanout of Non-Clock Nets:                3.68
+
+Peak Memory Usage:  847 MB
+Total REAL time to MAP completion:  2 mins 4 secs 
+Total CPU time to MAP completion:   2 mins 4 secs 
+
+Table of Contents
+-----------------
+Section 1 - Errors
+Section 2 - Warnings
+Section 3 - Informational
+Section 4 - Removed Logic Summary
+Section 5 - Removed Logic
+Section 6 - IOB Properties
+Section 7 - RPMs
+Section 8 - Guide Report
+Section 9 - Area Group and Partition Summary
+Section 10 - Timing Report
+Section 11 - Configuration String Information
+Section 12 - Control Set Information
+Section 13 - Utilization by Hierarchy
+
+Section 1 - Errors
+------------------
+
+Section 2 - Warnings
+--------------------
+WARNING:Timing:3402 - The Clock Modifying COMP, XLXI_152/dcm_sp_inst, has the attribute CLK_FEEDBACK set to NONE.  No phase relationship
+   exists between the input and output clocks of this Clock Modifying COMP. Data paths between these clock domains must be constrained using
+   FROM/TO constraints.
+WARNING:PhysDesignRules:2410 - This design is using one or more 9K Block RAMs
+   (RAMB8BWER).  9K Block RAM initialization data, both user defined and
+   default, may be incorrect and should not be used.  For more information,
+   please reference Xilinx Answer Record 39999.
+
+Section 3 - Informational
+-------------------------
+INFO:LIT:243 - Logical network
+   XLXI_262/XLXI_89/sig_pre_ifft_reord_input_V_last_V_dout has no load.
+INFO:LIT:395 - The above info message is repeated 73 more times for the
+   following (max. 5 shown):
+   XLXI_262/XLXI_80/sig_map_interleave_input_V_last_V_dout,
+   XLXI_262/XLXI_79/sig_dqpsk_modulator_input_V_last_V_dout,
+   XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<11>,
+   XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<12>,
+   XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<13>
+   To see the details of these info messages, please use the -detail switch.
+INFO:MapLib:562 - No environment variables are currently set.
+INFO:Pack:1716 - Initializing temperature to 85.000 Celsius. (default - Range:
+   0.000 to 85.000 Celsius)
+INFO:Pack:1720 - Initializing voltage to 1.140 Volts. (default - Range: 1.140 to
+   1.260 Volts)
+INFO:Map:215 - The Interim Design Summary has been generated in the MAP Report
+   (.mrp).
+INFO:Pack:1650 - Map created a placed design.
+INFO:PhysDesignRules:1861 - To achieve optimal frequency synthesis performance
+   with the CLKFX and CLKFX180 outputs of the DCM comp XLXI_152/dcm_sp_inst,
+   consult the device Data Sheet.
+
+Section 4 - Removed Logic Summary
+---------------------------------
+ 203 block(s) removed
+  90 block(s) optimized away
+ 195 signal(s) removed
+
+Section 5 - Removed Logic
+-------------------------
+
+The trimmed logic report below shows the logic removed from your design due to
+sourceless or loadless signals, and VCC or ground connections.  If the removal
+of a signal or symbol results in the subsequent removal of an additional signal
+or symbol, the message explaining that second removal will be indented.  This
+indentation will be repeated as a chain of related logic is removed.
+
+To quickly locate the original cause for the removal of a chain of logic, look
+above the place where that logic is listed in the trimming report, then locate
+the lines that are least indented (begin at the leftmost edge).
+
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk000004ee" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig00000606" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk00000510" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig00000617" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk00000703" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007d4" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk00000704" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007d5" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk00000705" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007d6" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk00000706" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007d7" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk00000707" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007d8" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk00000708" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007d9" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk00000709" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007da" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk0000070a" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007db" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk0000070b" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007dc" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk0000070c" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007dd" is loadless and has been
+removed.
+Loadless block "XLXI_262/XLXI_86/blk00000001/blk0000070d" (SFF) removed.
+ The signal "XLXI_262/XLXI_86/blk00000001/sig000007de" is loadless and has been
+removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/prog_empty_i" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/prog_empty_i_rstpot" (ROM) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/prog_empty_i_rstpot" is sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/prog_empty_i" (FF) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<1
+2>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+13>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<13>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_13" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<13>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+13>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<1
+1>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+12>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<12>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_12" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<12>" is sourceless and has been removed.
+     Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr[12]_GND_181_o_equal_7_o<12>2" (ROM) removed.
+      The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr[12]_GND_181_o_equal_7_o<12>1" is sourceless and
+has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<1
+2>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+12>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<1
+0>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+11>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<11>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_11" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<11>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<1
+1>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+11>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<9
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+10>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<10>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_10" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<10>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<1
+0>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+10>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<8
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+9>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<9>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_9" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<9>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<9
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+9>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<7
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+8>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<8>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_8" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<8>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<8
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+8>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<6
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+7>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<7>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_7" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<7>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<7
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+7>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<5
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+6>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<6>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_6" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<6>" is sourceless and has been removed.
+     Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr[12]_GND_181_o_equal_7_o<12>1" (ROM) removed.
+      The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr[12]_GND_181_o_equal_7_o<12>" is sourceless and
+has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<6
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+6>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<4
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+5>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<5>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_5" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<5>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<5
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+5>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<3
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+4>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<4>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_4" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<4>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<4
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+4>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<2
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+3>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<3>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_3" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<3>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<3
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+3>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<1
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+2>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<2>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_2" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<2>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<2
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+2>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<0
+>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_xor<
+1>" (XOR) removed.
+  The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT<1>" is
+sourceless and has been removed.
+   Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad_1" (FF) removed.
+    The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/diff_pntr_pad<1>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<1
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+1>" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad<0>" is sourceless and has been removed.
+ Sourceless block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_cy<0
+>" (MUX) removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/ram_wr_en_i" is sourceless and has been removed.
+The signal
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/ram_rd_en_i" is sourceless and has been removed.
+The signal "XLXI_277/blk00000001/blk00000112/sig000004c5" is sourceless and has
+been removed.
+The signal "XLXI_277/blk00000001/blk00000158/sig00000538" is sourceless and has
+been removed.
+The signal "XLXI_277/blk00000001/blk0000017b/sig00000571" is sourceless and has
+been removed.
+The signal "XLXI_277/blk00000001/blk0000019e/sig000005aa" is sourceless and has
+been removed.
+The signal "XLXI_277/blk00000001/blk000001c1/sig000005e3" is sourceless and has
+been removed.
+The signal "XLXI_262/XLXI_86/m_axis_status_tdata<0>" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/m_axis_data_tlast" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/m_axis_status_tvalid" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk0000016a/blk00000185" (ROM)
+removed.
+  The signal "XLXI_262/XLXI_86/blk00000001/blk0000016a/sig00000a88" is sourceless
+and has been removed.
+   Sourceless block "XLXI_262/XLXI_86/blk00000001/blk0000016a/blk0000016b" (FF)
+removed.
+The signal "XLXI_262/XLXI_86/event_frame_started" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/event_tlast_unexpected" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/event_tlast_missing" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/event_status_channel_halt" is sourceless and has
+been removed.
+The signal "XLXI_262/XLXI_86/event_data_in_channel_halt" is sourceless and has
+been removed.
+The signal "XLXI_262/XLXI_86/event_data_out_channel_halt" is sourceless and has
+been removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig00000106" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000019" (SFF) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig00000120" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000024" (SFF) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig0000011b" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000025" (SFF) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig0000011a" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000026" (SFF) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig00000187" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk000000c8" (SFF) removed.
+  The signal "XLXI_262/XLXI_86/blk00000001/sig0000013f" is sourceless and has been
+removed.
+   Sourceless block "XLXI_262/XLXI_86/blk00000001/blk000007f2" (ROM) removed.
+   Sourceless block "XLXI_262/XLXI_86/blk00000001/blk000008fc" (ROM) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000008cc" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk000000e9" (SFF) removed.
+  The signal "XLXI_262/XLXI_86/blk00000001/sig000001aa" is sourceless and has been
+removed.
+   Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000816" (ROM) removed.
+   Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000994" (ROM) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000001f1" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000001cd" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig00000136" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000926" (ROM) removed.
+  The signal "XLXI_262/XLXI_86/blk00000001/sig000008c3" is sourceless and has been
+removed.
+   Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000912" (FF) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000000f0" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig0000072f" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000007f1" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk0000073b" (XOR) removed.
+  The signal "XLXI_262/XLXI_86/blk00000001/sig000007df" is sourceless and has been
+removed.
+   Sourceless block "XLXI_262/XLXI_86/blk00000001/blk0000074b" (FF) removed.
+    The signal "XLXI_262/XLXI_86/blk00000001/sig0000080e" is sourceless and has been
+removed.
+     Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000743" (MUX) removed.
+      The signal "XLXI_262/XLXI_86/blk00000001/sig000007f3" is sourceless and has been
+removed.
+       Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000741" (MUX) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000007f6" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk0000073e" (MUX) removed.
+  The signal "XLXI_262/XLXI_86/blk00000001/sig000007e2" is sourceless and has been
+removed.
+   Sourceless block "XLXI_262/XLXI_86/blk00000001/blk0000073f" (MUX) removed.
+    The signal "XLXI_262/XLXI_86/blk00000001/sig000007e3" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000007f7" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig00000805" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig00000807" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000008ae" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk000008ec" (FF) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000008af" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk000008ed" (FF) removed.
+The signal "XLXI_262/XLXI_86/blk00000001/sig000008c5" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/blk0000010d/sig00000a67" is sourceless
+and has been removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk0000010d/blk00000110" (FF)
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/blk0000016a/sig00000a97" is sourceless
+and has been removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk0000016a/blk0000017b" (FF)
+removed.
+The signal "XLXI_262/XLXI_86/blk00000001/blk00000186/sig00000afb" is sourceless
+and has been removed.
+ Sourceless block "XLXI_262/XLXI_86/blk00000001/blk00000186/blk000001d9" (FF)
+removed.
+The signal
+"XLXI_262/XLXI_67/puncturing_U/Mmux_sizes_data_arr_V_0[7]_p_0177_i_i_fu_1267_p2[
+7]_mux_514_OUT_rs_A<0>" is sourceless and has been removed.
+The signal "XLXI_262/XLXI_67/puncturing_U/N113" is sourceless and has been
+removed.
+ Sourceless block
+"XLXI_262/XLXI_67/puncturing_U/Mmux_sizes_data_arr_V_0[7]_p_0177_i_i_fu_1267_p2[
+7]_mux_514_OUT_A81" (ROM) removed.
+The signal "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_1_reg_1284_0_dpot" is
+sourceless and has been removed.
+ Sourceless block "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_1_reg_1284_0" (FF)
+removed.
+  The signal "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_1_reg_1284_0" is
+sourceless and has been removed.
+   Sourceless block "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_1_reg_1284_0_dpot"
+(ROM) removed.
+   Sourceless block "XLXI_262/XLXI_79/dqpsk_modulator_U/Mmux_output_V_last_V_din11"
+(ROM) removed.
+    The signal "XLXI_262/XLXI_79/sig_dqpsk_modulator_output_V_last_V_din" is
+sourceless and has been removed.
+The signal "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_fu_253_p2" is sourceless
+and has been removed.
+ Sourceless block "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_reg_1302_0" (FF)
+removed.
+  The signal "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_reg_1302_0" is
+sourceless and has been removed.
+The signal "XLXI_262/XLXI_79/dqpsk_modulator_U/N0" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_1_fu_230_p2<10>"
+(ROM) removed.
+  The signal "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_1_fu_230_p2" is
+sourceless and has been removed.
+The signal "XLXI_262/XLXI_79/dqpsk_modulator_U/N2" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_fu_253_p2<10>"
+(ROM) removed.
+The signal "XLXI_262/XLXI_80/map_interleave_U/N01" is sourceless and has been
+removed.
+ Sourceless block "XLXI_262/XLXI_80/map_interleave_U/y_last_V_fu_475_p2<10>"
+(ROM) removed.
+  The signal "XLXI_262/XLXI_80/map_interleave_U/y_last_V_fu_475_p2" is sourceless
+and has been removed.
+   Sourceless block "XLXI_262/XLXI_80/map_interleave_U/y_last_V_reg_585_0_rstpot"
+(ROM) removed.
+    The signal "XLXI_262/XLXI_80/map_interleave_U/y_last_V_reg_585_0_rstpot" is
+sourceless and has been removed.
+     Sourceless block "XLXI_262/XLXI_80/map_interleave_U/y_last_V_reg_585_0" (FF)
+removed.
+      The signal "XLXI_262/XLXI_80/map_interleave_U/y_last_V_reg_585_0" is sourceless
+and has been removed.
+       Sourceless block "XLXI_262/XLXI_80/map_interleave_U/Mmux_output_V_last_V_din11"
+(ROM) removed.
+        The signal "XLXI_262/XLXI_80/sig_map_interleave_output_V_last_V_din" is
+sourceless and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din1" is
+sourceless and has been removed.
+ Sourceless block
+"XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din16_G" (ROM) removed.
+  The signal "XLXI_262/XLXI_89/pre_ifft_reord_U/N67" is sourceless and has been
+removed.
+   Sourceless block "XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din16"
+(MUX) removed.
+    The signal "XLXI_262/XLXI_89/sig_pre_ifft_reord_output_V_last_V_din" is
+sourceless and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din12" is
+sourceless and has been removed.
+ Sourceless block
+"XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din16_F" (ROM) removed.
+  The signal "XLXI_262/XLXI_89/pre_ifft_reord_U/N66" is sourceless and has been
+removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din13" is
+sourceless and has been removed.
+
+The trimmed logic reported below is either:
+   1. part of a cycle
+   2. part of disabled logic
+   3. a side-effect of other trimmed logic
+
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_dout<39>"
+is unused and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_dout<15>"
+is unused and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_dout<14>"
+is unused and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_dout<13>"
+is unused and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_dout<12>"
+is unused and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_dout<11>"
+is unused and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/output_V_last_V_dout" is
+unused and has been removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/data_p1<7>" is unused
+and has been removed.
+ Unused block "XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/data_p1_7" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/s_data[7]_data_p2[7]_mux_6_OUT<7
+>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/Mmux_s_data[7]_data_p2[7]_mux_6_
+OUT81" (ROM) removed.
+    The signal "XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/data_p2<7>" is unused
+and has been removed.
+     Unused block "XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/rs/data_p2_7" (FF)
+removed.
+      The signal "XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/rs/data_p1<7>" is
+unused and has been removed.
+       Unused block "XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/rs/data_p1_7" (FF)
+removed.
+        The signal
+"XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/rs/s_data[7]_data_p2[7]_mux_6_OUT<
+7>" is unused and has been removed.
+         Unused block
+"XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/rs/Mmux_s_data[7]_data_p2[7]_mux_6
+_OUT81" (ROM) removed.
+          The signal "XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/rs/data_p2<7>" is
+unused and has been removed.
+           Unused block "XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/rs/data_p2_7" (FF)
+removed.
+            The signal "XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/output_V_last_V_dout"
+is unused and has been removed.
+The signal "XLXI_262/XLXI_89/sig_pre_ifft_reord_input_V_last_V_dout" is unused
+and has been removed.
+The signal "XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/output_V_last_V_dout" is
+unused and has been removed.
+The signal "XLXI_262/XLXI_80/map_interleave_S_AXIS_if_U/rs/data_p1<9>" is unused
+and has been removed.
+ Unused block "XLXI_262/XLXI_80/map_interleave_S_AXIS_if_U/rs/data_p1_9" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_80/map_interleave_S_AXIS_if_U/rs/s_data[9]_data_p2[9]_mux_6_OUT<9
+>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_80/map_interleave_S_AXIS_if_U/rs/Mmux_s_data[9]_data_p2[9]_mux_6_
+OUT101" (ROM) removed.
+    The signal "XLXI_262/XLXI_80/map_interleave_S_AXIS_if_U/rs/data_p2<9>" is unused
+and has been removed.
+     Unused block "XLXI_262/XLXI_80/map_interleave_S_AXIS_if_U/rs/data_p2_9" (FF)
+removed.
+      The signal "XLXI_262/XLXI_25/framemux_M_AXIS_if_U/rs/data_p1<8>" is unused and
+has been removed.
+       Unused block "XLXI_262/XLXI_25/framemux_M_AXIS_if_U/rs/data_p1_8" (FF) removed.
+        The signal
+"XLXI_262/XLXI_25/framemux_M_AXIS_if_U/rs/s_data[9]_data_p2[9]_mux_6_OUT<8>" is
+unused and has been removed.
+         Unused block
+"XLXI_262/XLXI_25/framemux_M_AXIS_if_U/rs/Mmux_s_data[9]_data_p2[9]_mux_6_OUT91"
+(ROM) removed.
+          The signal "XLXI_262/XLXI_25/framemux_M_AXIS_if_U/rs/data_p2<8>" is unused and
+has been removed.
+           Unused block "XLXI_262/XLXI_25/framemux_M_AXIS_if_U/rs/data_p2_8" (FF) removed.
+            The signal "XLXI_262/XLXI_25/framemux_M_AXIS_if_U/output_V_last_V_dout" is
+unused and has been removed.
+The signal "XLXI_262/XLXI_80/sig_map_interleave_input_V_last_V_dout" is unused
+and has been removed.
+The signal "XLXI_262/XLXI_79/dqpsk_modulator_S_AXIS_if_U/rs/data_p1<3>" is
+unused and has been removed.
+ Unused block "XLXI_262/XLXI_79/dqpsk_modulator_S_AXIS_if_U/rs/data_p1_3" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_79/dqpsk_modulator_S_AXIS_if_U/rs/s_data[3]_data_p2[3]_mux_6_OUT<
+3>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_79/dqpsk_modulator_S_AXIS_if_U/rs/Mmux_s_data[3]_data_p2[3]_mux_6
+_OUT41" (ROM) removed.
+    The signal "XLXI_262/XLXI_79/dqpsk_modulator_S_AXIS_if_U/rs/data_p2<3>" is
+unused and has been removed.
+     Unused block "XLXI_262/XLXI_79/dqpsk_modulator_S_AXIS_if_U/rs/data_p2_3" (FF)
+removed.
+      The signal "XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/rs/data_p1<3>" is unused
+and has been removed.
+       Unused block "XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/rs/data_p1_3" (FF)
+removed.
+        The signal
+"XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/rs/s_data[3]_data_p2[3]_mux_6_OUT<3
+>" is unused and has been removed.
+         Unused block
+"XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/rs/Mmux_s_data[3]_data_p2[3]_mux_6_
+OUT41" (ROM) removed.
+          The signal "XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/rs/data_p2<3>" is unused
+and has been removed.
+           Unused block "XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/rs/data_p2_3" (FF)
+removed.
+The signal "XLXI_262/XLXI_79/sig_dqpsk_modulator_input_V_last_V_dout" is unused
+and has been removed.
+The signal "XLXI_262/XLXI_25/sig_framemux_output_V_last_V_din" is unused and has
+been removed.
+ Unused block "XLXI_262/XLXI_25/framemux_U/Mmux_output_V_last_V_din11" (ROM)
+removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<11>" is
+unused and has been removed.
+ Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1_11" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/s_data[39]_data_p2[39]_mux_6_O
+UT<11>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/Mmux_s_data[39]_data_p2[39]_mu
+x_6_OUT310" (ROM) removed.
+    The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2<11>" is
+unused and has been removed.
+     Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2_11" (FF)
+removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<12>" is
+unused and has been removed.
+ Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1_12" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/s_data[39]_data_p2[39]_mux_6_O
+UT<12>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/Mmux_s_data[39]_data_p2[39]_mu
+x_6_OUT41" (ROM) removed.
+    The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2<12>" is
+unused and has been removed.
+     Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2_12" (FF)
+removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<13>" is
+unused and has been removed.
+ Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1_13" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/s_data[39]_data_p2[39]_mux_6_O
+UT<13>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/Mmux_s_data[39]_data_p2[39]_mu
+x_6_OUT51" (ROM) removed.
+    The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2<13>" is
+unused and has been removed.
+     Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2_13" (FF)
+removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<14>" is
+unused and has been removed.
+ Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1_14" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/s_data[39]_data_p2[39]_mux_6_O
+UT<14>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/Mmux_s_data[39]_data_p2[39]_mu
+x_6_OUT61" (ROM) removed.
+    The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2<14>" is
+unused and has been removed.
+     Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2_14" (FF)
+removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<15>" is
+unused and has been removed.
+ Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1_15" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/s_data[39]_data_p2[39]_mux_6_O
+UT<15>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/Mmux_s_data[39]_data_p2[39]_mu
+x_6_OUT71" (ROM) removed.
+    The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2<15>" is
+unused and has been removed.
+     Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2_15" (FF)
+removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1<39>" is
+unused and has been removed.
+ Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p1_39" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/s_data[39]_data_p2[39]_mux_6_O
+UT<39>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/Mmux_s_data[39]_data_p2[39]_mu
+x_6_OUT331" (ROM) removed.
+    The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2<39>" is
+unused and has been removed.
+     Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/rs/data_p2_39" (FF)
+removed.
+The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/rs/data_p1<32>" is
+unused and has been removed.
+ Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/rs/data_p1_32" (FF)
+removed.
+  The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/rs/s_data[32]_data_p2[32]_mux_6_OUT
+<32>" is unused and has been removed.
+   Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/rs/Mmux_s_data[32]_data_p2[32]_mux_
+6_OUT261" (ROM) removed.
+    The signal "XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/rs/data_p2<32>" is
+unused and has been removed.
+     Unused block "XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/rs/data_p2_32" (FF)
+removed.
+The signal
+"XLXI_262/XLXI_25/framemux_M_AXIS_if_U/output_V_last_V_fifo/full_write_AND_215_o
+" is unused and has been removed.
+ Unused block
+"XLXI_262/XLXI_25/framemux_M_AXIS_if_U/output_V_last_V_fifo/full_write_AND_215_o
+1" (ROM) removed.
+The signal
+"XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/output_V_last_V_fifo/full_write_AN
+D_905_o" is unused and has been removed.
+ Unused block
+"XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/output_V_last_V_fifo/full_write_AN
+D_905_o1" (ROM) removed.
+The signal
+"XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/output_V_last_V_fifo/full_write_AND
+_1051_o" is unused and has been removed.
+ Unused block
+"XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/output_V_last_V_fifo/full_write_AND
+_1051_o1" (ROM) removed.
+The signal
+"XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/output_V_last_V_fifo/full_write_AND
+_1279_o" is unused and has been removed.
+ Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/output_V_last_V_fifo/full_write_AND
+_1279_o1" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+10>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+11>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+12>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+13>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+1>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+2>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+3>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+4>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+5>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+6>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+7>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+8>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/Madd_wr_pntr_rd_pad[13]_rd_pntr_inv_pad[13]_add_2_OUT_lut<
+9>" (ROM) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/ram_rd_en_i" (FF) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/ram_wr_en_i" (FF) removed.
+Unused block
+"XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/grss.gpe.rdpe/wr_pntr_rd_pad<0>1" (ROM) removed.
+Unused block
+"XLXI_262/XLXI_25/framemux_M_AXIS_if_U/output_V_last_V_fifo/Mshreg_dout_0"
+(SRLC16E) removed.
+Unused block "XLXI_262/XLXI_67/puncturing_U/GND_1_o_GND_1_o_AND_264_o1_SW1"
+(ROM) removed.
+Unused block
+"XLXI_262/XLXI_79/dqpsk_modulator_M_AXIS_if_U/output_V_last_V_fifo/Mshreg_dout_0
+" (SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_79/dqpsk_modulator_S_AXIS_if_U/input_V_last_V_fifo/Mshreg_dout_0"
+(SRLC16E) removed.
+Unused block "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_1_fu_230_p2<10>_SW0"
+(ROM) removed.
+Unused block "XLXI_262/XLXI_79/dqpsk_modulator_U/y_last_V_fu_253_p2<10>_SW0"
+(ROM) removed.
+Unused block
+"XLXI_262/XLXI_80/map_interleave_M_AXIS_if_U/output_V_last_V_fifo/Mshreg_dout_0"
+(SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_80/map_interleave_S_AXIS_if_U/input_V_last_V_fifo/Mshreg_dout_0"
+(SRLC16E) removed.
+Unused block "XLXI_262/XLXI_80/map_interleave_U/y_last_V_fu_475_p2<10>_SW0"
+(ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk0000010c" (FF) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk0000010d/blk00000137" (SRLC16E)
+removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk0000016a/blk00000175" (SRLC16E)
+removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000186/blk000001b2" (SRLC16E)
+removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000004dd" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000004ff" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk0000062f" (SFF) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000006f8" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000006f9" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000006fa" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000006fb" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000006fc" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000006fd" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000006fe" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000006ff" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000700" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000701" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000702" (SRL16E) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000745" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000747" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000749" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000007e8" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000007eb" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000007f3" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk000008ac" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000922" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000923" (ROM) removed.
+Unused block "XLXI_262/XLXI_86/blk00000001/blk00000925" (ROM) removed.
+Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_AXIS_if_U/output_V_last_V_fifo/Mshreg_dout_0"
+(SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_fifo/Mshreg_dout_11_
+0" (SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_fifo/Mshreg_dout_12_
+0" (SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_fifo/Mshreg_dout_13_
+0" (SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_fifo/Mshreg_dout_14_
+0" (SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_fifo/Mshreg_dout_15_
+0" (SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_M_CONFIG_if_U/out_conf_V_V_fifo/Mshreg_dout_39_
+0" (SRLC16E) removed.
+Unused block
+"XLXI_262/XLXI_89/pre_ifft_reord_S_AXIS_if_U/input_V_last_V_fifo/Mshreg_dout_0"
+(SRLC16E) removed.
+Unused block "XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din11"
+(ROM) removed.
+Unused block "XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din13"
+(ROM) removed.
+Unused block "XLXI_262/XLXI_89/pre_ifft_reord_U/Mmux_output_V_last_V_din14"
+(ROM) removed.
+
+Optimized Block(s):
+TYPE 		BLOCK
+GND
+		XLXI_140/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fif
+o.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/XST_GND
+GND 		XLXI_140/XST_GND
+VCC 		XLXI_140/XST_VCC
+GND
+		XLXI_141/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fif
+o.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/XST_GND
+GND 		XLXI_141/XST_GND
+VCC 		XLXI_141/XST_VCC
+GND
+		XLXI_147/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fif
+o.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/XST_GND
+GND 		XLXI_147/XST_GND
+VCC 		XLXI_147/XST_VCC
+GND
+		XLXI_158/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.g
+bmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/XST_GND
+GND 		XLXI_158/XST_GND
+VCC 		XLXI_158/XST_VCC
+GND 		XLXI_262/XLXI_25/framemux_U/XST_GND
+VCC 		XLXI_262/XLXI_25/framemux_U/XST_VCC
+GND 		XLXI_262/XLXI_52/XLXI_10/timeinterleave_U/XST_GND
+VCC 		XLXI_262/XLXI_52/XLXI_10/timeinterleave_U/XST_VCC
+GND 		XLXI_262/XLXI_67/puncturing_U/XST_GND
+VCC 		XLXI_262/XLXI_67/puncturing_U/XST_VCC
+GND 		XLXI_262/XLXI_75/eti_parser_U/XST_GND
+VCC 		XLXI_262/XLXI_75/eti_parser_U/XST_VCC
+GND 		XLXI_262/XLXI_78/prbs_U/XST_GND
+VCC 		XLXI_262/XLXI_78/prbs_U/XST_VCC
+GND 		XLXI_262/XLXI_79/dqpsk_modulator_U/XST_GND
+GND 		XLXI_262/XLXI_80/map_interleave_U/XST_GND
+GND 		XLXI_262/XLXI_82/XST_GND
+VCC 		XLXI_262/XLXI_83/deinterleave_samples_U/XST_VCC
+GND
+		XLXI_262/XLXI_85/U0/xst_fifo_generator/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_
+sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/
+XST_GND
+GND 		XLXI_262/XLXI_85/XST_GND
+VCC 		XLXI_262/XLXI_85/XST_VCC
+VCC 		XLXI_262/XLXI_86/blk00000001/blk00000002
+GND 		XLXI_262/XLXI_86/blk00000001/blk00000003
+LUT2 		XLXI_262/XLXI_86/blk00000001/blk0000016a/blk0000017c
+   optimized to 1
+LUT3 		XLXI_262/XLXI_86/blk00000001/blk0000016a/blk00000184
+   optimized to 1
+GND 		XLXI_262/XLXI_86/blk00000001/blk0000037a/blk0000037b
+GND 		XLXI_262/XLXI_86/blk00000001/blk0000038e/blk0000038f
+GND 		XLXI_262/XLXI_86/blk00000001/blk000003e2/blk000003e3/blk000003e4
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000003e2/blk000003e3/blk000003e5
+GND 		XLXI_262/XLXI_86/blk00000001/blk00000428/blk00000429/blk0000042a
+VCC 		XLXI_262/XLXI_86/blk00000001/blk00000428/blk00000429/blk0000042b
+GND 		XLXI_262/XLXI_86/blk00000001/blk0000048f/blk00000490/blk00000491
+VCC 		XLXI_262/XLXI_86/blk00000001/blk0000048f/blk00000490/blk00000492
+GND 		XLXI_262/XLXI_86/blk00000001/blk00000511/blk00000512
+GND 		XLXI_262/XLXI_86/blk00000001/blk00000541/blk00000542
+GND 		XLXI_262/XLXI_86/blk00000001/blk00000589/blk0000058a/blk0000058b
+VCC 		XLXI_262/XLXI_86/blk00000001/blk00000589/blk0000058a/blk0000058c
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000005bc/blk000005bd
+GND 		XLXI_262/XLXI_86/blk00000001/blk000005bc/blk000005be
+FDRE 		XLXI_262/XLXI_86/blk00000001/blk00000612
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk00000669
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk0000066a
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk0000066b
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk0000066c
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk0000066d
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk0000066e
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk0000066f
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk00000670
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk00000671
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk00000672
+   optimized to 0
+LUT6 		XLXI_262/XLXI_86/blk00000001/blk00000673
+   optimized to 0
+GND 		XLXI_262/XLXI_86/blk00000001/blk000006ab/blk000006ac/blk000006ad
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000006ab/blk000006ac/blk000006ae
+GND 		XLXI_262/XLXI_86/blk00000001/blk000006c5/blk000006c6/blk000006c7
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000006c5/blk000006c6/blk000006c8
+GND 		XLXI_262/XLXI_86/blk00000001/blk000006cb/blk000006cc/blk000006cd
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000006cb/blk000006cc/blk000006ce
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000006d1/blk000006d2
+GND 		XLXI_262/XLXI_86/blk00000001/blk000006d1/blk000006d3
+GND 		XLXI_262/XLXI_86/blk00000001/blk000006de/blk000006df/blk000006e0
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000006de/blk000006df/blk000006e1
+GND 		XLXI_262/XLXI_86/blk00000001/blk000006e4/blk000006e5/blk000006e6
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000006e4/blk000006e5/blk000006e7
+GND 		XLXI_262/XLXI_86/blk00000001/blk000006ea/blk000006eb/blk000006ec
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000006ea/blk000006eb/blk000006ed
+GND 		XLXI_262/XLXI_86/blk00000001/blk000006f0/blk000006f1/blk000006f2
+VCC 		XLXI_262/XLXI_86/blk00000001/blk000006f0/blk000006f1/blk000006f3
+VCC 		XLXI_262/XLXI_86/blk00000001/blk0000070e/blk0000070f
+GND 		XLXI_262/XLXI_86/blk00000001/blk0000070e/blk00000710
+VCC 		XLXI_262/XLXI_86/blk00000001/blk0000075c/blk0000075d
+GND 		XLXI_262/XLXI_86/blk00000001/blk0000075c/blk0000075e
+GND 		XLXI_262/XLXI_89/pre_ifft_reord_U/XST_GND
+VCC 		XLXI_262/XLXI_89/pre_ifft_reord_U/XST_VCC
+VCC 		XLXI_277/blk00000001/blk00000002
+GND 		XLXI_277/blk00000001/blk00000003
+GND 		XLXI_277/blk00000001/blk00000112/blk00000113
+GND 		XLXI_277/blk00000001/blk00000158/blk00000159
+GND 		XLXI_277/blk00000001/blk0000017b/blk0000017c
+GND 		XLXI_277/blk00000001/blk0000019e/blk0000019f
+GND 		XLXI_277/blk00000001/blk000001c1/blk000001c2
+GND 		XST_GND
+VCC 		XST_VCC
+
+To enable printing of redundant blocks removed and signals merged, set the
+detailed map report option and rerun map.
+
+Section 6 - IOB Properties
+--------------------------
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| IOB Name                           | Type             | Direction | IO Standard          | Diff  | Drive    | Slew | Reg (s)      | Resistor | IOB      |
+|                                    |                  |           |                      | Term  | Strength | Rate |              |          | Delay    |
++---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ADI_D<0>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<1>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<2>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<3>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<4>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<5>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<6>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<7>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<8>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<9>                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<10>                          | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<11>                          | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<12>                          | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<13>                          | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<14>                          | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<15>                          | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<16>                          | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_D<17>                          | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ADI_PDCLK                          | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| ADI_TXENABLE                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | FAST |              |          |          |
+| IFCLK                              | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| clear_data_n                       | IOB              | INPUT     | LVCMOS33             |       |          |      |              | PULLUP   |          |
+| overflow                           | IOB              | OUTPUT    | LVCMOS33             |       | 4        | SLOW |              |          |          |
+| overflow1                          | IOB              | OUTPUT    | LVCMOS33             |       | 4        | SLOW |              |          |          |
+| overflow2                          | IOB              | OUTPUT    | LVCMOS33             |       | 4        | SLOW | OFF          |          |          |
+| spi_flash_clk                      | IOB              | OUTPUT    | LVCMOS33             |       | 8        | FAST | OFF          |          |          |
+| spi_flash_miso                     | IOB              | INPUT     | LVCMOS33             |       |          |      | IFF          |          |          |
+| spi_flash_mosi                     | IOB              | OUTPUT    | LVCMOS33             |       | 8        | FAST | OFF          |          |          |
+| spi_ss<0>                          | IOB              | OUTPUT    | LVCMOS33             |       | 8        | SLOW | OFF          |          |          |
+| spi_ss<1>                          | IOB              | OUTPUT    | LVCMOS33             |       | 8        | SLOW | OFF          |          |          |
+| spi_ss<2>                          | IOB              | OUTPUT    | LVCMOS33             |       | 8        | SLOW | OFF          |          |          |
+| spi_ss<3>                          | IOB              | OUTPUT    | LVCMOS33             |       | 8        | SLOW | OFF          |          |          |
+| spi_ss<4>                          | IOB              | OUTPUT    | LVCMOS33             |       | 8        | SLOW | OFF          |          |          |
+| spi_ss<5>                          | IOB              | OUTPUT    | LVCMOS33             |       | 8        | SLOW | OFF          |          |          |
+| sram_addr<0>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<1>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<2>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<3>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<4>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<5>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<6>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<7>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<8>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<9>                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<10>                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<11>                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<12>                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<13>                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<14>                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<15>                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_addr<16>                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_databus<0>                    | IOB              | BIDIR     | LVCMOS33             |       | 12       | FAST |              |          |          |
+| sram_databus<1>                    | IOB              | BIDIR     | LVCMOS33             |       | 12       | FAST |              |          |          |
+| sram_databus<2>                    | IOB              | BIDIR     | LVCMOS33             |       | 12       | FAST |              |          |          |
+| sram_databus<3>                    | IOB              | BIDIR     | LVCMOS33             |       | 12       | FAST |              |          |          |
+| sram_databus<4>                    | IOB              | BIDIR     | LVCMOS33             |       | 12       | FAST |              |          |          |
+| sram_databus<5>                    | IOB              | BIDIR     | LVCMOS33             |       | 12       | FAST |              |          |          |
+| sram_databus<6>                    | IOB              | BIDIR     | LVCMOS33             |       | 12       | FAST |              |          |          |
+| sram_databus<7>                    | IOB              | BIDIR     | LVCMOS33             |       | 12       | FAST |              |          |          |
+| sram_nce                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_noe                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| sram_nwe                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| uart_rx                            | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| uart_tx                            | IOB              | OUTPUT    | LVCMOS33             |       | 4        | SLOW |              |          |          |
++---------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Section 7 - RPMs
+----------------
+
+Section 8 - Guide Report
+------------------------
+Guide not run on this design.
+
+Section 9 - Area Group and Partition Summary
+--------------------------------------------
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+Area Group Information
+----------------------
+
+  No area groups were found in this design.
+
+----------------------
+
+Section 10 - Timing Report
+--------------------------
+A logic-level (pre-route) timing report can be generated by using Xilinx static
+timing analysis tools, Timing Analyzer (GUI) or TRCE (command line), with the
+mapped NCD and PCF files. Please note that this timing report will be generated
+using estimated delay information. For accurate numbers, please generate a
+timing report with the post Place and Route NCD file.
+
+For more information about the Timing Analyzer, consult the Xilinx Timing
+Analyzer Reference Manual; for more information about TRCE, consult the Xilinx
+Command Line Tools User Guide "TRACE" chapter.
+
+Section 11 - Configuration String Details
+-----------------------------------------
+Use the "-detail" map option to print out Configuration Strings
+
+Section 12 - Control Set Information
+------------------------------------
+Use the "-detail" map option to print out Control Set Information.
+
+Section 13 - Utilization by Hierarchy
+-------------------------------------
+Use the "-detail" map option to print out the Utilization by Hierarchy section.

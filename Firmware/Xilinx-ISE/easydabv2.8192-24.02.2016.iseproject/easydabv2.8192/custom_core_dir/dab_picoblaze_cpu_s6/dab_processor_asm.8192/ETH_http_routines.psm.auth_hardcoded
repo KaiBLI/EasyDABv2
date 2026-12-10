@@ -1,0 +1,1179 @@
+
+;============================================================
+; funcrtion
+;
+;============================================================
+eth_sock_http_open:
+
+                       callstring(UART_TX, s5, `sO') ;
+                       CALL send_CR
+
+;                       LOAD s5, "s"
+;                       CALL UART_TX ;test test test
+;                       LOAD s5, "O"
+;                       CALL UART_TX ; test test
+;                       CALL send_CR
+
+                       LOAD s9, 01; Sn_CR
+                       LOAD s8, 00101100'b ;Selects Socket 1 Register
+                       LOAD s7, 01 ; Initialize or open socket
+                       CALL eth_write_8
+
+                       JUMP delay_1ms
+
+;                       LOAD s9, 03 ; Sn_SR
+;                       LOAD s8, 00101000'b ;Selects Socket 1 Register READ
+;                       CALL eth_read_8
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+eth_sock_listen:
+                       LOAD s9, 01 ; Sn_CR
+                       LOAD s8, 00101100'b ;Selects Socket 1 Register
+                       LOAD s7, 02 ; Wait connection request in tcp mode(Server mode)
+                       CALL eth_write_8
+
+                       CALL delay_1ms
+
+;                       LOAD s9, 03 ; Sn_SR
+;                       LOAD s8, 00101000'b ;Selects Socket 0 Register READ
+;                       CALL eth_read_8
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       STAR sA, 00
+                       STAR sB, 00
+                       STAR sC, 00 ; sC => 00 - is HTML 01 - is text-javascript, 02 - is application/octet-stream 04 - POST data
+                       STAR sD, 00
+                       STAR sE, 00
+                       STAR sF, 00 ; sF => amount of lines received
+                       RETURN
+
+;============================================================
+; funcrtion
+;
+;============================================================
+eth_sock_http_established:
+;                       LOAD s5, "s"
+;                       CALL UART_TX
+;                       LOAD s5, "E"
+;                       CALL UART_TX
+
+;rsize=wizGetCtl16(SnRX_RSR);
+;rxrd=wizGetCtl16(SnRX_RD); //retrieve read data pointer
+;wizSetCtl16(SnRX_RD,rxrd+rsize); //replace read data pointer
+;wizCmd(CR_RECV); //tell the wiznet we`ve retrieved the data
+
+                       ;---------------------------
+                       ; receive avaliable data size
+                       ;---------------------------
+                       LOAD s9, 26 ;SnRX_RSR RX RECEIVED SIZE REGISTER
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register READ
+                       CALL eth_read_16
+
+                       REGBANK B
+                       STAR sC, sC
+                       REGBANK A
+
+                       COMPARE sC, 04
+                       JUMP NZ, eth_sock_http_read_compared
+
+                       ; this is already opened and checked socket, only callbacks is needed here
+                       STAR s3, 00
+                       COMPARE s6, 00
+                       COMPARECY s7, 00
+                       JUMP Z, do_the_sender_callback
+
+eth_sock_http_read_compared:
+
+                       COMPARE s6, 00
+                       COMPARECY s7, 00
+                       RETURN Z ; zero
+
+                       ; [sB,sA] -> size of request save to bank2
+                       LOAD sA, s6
+                       LOAD sB, s7
+
+                       ;---------------------------
+                       ; receive read pointer of data
+                       ;---------------------------
+                       LOAD s9, 28 ;SnRX_RD RX Read Pointer
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register READ
+                       CALL eth_read_16
+                       ; [s7,s6] -> pointer of request save to bank2
+
+;                       callstring(UART_TX, s5, `sP') ;
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       LOAD s5, "("
+;                       CALL UART_TX
+;                       LOAD s4, sB
+;                       CALL send_hex_byte
+;                       LOAD s4, sA
+;                       CALL send_hex_byte
+;                       LOAD s5, ")"
+;                       CALL UART_TX
+;                       CALL send_CR
+
+                       OUTPUTK SPI_transfer_eth, SPI_control_out_port
+                       ;---------------------------
+                       ; set address to read the data (received in pointer)
+                       ;---------------------------
+                       LOAD s2, s7
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s6
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, 00111000'b ;Selects Socket 1 RXD READ
+                       CALL SPI_ETH_tx_rx
+
+                       ;---------------------------
+                       ; revert saved amount of data
+                       ;---------------------------
+                       LOAD s3, 00
+
+                       LOAD s5, 00
+                       LOAD s4, 00
+
+eth_sock_http_read_contunie:
+                       CALL SPI_ETH_tx_rx
+                       ;-------------------------------------------
+                       ; Write to scratch pad memory!!!
+                       ;-------------------------------------------
+                       STORE s2, (s3)
+                       ADD s3, 1'd
+;                       STAR s5, s2
+;                       REGBANK B
+;                       CALL UART_TX
+;                       REGBANK A
+
+                       ADD s4, 1'd
+                       ADDCY s5, 0'd
+
+                       COMPARE sC, 04
+                       JUMP NZ, eth_sock_http_read_line
+
+                       COMPARE s4, FF
+                       COMPARECY s5, 00
+                       JUMP C, eth_sock_http_read_not_line ; less
+                       JUMP Z, eth_sock_http_read_got_rnrn ; equal
+
+eth_sock_http_read_line:
+
+                       COMPARE s2, 0a
+                       JUMP NZ, eth_sock_http_read_not_line
+
+                       CALL have_new_line_in_spm
+
+                       ; having auth OK
+                       COMPARE s2, 01
+                       JUMP Z, eth_sock_http_read_got_rnrn
+
+                       COMPARE s2, FF
+                       JUMP NZ, eth_sock_http_read_not_line
+
+                       ; having auth error
+                       REGBANK B
+                       CALL send_401
+                       REGBANK A
+                       JUMP eth_sock_http_read_got_rnrn
+
+eth_sock_http_read_not_line:
+                       COMPARE s4, sA
+                       COMPARECY s5, sB
+                       JUMP NZ, eth_sock_http_read_contunie
+
+                       STAR s3, s3 ; for other functions (if SPM size)
+                       ; if this is not POST query, then generate error
+                       COMPARE sC, 04
+;                       REGBANK B
+                       CALL NZ, send_400 ; error
+;                       REGBANK A
+;
+;                       ; ERROR, rnrn is not received. Too huge user-agent. giving UP!
+;                       REGBANK B
+;                       callstring(UART_TX, s5, `sB:') ;
+;                       LOAD s4, s3
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;                       REGBANK A
+
+                       ;JUMP eth_sock_http_read_got_err_out
+
+
+eth_sock_http_read_got_rnrn:
+                       STAR s3, s3 ; for other functions (if SPM size)
+                       LOAD s8, s4
+                       LOAD s9, s5
+
+                       callstring(UART_TX, s5, `s+=') ;
+                       LOAD s4, sB
+                       CALL send_hex_byte
+                       LOAD s4, sA
+                       CALL send_hex_byte
+                       LOAD s5, "("
+                       CALL UART_TX
+                       LOAD s4, s9
+                       CALL send_hex_byte
+                       LOAD s4, s8
+                       CALL send_hex_byte
+                       LOAD s5, ")"
+                       CALL UART_TX
+                       CALL send_CR
+
+eth_sock_http_read_got_err_out:
+                       ;---------------------------
+                       ; do last (its easier here)
+                       ;---------------------------
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+
+                       ;---------------------------
+                       ; increase pointer by actually received size:
+                       ; [s7,s6] = [s7,s6] + [s9,s8] (saved: s5,s4) -> pointer of request save to bank2
+                       ;---------------------------
+
+;                       callstring(UART_TX, s5, `sP') ;
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       callstring(UART_TX, s5, `=>') ;
+;
+                       ADD s6, s8
+                       ADDCY s7, s9
+
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       ;----------------------------------
+                       ; inform chip that we received that
+                       ;----------------------------------
+                       LOAD s9, 28 ;SnRX_RD RX Read Pointer
+                       LOAD s8, 00101100'b ;Selects Socket 1 Register WRITE
+                       CALL eth_write_16
+
+                       LOAD s9, 01 ; Sn_CR
+                       LOAD s7, 40 ;CR_RECV          0x40  // Update Rx memory buffer pointer and receive data
+                       CALL eth_write_8
+
+                       ; do we have function to send??
+do_the_sender_callback:
+                       REGBANK B
+                       STAR s7, s7
+                       STAR s8, s8
+                       STAR s9, s9
+                       STAR sA, sA
+                       STAR sB, sB
+                       STAR sC, sC
+                       REGBANK A
+
+                       COMPARE sA, 00
+                       COMPARECY sB, 00
+                       RETURN Z
+
+                       ;CALL@ (sB, sA)
+                       JUMP@ (sB, sA)
+                       ;RETURN
+
+
+;============================================================
+; funcrtion
+;
+;============================================================
+have_new_line_in_spm:
+                       LOAD s2, 00 ; default return value
+                       STAR s3, s3 ; get size of the SPM content
+
+                       REGBANK B
+                       ; NO USE OF: s1 sF
+
+;                       LOAD s4, sF
+;                       CALL send_hex_byte
+;                       LOAD s4, s3
+;                       CALL send_hex_byte
+                       callstring(UART_TX, s5, `L:') ;
+
+                       LOAD s4, 00
+print_header_line_char:
+                       FETCH s5, (s4)
+                       CALL UART_TX
+                       ADD s4, 1'd
+;                       COMPARE s5, 0a
+                       COMPARE s4, s3
+                       JUMP NZ, print_header_line_char
+;                       CALL send_CR
+
+                       ;-----------------------------------------
+                       ; Do checking functions here...
+                       ;-----------------------------------------
+                       COMPARE sF, 00 ; header line number == 0?
+                       CALL Z, is_first_data
+
+                       COMPARE sF, 00
+                       CALL NZ, wait_for_rnrn ; s2[A] = rnrn flag
+
+                       ADD sF, 1'd ; increase amount of received lines
+                       REGBANK A
+
+                       LOAD s3, 00 ; set pointer back to zero in SPM
+                       RETURN
+
+wait_for_rnrn: ;[B]
+                      FETCH s5, 00
+                      FETCH s4, 01
+                      COMPARE s3, 02 ; amount==2
+                      COMPARECY s5, 0d
+                      COMPARECY s4, 0a
+                      JUMP NZ, wait_for_rnrn_not_found
+
+                      callstring(UART_TX, s5, `RN') ;
+
+                      LOAD s4, sD
+                      CALL send_hex_byte
+                      CALL send_CR
+                      STAR s2, FF ; default bad auth
+                      COMPARE sD, FF
+                      RETURN NZ
+;                      ; AUTH OK
+                      STAR s2, 01 ; change to good auth
+                      RETURN
+
+
+aut_basic_check_pwd:
+                      callstring(UART_TX, s5, `ABCB') ;
+                      LOAD s5, 00
+                      FETCH s4, (s5)
+                      CALL send_hex_byte
+                      ADD s5, 1'd
+                      COMPARE s5, 0a
+                      JUMP NZ, aut_basic_check_pwd
+
+                      LOAD sB, send_401'upper
+                      LOAD sA, send_401'lower
+                      RETURN
+
+
+wait_for_rnrn_not_found: ;[B]
+                      STAR s0, sA ; s0[A]
+                      STAR s1, sB ; s1[A]
+;                      COMPARE s3, 23'd ; amount > 23 Header:Authorization: Basic YWRtaW46YWRtaW4=\r\n
+;                      CALL C, wait_content_length; less
+                      LOAD sB, auth_basic_req_msg'upper
+                      LOAD sA, auth_basic_req_msg'lower
+                      ; used s4,s5,s6
+                      CALL compare_message
+                      JUMP NZ, wait_content_length
+
+;                      callstring(UART_TX, s5, `AB!') ;
+;
+;                      CALL send_CR
+;                      RETURN
+                      callstring(UART_TX, s5, `A') ;
+;
+;
+; somehow check for password here. But SPI bus is busy!!!!
+                       LOAD sB, auth_basic_req_pwd'upper
+                       LOAD sA, auth_basic_req_pwd'lower
+                       LOAD s4, 21'd ; start of password
+                       CALL compare_message_cont
+                       JUMP NZ, wait_for_rnrn_exit0
+                      callstring(UART_TX, s5, `P') ;
+;
+;                      ; Password is checking...
+                      LOAD sD, FF ; inform s2[A] about found password
+;                      LOAD sD, 00 ; default is bad auth
+wait_for_rnrn_exit0:
+                      CALL send_CR
+wait_for_rnrn_exit1:
+                      REGBANK A
+                      STAR sA, s0
+                      STAR sB, s1
+                      REGBANK B
+                      RETURN
+
+wait_content_length:
+;                      COMPARE sC, 04
+;                      JUMP NZ, wait_for_rnrn_exit1 ; not a post query!
+;
+;                      LOAD sB, post_len_req'upper
+;                      LOAD sA, post_len_req'lower
+;                      ; used s4,s5,s6
+;                      CALL compare_message
+;                      JUMP NZ, wait_for_rnrn_exit1
+;
+;                      COMPARE s3, 19'd ; amount > 23 Header:Authorization: Basic YWRtaW46YWRtaW4=\r\n
+;                      CALL C, wait_for_rnrn_exit1; less
+;
+;
+;                      callstring(UART_TX, s5, `CL') ;
+;                      ;Content-Lenght: ?\r\n
+;                      ;pos0=16
+;                      SUB s3, 18'd
+;
+;                      LOAD s4, s3
+;                      CALL send_hex_byte
+;                      LOAD s4, 16'd
+;                      CALL send_hex_byte
+;                      CALL bin2bcd
+                      JUMP wait_for_rnrn_exit1
+
+;============================================================
+; funcrtion
+;
+;============================================================
+   http_obtain_value: LOAD s7, 00                       ;initialise potentially unused bits to zero
+   http_obtain_digit: FETCH s5, (sA)                     ;wait for a character and return in s5
+                      CALL UART_TX
+                      CALL upper_case                   ;convert to upper case if necessary
+                      CALL ASCII_to_hex                 ;convert value in s5 to hex nibble
+                      RETURN C                          ;If invalid hex digit then return immediately
+                      LOAD s0, 4'd                      ;shift [s9,s8,s7] left by 4 bits
+    http_build_value: SL0 s7                            ;  to make space for new digit value
+                      SLA s8
+                      SLA s9
+                      SUB s0, 1'd
+                      JUMP NZ, http_build_value
+                      OR s7, s5                         ;merge value of new digit into existing value
+                      ADD sA, 01                        ;count number of digits obtained
+                      COMPARE sA, sB                    ;count number of digits obtained
+                      JUMP NZ, http_obtain_digit
+                      RETURN
+
+;============================================================
+; funcrtion
+;
+;============================================================
+; args: s2
+; temp: sB sA s5
+; ret: s9 s8 s7 sB sA sC
+is_first_data: ;[B]
+                       LOAD sD, 00
+                       callstring(UART_TX, s5, `F') ;
+                       LOAD sB, main_page_req_msg'upper
+                       LOAD sA, main_page_req_msg'lower
+                       CALL compare_message
+                       JUMP NZ, are_different0
+
+                       callstring(UART_TX, s5, `M') ;
+
+                       ; [s9,s8,s7] = beginning of data location
+http_page_set_main:    LOAD s9, 06
+                       LOAD s8, 00
+                       LOAD s7, 00
+http_page_loc:
+                       LOAD sC, 00 ; HTTP
+http_all_loc:
+                       LOAD sB, send_page'upper
+                       LOAD sA, send_page'lower
+                       CALL send_CR
+                       RETURN
+
+are_different0:
+                       ; here we converting data spm:
+                       ; [GET /p_XXXXXX] XXXXXX => spm(7..12) HTTP page
+                       ; [GET /j_XXXXXX] XXXXXX => spm(7..12) JS script
+                       ; [GET /b_XXXXXX] XXXXXX => spm(7..12) BIN data
+                       ; [POST /_XXXXXX] XXXXXX => spm(7..12) BIN post
+                       ; [GET /e_XXXXXX] XXXXXX => spm(7..12) ERASE segment
+                       ; B[s9,s8,s7] = beginning of data location
+                       LOAD sA, 07 ; position of start
+                       LOAD sB, 0D ; position of end
+                       CALL http_obtain_value
+
+
+                       ;If invalid hex digit then generate error
+                       JUMP C, send_400
+
+                       LOAD sB, page_addr_req_msg'upper
+                       LOAD sA, page_addr_req_msg'lower
+                       CALL compare_message
+                       JUMP NZ, are_different1
+
+                       callstring(UART_TX, s5, `P') ;
+
+                       JUMP http_page_loc
+
+
+are_different1:
+                       LOAD sB, js_addr_req_msg'upper
+                       LOAD sA, js_addr_req_msg'lower
+                       CALL compare_message
+                       JUMP NZ, are_different2
+
+                       callstring(UART_TX, s5, `J') ;
+
+                       LOAD sC, 01
+                       JUMP http_all_loc
+
+are_different2:
+                       LOAD sB, bin_addr_req_msg'upper
+                       LOAD sA, bin_addr_req_msg'lower
+                       CALL compare_message
+                       JUMP NZ, are_different3
+
+                       callstring(UART_TX, s5, `B') ;
+
+                       LOAD sC, 02
+                       JUMP http_all_loc
+
+are_different3:
+                       LOAD sB, erase_addr_req_msg'upper
+                       LOAD sA, erase_addr_req_msg'lower
+                       CALL compare_message
+                       JUMP NZ, are_different4
+
+                       callstring(UART_TX, s5, `E') ;
+                       CALL send_CR
+
+                       LOAD sC, 03
+                       LOAD sB, erase_and_send_page'upper
+                       LOAD sA, erase_and_send_page'lower
+                       RETURN
+
+are_different4:
+                       LOAD sB, write_addr_req_msg'upper
+                       LOAD sA, write_addr_req_msg'lower
+                       CALL compare_message
+                       JUMP NZ, are_different5
+
+                       callstring(UART_TX, s5, `W') ;
+                       CALL send_CR
+
+                       LOAD sC, 04
+                       LOAD sB, write_and_send_page'upper
+                       LOAD sA, write_and_send_page'lower
+                       RETURN
+
+are_different5:
+                       LOAD sB, status_addr_req_msg'upper
+                       LOAD sA, status_addr_req_msg'lower
+                       CALL compare_message
+                       JUMP NZ, are_different6
+
+                       callstring(UART_TX, s5, `S') ;
+                       CALL send_CR
+
+                       LOAD sC, 05 ;special-content
+                       LOAD sB, write_and_send_status'upper
+                       LOAD sA, write_and_send_status'lower
+                       RETURN
+
+are_different6:
+                       LOAD sB, reboot_addr_req_msg'upper
+                       LOAD sA, reboot_addr_req_msg'lower
+                       CALL compare_message
+                       JUMP NZ, send_404
+
+                       callstring(UART_TX, s5, `R') ;
+                       CALL send_CR
+
+                       LOAD sC, 03 ;no-content
+                       LOAD sB, write_and_send_reboot'upper
+                       LOAD sA, write_and_send_reboot'lower
+                       RETURN
+
+
+
+;============================================================
+; funcrtion
+;
+;============================================================
+;============================================================
+; funcrtion
+;
+;============================================================
+;PRAGMA keep on
+write_and_send_page:
+;                      RETURN
+;                       ; DUMP SPM
+; s3[A] contains amount of bytes...
+                       REGBANK B
+                       STAR s3, s3
+                       REGBANK A
+
+;                       LOAD s5, "a"
+;                       CALL UART_TX
+;                       LOAD s5, "B"
+;                       CALL UART_TX
+;                       LOAD s5, ":"
+;                       CALL UART_TX
+;                       LOAD s4, s3
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       COMPARE s3, 00
+                       JUMP NZ, fetch_start
+
+                       CALL delay_1ms
+
+                       REGBANK B
+                       ADD sD, 1'd
+                       ADDCY sE, 0'd
+
+                       ; ~ 60 seconds
+                       COMPARE sD, FF
+                       COMPARECY sE, 1F
+                       REGBANK A
+
+                       ; increase callbacks number, if more than 65535, then send webpage and close connection
+                       JUMP Z, send_page
+                       RETURN
+;PRAGMA keep off
+
+
+fetch_start:
+                       LOAD sE, 00
+fetch_more_with_nl:
+;                       CALL send_CR
+;                       REGBANK B
+;                       LOAD s4, s9
+;                       CALL send_hex_byte
+;                       LOAD s4, s8
+;                       CALL send_hex_byte
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       REGBANK A
+;                       LOAD s5, ":"
+;                       CALL UART_TX
+
+
+fetch_more:
+                       FETCH s4, (sE)
+
+                       STAR s2, s4 ; s2 must contain byte's data
+;                       CALL send_space
+;                       CALL send_hex_byte
+
+                       REGBANK B
+                       CALL write_spi_byte
+                       ADD s7, 1'd
+                       ADDCY s8, 0'd
+                       ADDCY s9, 0'd
+                       REGBANK A
+
+                       ADD sE, 1'd
+                       COMPARE sE, s3
+                       JUMP Z, fetch_out
+
+                       TEST sE, 00001111'b
+                       JUMP Z, fetch_more_with_nl
+                       JUMP fetch_more
+fetch_out:
+;                       CALL send_CR
+                       CALL reset_spi_flash_WREN
+                       LOAD sD, 00
+                       LOAD sE, 00
+
+                       RETURN
+;
+;                       JUMP send_page
+
+
+;============================================================
+; funcrtion
+;
+;============================================================
+;PRAGMA keep on
+send_400:              callstring(UART_TX, s5, `E0') ;
+                       CALL send_CR
+                       LOAD sC, 00
+                       LOAD sB, send_page_400'upper
+                       LOAD sA, send_page_400'lower
+                       RETURN
+send_page_400:
+                      LOAD s9, 06
+                      LOAD s8, FD
+                      LOAD s7, 00
+                      LOAD sB, http_page_resp_400'upper
+                      LOAD sA, http_page_resp_400'lower
+                      JUMP send_page0
+
+send_401:              callstring(UART_TX, s5, `E1') ;
+                       CALL send_CR
+                       LOAD sC, 00
+                       LOAD sB, send_page_401'upper
+                       LOAD sA, send_page_401'lower
+                       RETURN
+send_page_401:
+                      LOAD s9, 06
+                      LOAD s8, FE
+                      LOAD s7, 00
+                      LOAD sB, http_page_resp_401'upper
+                      LOAD sA, http_page_resp_401'lower
+                      JUMP send_page0
+
+send_404:              callstring(UART_TX, s5, `E4') ;
+                       CALL send_CR
+                       LOAD sC, 00
+                       LOAD sB, send_page_404'upper
+                       LOAD sA, send_page_404'lower
+                       RETURN
+send_page_404:
+                      LOAD s9, 06
+                      LOAD s8, FF
+                      LOAD s7, 00
+                      LOAD sB, http_page_resp_404'upper
+                      LOAD sA, http_page_resp_404'lower
+                      JUMP send_page0
+
+
+write_and_send_status:
+                       REGBANK B
+                       STAR sC, sC
+                       REGBANK A
+                       JUMP send_page
+
+write_and_send_reboot:
+                       REGBANK B
+                       STAR sC, sC
+                       REGBANK A
+                       CALL send_page
+                       ;REBOOT!
+stack_overflow:        ; simulate stack overflow for reboot!
+                       LOAD sB, stack_overflow'upper
+                       LOAD sA, stack_overflow'lower
+                       CALL@ (sB, sA) ;
+;                       JUMP cold_start ; must never happen
+
+erase_and_send_page:
+                       REGBANK B
+                       CALL erase_spi_sector
+                       STAR sC, sC
+                       CALL reset_spi_flash_WREN
+                       REGBANK A
+
+send_page:
+
+                       LOAD sB, http_page_resp_200'upper
+                       LOAD sA, http_page_resp_200'lower
+send_page0:
+                       callstring(UART_TX, s5, `PG') ;
+                       CALL send_CR
+
+
+                       CALL prepare_regs
+                       ; [s7,s6] - write pointer
+
+                       CALL eth_sock_http_send_headers
+                       ; [s7,s6] - write pointer increased by amount of data
+
+                       ; shared SPI bus needs finalize part of this
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+
+                       REGBANK B
+                       STAR sC, sC
+                       REGBANK A
+
+                       COMPARE sC, 04
+                       JUMP Z, send_page0_exit
+
+                       COMPARE sC, 03
+                       JUMP Z, send_page0_exit
+
+                       COMPARE sC, 05
+                       JUMP NZ, do_write_page_next
+
+
+                       CALL do_read_write_status
+                       JUMP send_page0_exit
+do_write_page_next:
+                       ;sC[B]=0 => page
+                       ;sC[B]=1 => js
+                       ;sC[B]=2 => binary
+                       CALL eth_sock_http_add_spi_data
+                       ; A[s7,s6] - write pointer increased by amount of data
+                       ;CALL do_write_and_wait
+                       ;RETURN
+send_page0_exit:
+                       CALL do_write_and_wait
+                       ; disconnect
+                       LOAD s8, 00101100'b ;Selects Socket 1 Register
+                       JUMP eth_sock_discon
+
+
+;-----------------------------------------------------------
+; send register's content
+;-----------------------------------------------------------
+do_read_write_status:
+                       ;s2[B] = data to send
+                       REGBANK B
+                       LOAD s2, s9
+                       COMPARE s9, 00
+                       JUMP Z, do_write_status_read_only
+                       ; some write action here
+
+do_write_status_read_only:
+                       OR s8, 10000000'b ; force read!
+                       STORE s8, 00 ; reg id val is first pos
+                       ; read DAC status
+                       CALL dac_io_custom_8_spm ; fill SPM by valies
+
+                       STORE s1, 9'd ;socket command status
+
+                       LOAD s9, 00 ; Sn_MR
+                       LOAD s8, 00001000'b ;Selects Socket 0 Register
+                       CALL eth_read_8
+                       STORE s7, 10'd ;control reg val
+
+                       LOAD s9, 03 ; Sn_SR
+                       CALL eth_read_8
+                       STORE s7, 11'd ;control reg val
+
+                       LOAD s8, 00
+repeat_status:
+                       FETCH s2, (s8)
+                       CALL add_s2_B_to_ethernet_buff
+                       ADD s8, 1'd
+                       COMPARE s8, FF
+                       JUMP NZ, repeat_status
+
+                       REGBANK A
+                       RETURN
+
+
+
+
+
+add_s2_B_to_ethernet_buff:
+                       STAR s8, s2
+                       REGBANK A
+                       OUTPUTK SPI_transfer_eth, SPI_control_out_port
+                       LOAD s2, s7
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s6
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, 00110100'b ;Selects Socket 1 TXD WRITE
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s8
+                       CALL SPI_ETH_tx_rx
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+
+                       ADD s6, 1'd
+                       ADDCY s7, 0'd
+                       REGBANK B
+                       RETURN
+
+
+
+
+;PRAGMA keep on
+;--------------------------------------------------------------
+; Function for adding SPI content to socket buffer
+;--------------------------------------------------------------
+eth_sock_http_add_spi_data:
+                       REGBANK B
+                       LOAD s5, 1F ;8192-128 => 105E
+                       LOAD s4, 40
+eth_sock_http_add_spi_data_next:
+                       CALL read_spi_flash_byte
+
+                       ADD s7, 1'd
+                       ADDCY s8, 0'd
+                       ADDCY s9, 0'd
+                       ;-----------------------DEBUG
+                       ;LOAD s4, s2
+                       ;CALL send_hex_byte (sC==02)
+                       ;LOAD s5, s2
+                       ;CALL UART_TX (sC==00|sC==01)
+                       ;-----------------------DEBUG
+
+                       COMPARE sC, 02 ; Is binary!
+                       JUMP Z, eth_sock_http_add_spi_data_all_modes
+                       COMPARE s2, 00 ; if null, then return
+                       JUMP Z, eth_sock_http_add_spi_data_exit
+
+eth_sock_http_add_spi_data_all_modes:
+                       CALL add_s2_B_to_ethernet_buff
+                       ;---------------------------------------------------
+                       ; CHECK HERE THAT WE HAVE LESS THAN 8kB of DATA!!!!!
+                       ;---------------------------------------------------
+                       SUB s4, 1'd
+                       SUBCY s5, 0'd
+                       JUMP NZ, eth_sock_http_add_spi_data_next
+
+                       ; we have more data to send but limits to 8000 bytes (binary form may send and wait and send more here)
+
+eth_sock_http_add_spi_data_exit:
+                       REGBANK A
+                       RETURN
+
+
+
+prepare_regs:
+;                       ;---------------------------
+;                       ; receive avaliable data write size
+;                       ;---------------------------
+;                       LOAD s9, 20 ;#define SnTX_FSR    0x0020        // TX Free Size
+;                       LOAD s8, 00101000'b ;Selects Socket 1 Register READ
+;                       CALL eth_read_16
+;
+;                       COMPARE s6, 00
+;                       COMPARECY s7, 20
+;                       RETURN NZ ; zero
+;
+;                       ; [s7,s6] -> size of free data save to bank2
+;                       STAR s6, s6
+;                       STAR s7, s7
+
+
+;                       callstring(UART_TX, s5, `sT') ;
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+
+                       ;---------------------------
+                       ; receive write pointer of data
+                       ;---------------------------
+                       LOAD s9, 24 ;SnTX_WR     0x0024        // TX Write Pointer
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register READ
+                       CALL eth_read_16
+                       ; [s5,s4] -> pointer of request save to bank2
+;                       STAR s4, s6
+;                       STAR s5, s7
+
+;                       callstring(UART_TX, s5, `sW') ;
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       OUTPUTK SPI_transfer_eth, SPI_control_out_port
+                       ;---------------------------
+                       ; set address to write the data (received in pointer)
+                       ;---------------------------
+                       LOAD s2, s7
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, s6
+                       CALL SPI_ETH_tx_rx
+                       LOAD s2, 00110100'b ;Selects Socket 1 TXD WRITE
+                       JUMP SPI_ETH_tx_rx
+
+
+;--------------------------------------------------------------
+; Function for sending networking data and wait for completeon
+;--------------------------------------------------------------
+do_write_and_wait:
+
+                       CALL send_CR
+                       callstring(UART_TX, s5, `sw') ;
+                       LOAD s4, s7
+                       CALL send_hex_byte
+                       LOAD s4, s6
+                       CALL send_hex_byte
+                       CALL send_CR
+
+                       ;----------------------------------
+                       ; inform chip that we send that
+                       ;----------------------------------
+                       LOAD s9, 24 ;SnTX_WR     0x0024        // TX Write Pointer
+                       LOAD s8, 00101100'b ;Selects Socket 1 Register WRITE
+                       CALL eth_write_16
+
+eth_sock_http_write_wait:
+                       LOAD s9, 01 ; Sn_CR
+                       LOAD s7, 20 ;CR_SEND          0x20  // Update Tx memory pointer and send data
+                       CALL eth_write_8
+
+                       LOAD s9, 03 ; Sn_SR
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register READ
+                       CALL eth_read_8
+
+                       ; HTTP socket is still alive?
+                       COMPARE s7, 17 ;SOCK_ESTABLISHED
+                       RETURN NZ
+
+                       ;---------------------------
+                       ; receive avaliable data write size
+                       ;---------------------------
+                       LOAD s9, 20 ;#define SnTX_FSR    0x0020        // TX Free Size
+                       LOAD s8, 00101000'b ;Selects Socket 1 Register READ
+                       CALL eth_read_16
+
+;                       callstring(UART_TX, s5, `sA') ;
+;                       LOAD s4, s7
+;                       CALL send_hex_byte
+;                       LOAD s4, s6
+;                       CALL send_hex_byte
+;                       CALL send_CR
+
+                       COMPARE s6, 00
+                       COMPARECY s7, 20
+                       JUMP NZ,  eth_sock_http_write_wait
+
+;                       LOAD s8, 00101100'b ;Selects Socket 1 Register
+;                       JUMP eth_sock_discon
+                      RETURN
+
+
+                       table server_header_response200#, [dec2pbhex(cstr(`HTTP/1.1 200 OK\r\n'))]
+                       table server_header_response404#, [dec2pbhex(cstr(`HTTP/1.1 404 Not Found\r\n'))]
+                       table server_header_response400#, [dec2pbhex(cstr(`HTTP/1.1 400 Bad Request\r\n'))]
+                       table server_header_response401#, [dec2pbhex(cstr(`HTTP/1.1 401 Not Authorized\r\nWWW-Authenticate: Basic realm="DAB Modulator"\r\n'))]
+;                       table server_header_response0#, [dec2pbhex(estr(` OK\r\n'))]
+                       table server_header_response1#, [dec2pbhex(estr(`Server: dabmod\r\n'))]
+                       table server_header_response2#, [dec2pbhex(estr(`Pragma: no-cache\r\n'))]
+                       table server_header_response3#, [dec2pbhex(cstr(`Connection: Close\r\n'))]
+http_page_resp_200:    LOAD&RETURN s2, server_header_response200#
+http_page_resp_404:    LOAD&RETURN s2, server_header_response404#
+http_page_resp_400:    LOAD&RETURN s2, server_header_response400#
+http_page_resp_401:    LOAD&RETURN s2, server_header_response401#
+
+
+http_page_resp_adden:  LOAD&RETURN s2, server_header_response1#
+                       LOAD&RETURN s2, server_header_response2#
+                       LOAD&RETURN s2, server_header_response3#
+
+
+                       table http_c_text#, [dec2pbhex(cstr(`Content-Type: text/html\r\n\r\n'))]
+                       table http_c_js#,   [dec2pbhex(cstr(`Content-Type: text/javascript\r\n\r\n'))]
+                       table http_c_bin#,  [dec2pbhex(cstr(`Content-Type: application/octet-stream\r\n\r\n'))]
+http_page_resp_add_html: LOAD&RETURN s2, http_c_text#
+http_page_resp_add_js:   LOAD&RETURN s2, http_c_js#
+http_page_resp_add_bin:  LOAD&RETURN s2, http_c_bin#
+
+
+
+
+eth_sock_http_send_headers:
+                      CALL eth_sock_http_send_string_message
+
+                      LOAD sB, http_page_resp_adden'upper
+                      LOAD sA, http_page_resp_adden'lower
+                      CALL eth_sock_http_send_string_message
+                      COMPARE sC, 02
+                      JUMP Z, eth_header_is_bin
+                      COMPARE sC, 05
+                      JUMP Z, eth_header_is_bin
+                      COMPARE sC, 01
+                      JUMP Z, eth_header_is_js
+
+                      LOAD sB, http_page_resp_add_html'upper
+                      LOAD sA, http_page_resp_add_html'lower
+                      JUMP eth_sock_http_send_string_message
+
+eth_header_is_bin:
+                      LOAD sB, http_page_resp_add_bin'upper
+                      LOAD sA, http_page_resp_add_bin'lower
+                      JUMP eth_sock_http_send_string_message
+
+eth_header_is_js:
+                      LOAD sB, http_page_resp_add_js'upper
+                      LOAD sA, http_page_resp_add_js'lower
+;NO NEED                      JUMP eth_sock_http_send_string_message
+
+eth_sock_http_send_string_message:
+                      CALL@ (sB, sA)
+                      COMPARE s2, 00                    ;terminate on NUL character
+                      RETURN Z
+
+                      LOAD s5, s2
+                      CALL UART_TX
+
+                      CALL SPI_ETH_tx_rx
+
+                      ADD sA, 1'd
+                      ADDCY sB, 0'd
+                      ADD s6, 1'd
+                      ADDCY s7, 0'd
+                      JUMP eth_sock_http_send_string_message
+
+
+;---------------------------------------------
+; compare message max len 255 with spm content
+; args:
+; s4 = location at SPM to start comparison
+;    compare_message() - from the very beginning
+;    compare_message_cont(s4) - from the s4 offset
+; [sB. sA] - location of the s5 string returner (s5)
+; Z=0 - equal
+; Z!=0 - different
+; used regs: s5 s6
+;---------------------------------------------
+compare_message:      LOAD s4, 00
+compare_message_cont: CALL@ (sB, sA)
+                      COMPARE s5, 00                    ;terminate on NUL character
+                      RETURN Z
+                      FETCH s6, (s4)
+;----------------------------------
+;DEBUG
+;                       CALL UART_TX
+;                       LOAD sD, s5
+;                       LOAD s5, s6
+;                       CALL UART_TX
+;                       CALL send_CR
+;                       LOAD s5, sD
+;----------------------------------
+
+                      COMPARE s5, s6
+                      RETURN NZ
+
+                      ADD s4, 1'd
+
+                      ADD sA, 1'd
+                      ADDCY sB, 0'd
+                      JUMP compare_message_cont
+
+                       table req_page_main#,   [dec2pbhex(cstr(`GET / '))]
+                       table req_page_addr#,   [dec2pbhex(cstr(`GET /p_'))]
+                       table req_js_addr#,     [dec2pbhex(cstr(`GET /j_'))]
+                       table req_bin_addr#,    [dec2pbhex(cstr(`GET /b_'))]
+
+                       table req_reboot_addr#, [dec2pbhex(cstr(`GET /r_'))]
+                       table req_status_addr#, [dec2pbhex(cstr(`GET /s_'))]
+
+                       table req_erase_addr#,  [dec2pbhex(cstr(`GET /e_'))]
+                       table req_write_addr#,  [dec2pbhex(cstr(`POST /_'))]
+
+;                       table req_post_len#,    [dec2pbhex(cstr(`Content-Length: '))]
+                       table req_auth_basic#,  [dec2pbhex(cstr(`Authorization: Basic'))]
+                       table req_auth_pwd#,    [dec2pbhex(cstr(`YWRtaW46YWRtaW4='))]
+
+
+;                      STRING main_page$, "GET / HTTP"
+;                      STRING page_addr$, "GET /p_"
+;                      STRING js_addr$,   "GET /j_"
+;                      STRING bin_addr$,  "GET /b_"
+;             STRING erase_sector_addr$,  "GET /e_"
+;               STRING write_page_addr$,  "POST /_"
+;                      ;
+;   main_page_req_msg: LOAD&RETURN s5, main_page$
+;                      LOAD&RETURN s5, NUL
+;                      ;
+;   page_addr_req_msg: LOAD&RETURN s5, page_addr$
+;                      LOAD&RETURN s5, NUL
+;                      ;
+;     js_addr_req_msg: LOAD&RETURN s5, js_addr$
+;                      LOAD&RETURN s5, NUL
+;                      ;
+;    bin_addr_req_msg: LOAD&RETURN s5, bin_addr$
+;                      LOAD&RETURN s5, NUL
+;                      ;
+;  erase_addr_req_msg: LOAD&RETURN s5, erase_sector_addr$
+;                      LOAD&RETURN s5, NUL
+;                      ;
+;  write_addr_req_msg: LOAD&RETURN s5, write_page_addr$
+;                      LOAD&RETURN s5, NUL
+
+   main_page_req_msg: LOAD&RETURN s5, req_page_main#
+   page_addr_req_msg: LOAD&RETURN s5, req_page_addr#
+     js_addr_req_msg: LOAD&RETURN s5, req_js_addr#
+    bin_addr_req_msg: LOAD&RETURN s5, req_bin_addr#
+  erase_addr_req_msg: LOAD&RETURN s5, req_erase_addr#
+  write_addr_req_msg: LOAD&RETURN s5, req_write_addr#
+
+ status_addr_req_msg: LOAD&RETURN s5, req_status_addr#
+ reboot_addr_req_msg: LOAD&RETURN s5, req_reboot_addr#
+
+  auth_basic_req_msg: LOAD&RETURN s5, req_auth_basic#
+  auth_basic_req_pwd: LOAD&RETURN s5, req_auth_pwd#
+;        post_len_req: LOAD&RETURN s5, req_post_len#

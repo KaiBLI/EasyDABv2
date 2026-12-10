@@ -1,0 +1,21 @@
+# Output products list for <fir_2x>
+_xmsgs/pn_parser.xmsgs
+demo_tb/tb_fir_2x.vhd
+fir_2x/cmodel/fir_compiler_v6_3_bitacc_cmodel_lin.zip
+fir_2x/cmodel/fir_compiler_v6_3_bitacc_cmodel_lin64.zip
+fir_2x/cmodel/fir_compiler_v6_3_bitacc_cmodel_nt.zip
+fir_2x/cmodel/fir_compiler_v6_3_bitacc_cmodel_nt64.zip
+fir_2x/doc/ds795_fir_compiler.pdf
+fir_2x/doc/fir_compiler_v6_3_readme.txt
+fir_2x/doc/fir_compiler_v6_3_vinfo.html
+fir_2x.asy
+fir_2x.gise
+fir_2x.mif
+fir_2x.ngc
+fir_2x.sym
+fir_2x.v
+fir_2x.veo
+fir_2x.xco
+fir_2x.xise
+fir_2x_flist.txt
+fir_2x_xmdf.tcl

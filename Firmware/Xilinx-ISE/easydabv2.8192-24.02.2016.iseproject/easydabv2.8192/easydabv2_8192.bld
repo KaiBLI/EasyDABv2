@@ -1,0 +1,205 @@
+Release 14.7 ngdbuild P.20131013 (lin64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+
+Command Line:
+/media/sda3/opt/Xilinx/14.7/ISE_DS/ISE/bin/lin64/unwrapped/ngdbuild -intstyle
+ise -dd _ngo -sd custom_core_dir/convolution_top_v1_00_a/netlist -sd
+custom_core_dir/framemux_top_v1_00_a/netlist -sd
+custom_core_dir/map_interleave_top_v1_00_a/netlist -sd
+custom_core_dir/timeinterleave_top_v1_00_a/netlist -sd
+custom_core_dir/puncturing_top_v1_00_a/netlist -sd
+custom_core_dir/eti_parser_top_v1_00_a/netlist -sd
+custom_core_dir/prbs_top_v1_00_a/netlist -sd
+custom_core_dir/dqpsk_modulator_top_v1_00_a/netlist -sd
+custom_core_dir/deinterleave_samples_top_v1_00_a/netlist -sd
+custom_core_dir/pre_ifft_reord_top_v1_00_a/netlist -sd ipcore_dir -nt timestamp
+-uc easydabv2.ucf -p xc6slx9-tqg144-2 easydabv2_8192.ngc easydabv2_8192.ngd
+
+Reading NGO file
+"/media/sda3/ZTEX_my/examples/usb-fpga-2.01/2.01b/test_blocks_2015.2/easydabv2.8
+192/easydabv2_8192.ngc" ...
+Loading design module "ipcore_dir/fifo_out_18bit.ngc"...
+Loading design module "ipcore_dir/fifo_in_add_1k.ngc"...
+Loading design module "ipcore_dir/fifo_in.ngc"...
+Loading design module "ipcore_dir/fifo_in_add.ngc"...
+Loading design module "ipcore_dir/fir_2x.ngc"...
+Loading design module "ipcore_dir/fifo_32bit.ngc"...
+Loading design module "ipcore_dir/ifft.ngc"...
+Loading design module "ipcore_dir/dual_port_9k_bram.ngc"...
+Loading design module
+"custom_core_dir/eti_parser_top_v1_00_a/netlist/eti_parser.ngc"...
+Loading design module
+"custom_core_dir/convolution_top_v1_00_a/netlist/convolution.ngc"...
+Loading design module
+"custom_core_dir/framemux_top_v1_00_a/netlist/framemux.ngc"...
+Loading design module
+"custom_core_dir/timeinterleave_top_v1_00_a/netlist/timeinterleave.ngc"...
+Loading design module
+"custom_core_dir/puncturing_top_v1_00_a/netlist/puncturing.ngc"...
+Loading design module "custom_core_dir/prbs_top_v1_00_a/netlist/prbs.ngc"...
+Loading design module
+"custom_core_dir/dqpsk_modulator_top_v1_00_a/netlist/dqpsk_modulator.ngc"...
+Loading design module
+"custom_core_dir/map_interleave_top_v1_00_a/netlist/map_interleave.ngc"...
+Loading design module
+"custom_core_dir/deinterleave_samples_top_v1_00_a/netlist/deinterleave_samples.n
+gc"...
+Loading design module
+"custom_core_dir/pre_ifft_reord_top_v1_00_a/netlist/pre_ifft_reord.ngc"...
+Gathering constraint information from source properties...
+Done.
+
+Annotating constraints to design from ucf file "easydabv2.ucf" ...
+WARNING:NgdBuild - The value of SIM_DEVICE on instance
+   'XLXI_262/XLXI_86/blk00000001/blk0000037a/blk0000038c' of type RAMB16BWER has
+   been changed from 'SPARTAN3ADSP' to 'SPARTAN6' to correct post-ngdbuild and
+   timing simulation for this primitive.  In order for functional simulation to
+   be correct, the value of SIM_DEVICE should be changed in this same manner in
+   the source netlist or constraint file.
+WARNING:NgdBuild - The value of SIM_DEVICE on instance
+   'XLXI_262/XLXI_86/blk00000001/blk0000037a/blk0000038d' of type RAMB16BWER has
+   been changed from 'SPARTAN3ADSP' to 'SPARTAN6' to correct post-ngdbuild and
+   timing simulation for this primitive.  In order for functional simulation to
+   be correct, the value of SIM_DEVICE should be changed in this same manner in
+   the source netlist or constraint file.
+WARNING:NgdBuild - The value of SIM_DEVICE on instance
+   'XLXI_262/XLXI_86/blk00000001/blk0000038e/blk000003a0' of type RAMB16BWER has
+   been changed from 'SPARTAN3ADSP' to 'SPARTAN6' to correct post-ngdbuild and
+   timing simulation for this primitive.  In order for functional simulation to
+   be correct, the value of SIM_DEVICE should be changed in this same manner in
+   the source netlist or constraint file.
+WARNING:NgdBuild - The value of SIM_DEVICE on instance
+   'XLXI_262/XLXI_86/blk00000001/blk0000038e/blk000003a1' of type RAMB16BWER has
+   been changed from 'SPARTAN3ADSP' to 'SPARTAN6' to correct post-ngdbuild and
+   timing simulation for this primitive.  In order for functional simulation to
+   be correct, the value of SIM_DEVICE should be changed in this same manner in
+   the source netlist or constraint file.
+Resolving constraint associations...
+Checking Constraint Associations...
+INFO:ConstraintSystem:178 - TNM 'IFCLK', used in period specification
+   'TS_IFCLK', was traced into DCM_SP instance XLXI_152/dcm_sp_inst. The
+   following new TNM groups and period specifications were generated at the
+   DCM_SP output(s): 
+   CLKFX: <TIMESPEC TS_XLXI_152_clkfx = PERIOD "XLXI_152_clkfx" TS_IFCLK / 4
+   HIGH 50%>
+
+Done...
+
+Checking expanded design ...
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk000004ee'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk00000510'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk00000703'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk00000704'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk00000705'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk00000706'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk00000707'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk00000708'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk00000709'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk0000070a'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk0000070b'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk0000070c'
+   has unconnected output pin
+WARNING:NgdBuild:443 - SFF primitive 'XLXI_262/XLXI_86/blk00000001/blk0000070d'
+   has unconnected output pin
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000237/sig00000656' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000237/sig00000657' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000237/sig00000658' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000237/sig0000065a' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000237/sig0000065b' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000237/sig0000065c' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000237/sig0000065d' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000237/sig0000065e' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000238/sig0000066e' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000238/sig0000066f' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000238/sig00000672' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000238/sig00000674' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000238/sig00000675' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000238/sig00000676' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000239/sig0000068a' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000239/sig0000068c' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000239/sig0000068d' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk00000239/sig0000068e' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023a/sig00000693' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023a/sig00000694' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023a/sig00000695' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023a/sig00000696' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023a/sig00000697' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023a/sig00000698' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023a/sig0000069b' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023a/sig0000069c' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023b/sig000006a0' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023b/sig000006a1' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023b/sig000006a2' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023b/sig000006a3' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023b/sig000006a7' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023b/sig000006a8' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023c/sig000006ac' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023c/sig000006ad' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023c/sig000006ae' has no driver
+WARNING:NgdBuild:452 - logical net
+   'XLXI_277/blk00000001/blk0000023c/sig000006af' has no driver
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+NGDBUILD Design Results Summary:
+  Number of errors:     0
+  Number of warnings:  53
+
+Total memory usage is 463100 kilobytes
+
+Writing NGD file "easydabv2_8192.ngd" ...
+Total REAL time to NGDBUILD completion:  7 sec
+Total CPU time to NGDBUILD completion:   6 sec
+
+Writing NGDBUILD log file "easydabv2_8192.bld"...
