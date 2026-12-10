@@ -1,0 +1,19 @@
+[Inputs]
+ap_clk
+ap_rst_n
+input_TVALID
+output_TREADY
+=input_TDATA[7:0]=
+=input_TLAST[0:0]=
+=packed_data_ext_V_q0[7:0]=
+[Outputs]
+input_TREADY
+output_TVALID
+packed_data_ext_V_ce0
+=output_TDATA[7:0]=
+=output_TLAST[0:0]=
+=packed_data_ext_V_address0[9:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel puncturing
+

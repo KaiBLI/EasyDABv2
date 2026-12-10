@@ -1,0 +1,10 @@
+[Inputs]
+clk
+rst_n
+=pwm_in[15:0]=
+[Outputs]
+pwm_out
+[BiDir]
+[ATTRIBUTES]
+VeriModel tcxo_pwm
+

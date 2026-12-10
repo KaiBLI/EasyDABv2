@@ -1,0 +1,16 @@
+[Inputs]
+clk
+rst_n
+input_axis_tvalid
+input_axis_tlast
+output_axis_tready
+=input_axis_tdata[7:0]=
+[Outputs]
+input_axis_tready
+output_axis_tvalid
+output_axis_tlast
+=output_axis_tdata[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel axis_fifo_8
+

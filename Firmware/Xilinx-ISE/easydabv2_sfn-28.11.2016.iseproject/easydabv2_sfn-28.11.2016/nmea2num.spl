@@ -1,0 +1,13 @@
+[Inputs]
+ap_clk
+ap_rst
+uart_in_V_V_empty_n
+=uart_in_V_V_dout[7:0]=
+[Outputs]
+uart_in_V_V_read
+time_out_vld
+=time_out_V[32:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel nmea2num
+

@@ -1,0 +1,14 @@
+[Inputs]
+clk
+aresetn
+clk_tocount
+pps
+gpsdo_en
+=pps_init[15:0]=
+[Outputs]
+pwm_out
+pulses_valid
+[BiDir]
+[ATTRIBUTES]
+VeriModel gpsdo_pulses_cnt
+

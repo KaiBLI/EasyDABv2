@@ -1,0 +1,14 @@
+[Inputs]
+ap_clk
+ap_rst_n
+stream_in_V_V_TVALID
+stream_out_V_V_TREADY
+=stream_in_V_V_TDATA[7:0]=
+[Outputs]
+stream_in_V_V_TREADY
+stream_out_V_V_TVALID
+=stream_out_V_V_TDATA[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel date2time
+

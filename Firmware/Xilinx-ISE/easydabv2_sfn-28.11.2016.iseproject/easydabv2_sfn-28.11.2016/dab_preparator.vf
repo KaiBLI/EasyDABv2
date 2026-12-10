@@ -1,0 +1,258 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.7
+//  \   \         Application : sch2hdl
+//  /   /         Filename : dab_preparator.vf
+// /___/   /\     Timestamp : 11/29/2016 01:26:00
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/dab_prep_s6/dab_prep/solution1/impl/pcores/dab_prep_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/timeinterleave_s6/timeinterleave/solution1/impl/pcores/timeinterleave_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/dab_bytework_s6/dab_bytework/solution1/impl/pcores/dab_bytework_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/axi_fifo_spi_s6/axi_fifo_spi/solution1/impl/pcores/axi_fifo_spi_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/ipcore_dir -intstyle ise -family spartan6 -verilog /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/dab_preparator.vf -w /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/dab_preparator.sch
+//Design Name: dab_preparator
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module dab_preparator(aclk, 
+                      aresetn, 
+                      in_empty_n, 
+                      in_tdata, 
+                      m_tist_full_n, 
+                      out_tready, 
+                      tii_cfg, 
+                      aresetn_out, 
+                      bus_overflow, 
+                      fft_overflow_err, 
+                      in_read, 
+                      m_tist_tdata, 
+                      m_tist_write, 
+                      out_tdata, 
+                      out_tvalid, 
+                      sram_addr, 
+                      sram_noe, 
+                      sram_nwe, 
+                      sram_databus);
+
+    input aclk;
+    input aresetn;
+    input in_empty_n;
+    input [7:0] in_tdata;
+    input m_tist_full_n;
+    input out_tready;
+    input [12:0] tii_cfg;
+   output aresetn_out;
+   output bus_overflow;
+   output fft_overflow_err;
+   output in_read;
+   output [7:0] m_tist_tdata;
+   output m_tist_write;
+   output [35:0] out_tdata;
+   output out_tvalid;
+   output [16:0] sram_addr;
+   output sram_noe;
+   output sram_nwe;
+    inout [7:0] sram_databus;
+   
+   wire [31:0] bram0_addr;
+   wire [31:0] bram1_addr;
+   wire [47:0] XLXN_796;
+   wire XLXN_987;
+   wire [39:0] XLXN_1112;
+   wire XLXN_1122;
+   wire XLXN_1126;
+   wire [31:0] XLXN_1127;
+   wire [0:0] XLXN_1128;
+   wire XLXN_1129;
+   wire XLXN_1130;
+   wire XLXN_1131;
+   wire [8:0] XLXN_1132;
+   wire XLXN_1133;
+   wire XLXN_1157;
+   wire XLXN_1158;
+   wire [8:0] XLXN_1159;
+   wire XLXN_1160;
+   wire [7:0] XLXN_1161;
+   wire [7:0] XLXN_1162;
+   wire [8:0] XLXN_1175;
+   wire XLXN_1177;
+   wire XLXN_1178;
+   wire XLXN_1179;
+   wire [7:0] XLXN_1180;
+   wire [0:0] XLXN_1181;
+   wire XLXN_1182;
+   wire XLXN_1183;
+   wire XLXN_1184;
+   wire XLXN_1185;
+   wire [0:0] XLXN_1186;
+   wire [7:0] XLXN_1187;
+   wire [7:0] XLXN_1188;
+   wire [7:0] XLXN_1190;
+   wire XLXN_1192;
+   wire XLXN_1193;
+   wire [8:0] XLXN_1194;
+   wire XLXN_1195;
+   wire XLXN_1205;
+   wire XLXN_1212;
+   wire [31:0] XLXN_1214;
+   wire XLXN_1215;
+   wire XLXN_1216;
+   wire [31:0] XLXN_1221;
+   wire XLXN_1222;
+   wire XLXN_1223;
+   wire XLXN_1224;
+   wire out_tvalid_DUMMY;
+   wire aresetn_out_DUMMY;
+   
+   assign XLXN_1122 = 1;
+   assign XLXN_1126 = 1;
+   assign aresetn_out = aresetn_out_DUMMY;
+   assign out_tvalid = out_tvalid_DUMMY;
+   iobuf8  XLXI_125 (.i(XLXN_1161[7:0]), 
+                    .t(XLXN_1160), 
+                    .o(XLXN_1162[7:0]), 
+                    .io(sram_databus[7:0]));
+   dual_port_9k_bram  XLXI_133 (.addra(bram0_addr[9:0]), 
+                               .addrb(bram1_addr[9:0]), 
+                               .clka(XLXN_1182), 
+                               .clkb(XLXN_1184), 
+                               .dina(XLXN_1180[7:0]), 
+                               .dinb(XLXN_1187[7:0]), 
+                               .ena(XLXN_1183), 
+                               .enb(XLXN_1185), 
+                               .wea(XLXN_1181[0]), 
+                               .web(XLXN_1186[0]), 
+                               .douta(XLXN_1188[7:0]), 
+                               .doutb(XLXN_1190[7:0]));
+   bus_20b18_to_16  XLXI_136 (.din(XLXN_796[47:0]), 
+                             .dout(out_tdata[35:0]), 
+                             .overflow(XLXN_987));
+   AND2  XLXI_137 (.I0(out_tvalid_DUMMY), 
+                  .I1(XLXN_987), 
+                  .O(bus_overflow));
+   self_reset  XLXI_139 (.aclk(aclk), 
+                        .aresetn_eti(XLXN_1192), 
+                        .aresetn_in(aresetn), 
+                        .aresetn_out(XLXN_1205));
+   BUF  XLXI_141 (.I(XLXN_1205), 
+                 .O(aresetn_out_DUMMY));
+   ifft  XLXI_179 (.aclk(aclk), 
+                  .aresetn(aresetn_out_DUMMY), 
+                  .m_axis_data_tready(XLXN_1216), 
+                  .m_axis_status_tready(XLXN_1126), 
+                  .s_axis_config_tdata(XLXN_1112[39:0]), 
+                  .s_axis_config_tvalid(XLXN_1122), 
+                  .s_axis_data_tdata(XLXN_1127[31:0]), 
+                  .s_axis_data_tlast(XLXN_1128[0]), 
+                  .s_axis_data_tvalid(XLXN_1129), 
+                  .event_data_in_channel_halt(), 
+                  .event_data_out_channel_halt(), 
+                  .event_fft_overflow(fft_overflow_err), 
+                  .event_frame_started(), 
+                  .event_status_channel_halt(), 
+                  .event_tlast_missing(), 
+                  .event_tlast_unexpected(), 
+                  .m_axis_data_tdata(XLXN_1214[31:0]), 
+                  .m_axis_data_tlast(), 
+                  .m_axis_data_tuser(), 
+                  .m_axis_data_tvalid(XLXN_1212), 
+                  .m_axis_status_tdata(), 
+                  .m_axis_status_tvalid(), 
+                  .s_axis_config_tready(), 
+                  .s_axis_data_tready(XLXN_1130));
+   constFFT  XLXI_180 (.cval(XLXN_1112[39:0]));
+   fifo_ti2dp  XLXI_184 (.clk(aclk), 
+                        .if_din(XLXN_1159[8:0]), 
+                        .if_read(XLXN_1133), 
+                        .if_write(XLXN_1158), 
+                        .reset(XLXN_1179), 
+                        .if_dout(XLXN_1132[8:0]), 
+                        .if_empty_n(XLXN_1131), 
+                        .if_full_n(XLXN_1157));
+   INV  XLXI_185 (.I(aresetn_out_DUMMY), 
+                 .O(XLXN_1179));
+   timeinterleave_top  XLXI_186 (.aclk(aclk), 
+                                .aresetn(aresetn_out_DUMMY), 
+                                .input_V_dout(XLXN_1175[8:0]), 
+                                .input_V_empty_n(XLXN_1177), 
+                                .output_V_full_n(XLXN_1157), 
+                                .sram_databus_V_i(XLXN_1162[7:0]), 
+                                .input_V_read(XLXN_1178), 
+                                .output_V_din(XLXN_1159[8:0]), 
+                                .output_V_write(XLXN_1158), 
+                                .sram_addr_V(sram_addr[16:0]), 
+                                .sram_databus_t(XLXN_1160), 
+                                .sram_databus_V_o(XLXN_1161[7:0]), 
+                                .sram_noe(sram_noe), 
+                                .sram_nwe(sram_nwe));
+   fifo_ti2dp  XLXI_187 (.clk(aclk), 
+                        .if_din(XLXN_1194[8:0]), 
+                        .if_read(XLXN_1178), 
+                        .if_write(XLXN_1193), 
+                        .reset(XLXN_1179), 
+                        .if_dout(XLXN_1175[8:0]), 
+                        .if_empty_n(XLXN_1177), 
+                        .if_full_n(XLXN_1195));
+   dab_bytework_top  XLXI_188 (.aclk(aclk), 
+                              .aresetn(XLXN_1205), 
+                              .bram0_V_Din_A(XLXN_1188[7:0]), 
+                              .bram1_V_Din_A(XLXN_1190[7:0]), 
+                              .input_V_V_dout(in_tdata[7:0]), 
+                              .input_V_V_empty_n(in_empty_n), 
+                              .output_V_full_n(XLXN_1195), 
+                              .tist_V_V_full_n(m_tist_full_n), 
+                              .bram0_V_Addr_A(bram0_addr[31:0]), 
+                              .bram0_V_Clk_A(XLXN_1182), 
+                              .bram0_V_Dout_A(XLXN_1180[7:0]), 
+                              .bram0_V_EN_A(XLXN_1183), 
+                              .bram0_V_Rst_A(), 
+                              .bram0_V_WEN_A(XLXN_1181[0]), 
+                              .bram1_V_Addr_A(bram1_addr[31:0]), 
+                              .bram1_V_Clk_A(XLXN_1184), 
+                              .bram1_V_Dout_A(XLXN_1187[7:0]), 
+                              .bram1_V_EN_A(XLXN_1185), 
+                              .bram1_V_Rst_A(), 
+                              .bram1_V_WEN_A(XLXN_1186[0]), 
+                              .input_V_V_read(in_read), 
+                              .output_V_din(XLXN_1194[8:0]), 
+                              .output_V_write(XLXN_1193), 
+                              .out_aresetn(XLXN_1192), 
+                              .tist_V_V_din(m_tist_tdata[7:0]), 
+                              .tist_V_V_write(m_tist_write));
+   fifo_32bit  XLXI_189 (.clk(aclk), 
+                        .din(XLXN_1214[31:0]), 
+                        .rd_en(XLXN_1222), 
+                        .rst(XLXN_1179), 
+                        .wr_en(XLXN_1212), 
+                        .dout(XLXN_1221[31:0]), 
+                        .empty(XLXN_1224), 
+                        .full(XLXN_1215));
+   INV  XLXI_190 (.I(XLXN_1215), 
+                 .O(XLXN_1216));
+   INV  XLXI_191 (.I(XLXN_1224), 
+                 .O(XLXN_1223));
+   fir_2048_8000  XLXI_192 (.aclk(aclk), 
+                           .aresetn(aresetn_out_DUMMY), 
+                           .m_axis_data_tready(out_tready), 
+                           .s_axis_data_tdata(XLXN_1221[31:0]), 
+                           .s_axis_data_tvalid(XLXN_1223), 
+                           .m_axis_data_tdata(XLXN_796[47:0]), 
+                           .m_axis_data_tvalid(out_tvalid_DUMMY), 
+                           .s_axis_data_tready(XLXN_1222));
+   dab_prep_top  XLXI_196 (.aclk(aclk), 
+                          .aresetn(aresetn_out_DUMMY), 
+                          .comb_pat_in_V(tii_cfg[12:0]), 
+                          .input_V_dout(XLXN_1132[8:0]), 
+                          .input_V_empty_n(XLXN_1131), 
+                          .M_AXIS_TREADY(XLXN_1130), 
+                          .input_V_read(XLXN_1133), 
+                          .M_AXIS_TDATA(XLXN_1127[31:0]), 
+                          .M_AXIS_TLAST(XLXN_1128[0]), 
+                          .M_AXIS_TVALID(XLXN_1129));
+endmodule

@@ -1,0 +1,13 @@
+[Inputs]
+=in_v[31:0]=
+[Outputs]
+spibuf_en_n
+sfn_en_n
+nmea_en_n
+synced_only_en_n
+=ts[26:0]=
+=baud_prescale[13:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel flags_split
+

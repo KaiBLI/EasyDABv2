@@ -1,0 +1,16 @@
+[Inputs]
+clk
+rst_n
+miso
+start
+=data_in[7:0]=
+[Outputs]
+mosi
+sck
+busy
+new_data
+=data_out[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel spi3
+

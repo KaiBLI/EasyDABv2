@@ -1,0 +1,13 @@
+[Inputs]
+clk
+clk_enable
+reset
+=filter_in_mux[31:0]=
+[Outputs]
+ce_in
+ce_out
+=filter_out_mux[31:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel firrc
+

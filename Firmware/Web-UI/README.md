@@ -1,0 +1,86 @@
+# EasyDABv2 web control panel
+
+A redesigned management page for the EasyDABv2 board (SFN firmware 28.11.2016), styled after [ODCC](https://github.com/KaiBLI/ODCC). There's also a mock board for developing and testing it without real hardware. Only Python 3 is needed, with no extra packages.
+
+```
+python build.py          # pack src/ into dist/ (or: python build.py --watch)
+python mock_device.py    # serve dist/ at http://127.0.0.1:8080/  (admin / admin)
+```
+
+The mock reloads `dist/` whenever it changes. With `build.py --watch` running in a second terminal, you can edit a file in `src/` and refresh the browser to see the change.
+
+## What's in the new page
+
+- **Overview:** live status every 3 seconds (On air / Not broadcasting / RF off / Unreachable, using ODCC's terms), the ETI input state, the RF frontend, GPS lock, a gauge and a 3-minute history of buffer fullness, and signal-health tiles (iFFT, FIR, GPS, SPI SRAM). There are buttons to start or stop the ETI input, turn RF on or off, and restart the board.
+- **ETI input, RF output, Processing, Network, Security:** these pages hold the same settings as the original UI, with inline checks on each field. The RF page adds a Band III channel picker using the same table as ODCC, and "Apply now" for the transmit power.
+- **Unsaved changes:** changed fields and pages are marked, and a bar offers Discard or Save to board. Saving asks for confirmation and lists what changed. It then stops the ETI input, erases and writes the settings, **reads them back to check them**, and offers a restart. When the IP address changes, the page links to the new one.
+- **System:** reload the settings, load factory defaults (your network address and login are kept), download a backup of the settings or restore one, and restart.
+- **Compatibility:** the board's protocol and the settings' byte layout are unchanged, so ODCC, ha-dabtx and the old shell scripts keep working. The new page also fixes a bug in the original UI: it showed a "Bad conn mode" alert after saving with ETI set to Off.
+
+## Files
+
+| Path | Purpose |
+|---|---|
+| `src/index.html` | Page frame and overview. Its loader fetches the other files **one at a time**, because the board serves only one connection at a time. |
+| `src/shell.css` | Frame styles, inlined into `index.html` at build time so the frame is styled straight away. |
+| `src/style.css` | All other styles. |
+| `src/core.js` | Request queue, settings and status encoding/decoding, helpers. |
+| `src/status.js` | Overview page. |
+| `src/settings.js` | Settings pages, built from one field list. |
+| `src/save.js` | Validation, change tracking, saving. |
+| `src/system.js` | System page, navigation, start-up. |
+| `src/device/` | Unchanged board files: HTTP header blobs, 401 page, backup-firmware page. |
+| `build.py` | Packs `src/` into `dist/` and enforces the board's limits. |
+| `mock_device.py` | The mock board. |
+
+## Board limits that `build.py` enforces
+
+- **8,000 bytes per file**, counting its HTTP headers. The board stops sending at that point, or at the first `0x00` byte.
+- **One 8 KB slot per file** in the web sector at `0x060000`. `0x06FE00` holds the 401 page and `0x06FF00` the headers for binary responses.
+- **CSS and JS must be ASCII only.** The board sends them without a character set.
+
+Current layout:
+
+| Slot | File | Packed size (of 8,000 bytes) |
+|---|---|---|
+| `0x060000` | `index.html` (with the frame styles) | ~6.7 KB |
+| `0x062000` | `style.css` | ~6.7 KB |
+| `0x064000` | `core.js` | ~7.1 KB |
+| `0x066000` | `status.js` | ~5.8 KB |
+| `0x068000` | `settings.js` | ~6.4 KB |
+| `0x06A000` | `save.js` | ~4.4 KB |
+| `0x06C000` | `system.js` | ~5.4 KB |
+| `0x06E000` | free, 7,679 bytes | |
+
+The exact sizes print on every build.
+
+## Deploying to a board
+
+**Not yet:** `update_web.sh` only knows the original UI's four files and their addresses. The new layout needs an upload tool that writes all seven slots plus the header blob at `0x06FF00`. Until that exists, use the mock.
+
+## Mock board options
+
+Open <http://127.0.0.1:8080/__mock/> to simulate the outside world: GPS lock, whether the ETI source is reachable, SPI SRAM fitted, and iFFT/FIR overflow.
+
+| Option | Purpose |
+|---|---|
+| `--ui-dir DIR` | Serve another UI folder (default `dist/`) |
+| `--original-ui` | Serve Sergiy's original UI from the SFN project |
+| `--reset-flash` | Start from a factory-fresh flash |
+| `--empty-config` | With `--reset-flash`: leave the settings sector erased, like a board that lost its settings |
+| `--flash FILE` | Where the simulated 2 MB flash is kept (default `mock_flash.bin`) |
+| `--realistic` | Add the board's slow erase and the ~8 s delay before it answers a POST |
+| `--no-auth` | Skip the login check, for automated browser tests. The real board always checks. |
+| `--no-watch` | Don't reload the UI files when they change |
+| `--port`, `--host` | Listening address (default `127.0.0.1:8080`) |
+
+The mock reproduces:
+
+- **Storage and serving:** the UI is stored in flash with its headers, as `update_web.sh` does it. Pages stop at `0x00` or after 8,000 bytes.
+- **The URL commands:** `b_` (read), `e_` (erase a 64 KB sector), `s_` (status/commands), `r_` (reboot) and POST `_` (write). A malformed URL gets the 401 page.
+- **Login:** checked only while config byte `0x070000` is `0x80`.
+- **Flash behaviour:** writing without erasing first can only clear bits. Writes that land on a bitstream are flagged.
+- **Status:** the 14-byte status format.
+- **One connection at a time.**
+
+It doesn't reproduce RF output, real ETI data, GPS beyond the flag bits, or network changes after a reboot. Timing is only approximate, even with `--realistic`. Anything that passes here still needs a check on real hardware.

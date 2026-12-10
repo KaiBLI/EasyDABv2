@@ -1,0 +1,92 @@
+                       CONSTANT SPI_data_in_port,     00000100'b    ;
+                       CONSTANT SPI_data_out_port,    00001000'b    ;
+                       CONSTANT SPI_status_in_port,   00000101'b    ;
+                       CONSTANT SPI_control_out_port, 00000100'b    ;
+;                       CONSTANT SPI_control_AXI_port, 00010000'b    ;
+                       CONSTANT FILLNESS_in_port,     00000111'b    ;
+                       CONSTANT FLAGS_in_port,        00000110'b    ;
+                       CONSTANT AXI_STUCKED_in_port,  00000011'b    ;
+
+                       CONSTANT SFND1_out_port,       10000000'b    ;
+                       CONSTANT SFND2_out_port,       10100000'b    ;
+                       CONSTANT SFND3_out_port,       11000000'b    ;
+                       CONSTANT SFND4_out_port,       11100000'b    ;
+                       CONSTANT SFND5_out_port,       00100000'b    ;
+                       CONSTANT SFND6_out_port,       01000000'b    ;
+
+                       CONSTANT DMA_out_port,         00010000'b
+
+                       CONSTANT SPI_transfer_flash, 01100110'b ; ss[0] = flash
+                       CONSTANT SPI_transfer_eth,   01100101'b ; ss[1] = eth
+                       CONSTANT SPI_transfer_dac,   01100011'b ; ss[2] = dac
+                       CONSTANT SPI_transfer_dac_u, 01101111'b ; ss[3] = dac i/o_update
+                       CONSTANT SPI_transfer_dac_r, 01110111'b ; ss[4] = dac master reset
+                       CONSTANT SPI_transfer_eth_r, 01000111'b ; ss[5] = ethernet master reset
+                       CONSTANT SPI_transfer_axi_r, 00100111'b ; ss[6] = axi reset
+
+;                       CONSTANT SPI_transfer_spi_r, 11100111'b ; ss[7] = spi controller reset
+
+                       CONSTANT SPI_transfer_end,   01100111'b ; ss[x] = high
+
+                       CONSTANT SPI_transfer_r,     00010111'b ; reset all perpiherals
+
+                       ;--------------------------------------------------------------------------------------
+                       ; Routine to Initialise the SPI bus
+                       ;--------------------------------------------------------------------------------------
+       PERIPH_initialise:
+;                       OUTPUTK SPI_transfer_axi_r, SPI_control_out_port
+;                       CALL delay_20ms
+;                       OUTPUTK SPI_transfer_spi_r, SPI_control_out_port
+;                       CALL delay_20ms
+;                       OUTPUTK SPI_transfer_dac_r, SPI_control_out_port
+;                       CALL delay_20ms
+;                       OUTPUTK SPI_transfer_eth_r, SPI_control_out_port
+                       OUTPUTK SPI_transfer_r, SPI_control_out_port
+                       CALL delay_20ms
+;                       OUTPUT s0, SPI_control_AXI_port
+;                       CALL delay_20ms
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+                       CALL delay_1s
+;                       CALL delay_1s
+                       STAR s1, FF ; s1 => ethernet NOT initialized!
+                       RETURN
+                       ;--------------------------------------------------------------------------------------
+                       ; Routine to Transmit and Receive One Byte
+                       ;--------------------------------------------------------------------------------------
+
+;   SPI_ETH_tx_rx_last: CALL SPI_ETH_tx_rx
+;                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+;                       LOAD s4, s3
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;                       RETURN
+
+;  SPI_ETH_tx_rx_first: OUTPUTK SPI_transfer_eth, SPI_control_out_port
+;                       JUMP SPI_ETH_tx_rx
+
+;   SPI_DAC_tx_rx_last: CALL SPI_DAC_tx_rx
+;                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+;                       LOAD s4, s3
+;                       CALL send_hex_byte
+;                       CALL send_CR
+;                       RETURN
+
+;  SPI_DAC_tx_rx_first: OUTPUTK SPI_transfer_dac, SPI_control_out_port
+;                       JUMP SPI_DAC_tx_rx
+
+
+
+ SPI_FLASH_tx_rx_last: CALL SPI_FLASH_tx_rx
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+                       RETURN
+
+      SPI_FLASH_tx_rx: OUTPUTK SPI_transfer_flash, SPI_control_out_port
+        SPI_DAC_tx_rx:
+        SPI_ETH_tx_rx:
+       next_SPI_tx_rx:
+                       OUTPUT s2, SPI_data_out_port                 ; write DO
+       wait_SPI_tx_rx: INPUT s2, SPI_status_in_port                 ; read spi status
+                       TEST s2, 01                                  ; test bit0 if is setted or not
+                       JUMP NZ, wait_SPI_tx_rx                      ; is busy yet, waiting...
+                       INPUT s2, SPI_data_in_port                   ;read DI
+                       RETURN

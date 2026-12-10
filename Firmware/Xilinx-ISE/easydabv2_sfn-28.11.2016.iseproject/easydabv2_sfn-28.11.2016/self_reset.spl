@@ -1,0 +1,10 @@
+[Inputs]
+aresetn_in
+aclk
+aresetn_eti
+[Outputs]
+aresetn_out
+[BiDir]
+[ATTRIBUTES]
+VeriModel self_reset
+

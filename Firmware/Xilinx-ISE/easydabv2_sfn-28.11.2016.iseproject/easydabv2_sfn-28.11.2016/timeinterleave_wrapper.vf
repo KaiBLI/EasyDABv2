@@ -1,0 +1,77 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.7
+//  \   \         Application : sch2hdl
+//  /   /         Filename : timeinterleave_wrapper.vf
+// /___/   /\     Timestamp : 09/05/2016 11:59:02
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/timeinterleave_s6/timeinterleave/solution1/impl/pcores/timeinterleave_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/puncturing_s6/puncturing/solution1/impl/pcores/puncturing_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/eti_parser_s6/eti_parser/solution1/impl/pcores/eti_parser_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/prbs_s6/prbs/solution1/impl/pcores/prbs_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/deinterleave_samples_s6/deinterleave_samples/solution1/impl/pcores/deinterleave_samples_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/qduc_if_s6/qduc_if/solution1/impl/pcores/qduc_if_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/date2time_s6/date2time/solution1/impl/pcores/date2time_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/ipcore_dir -intstyle ise -family spartan6 -verilog /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/timeinterleave_wrapper.vf -w /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/timeinterleave_wrapper.sch
+//Design Name: timeinterleave_wrapper
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module timeinterleave_wrapper(aclk, 
+                              aresetn, 
+                              m_axis_tready, 
+                              s_axis_tdata, 
+                              s_axis_tlast, 
+                              s_axis_tvalid, 
+                              m_axis_tdata, 
+                              m_axis_tlast, 
+                              m_axis_tvalid, 
+                              sram_addr, 
+                              sram_noe, 
+                              sram_nwe, 
+                              s_axis_tready, 
+                              sram_databus_io);
+
+    input aclk;
+    input aresetn;
+    input m_axis_tready;
+    input [7:0] s_axis_tdata;
+    input [0:0] s_axis_tlast;
+    input s_axis_tvalid;
+   output [7:0] m_axis_tdata;
+   output m_axis_tlast;
+   output m_axis_tvalid;
+   output [16:0] sram_addr;
+   output sram_noe;
+   output sram_nwe;
+   output s_axis_tready;
+    inout [7:0] sram_databus_io;
+   
+   wire [7:0] XLXN_58;
+   wire XLXN_59;
+   wire [7:0] XLXN_60;
+   
+   timeinterleave_top  XLXI_10 (.aclk(aclk), 
+                               .aresetn(aresetn), 
+                               .M_AXIS_TREADY(m_axis_tready), 
+                               .sram_databus_V_i(XLXN_60[7:0]), 
+                               .S_AXIS_TDATA(s_axis_tdata[7:0]), 
+                               .S_AXIS_TLAST(s_axis_tlast[0]), 
+                               .S_AXIS_TVALID(s_axis_tvalid), 
+                               .M_AXIS_TDATA(m_axis_tdata[7:0]), 
+                               .M_AXIS_TLAST(m_axis_tlast), 
+                               .M_AXIS_TVALID(m_axis_tvalid), 
+                               .sram_addr_V(sram_addr[16:0]), 
+                               .sram_databus_t(XLXN_59), 
+                               .sram_databus_V_o(XLXN_58[7:0]), 
+                               .sram_noe(sram_noe), 
+                               .sram_nwe(sram_nwe), 
+                               .S_AXIS_TREADY(s_axis_tready));
+   iobuf8  XLXI_11 (.i(XLXN_58[7:0]), 
+                   .t(XLXN_59), 
+                   .o(XLXN_60[7:0]), 
+                   .io(sram_databus_io[7:0]));
+endmodule

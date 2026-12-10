@@ -1,0 +1,10 @@
+[Inputs]
+t
+=i[7:0]=
+[Outputs]
+=o[7:0]=
+[BiDir]
+=io[7:0]=
+[ATTRIBUTES]
+VeriModel iobus8
+

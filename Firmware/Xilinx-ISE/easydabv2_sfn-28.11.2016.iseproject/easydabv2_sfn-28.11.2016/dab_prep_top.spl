@@ -1,0 +1,16 @@
+[Inputs]
+M_AXIS_TREADY
+aresetn
+aclk
+input_V_empty_n
+=input_V_dout[8:0]=
+=comb_pat_in_V[12:0]=
+[Outputs]
+M_AXIS_TVALID
+input_V_read
+=M_AXIS_TDATA[31:0]=
+=M_AXIS_TLAST[0:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel dab_prep_top
+

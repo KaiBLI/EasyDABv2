@@ -1,0 +1,13 @@
+[Inputs]
+clk
+aresetn
+pps
+set_time
+=time_in[31:0]=
+=delay_pulses[12:0]=
+[Outputs]
+=val_time[43:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel binary_counter
+

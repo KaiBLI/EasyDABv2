@@ -1,0 +1,12 @@
+[Inputs]
+clk
+rst_n
+input_axis_tvalid
+=input_axis_tdata[7:0]=
+[Outputs]
+input_axis_tready
+txd
+[BiDir]
+[ATTRIBUTES]
+VeriModel uart_tx
+

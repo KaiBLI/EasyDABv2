@@ -1,0 +1,21 @@
+[Inputs]
+ap_clk
+ap_rst_n
+input_V_V_TVALID
+inbuff_empty
+output_V_V_TREADY
+outbuff_full
+tx_done
+=input_V_V_TDATA[7:0]=
+=spi_di_V[7:0]=
+[Outputs]
+input_V_V_TREADY
+output_V_V_TVALID
+tx_start
+=output_V_V_TDATA[7:0]=
+=spi_ce_n_V[1:0]=
+=spi_do_V[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel axi_fifo_spi
+

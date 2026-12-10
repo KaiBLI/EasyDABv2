@@ -1,0 +1,10 @@
+[Inputs]
+clk
+rst_n
+pps
+[Outputs]
+pps_s
+[BiDir]
+[ATTRIBUTES]
+VeriModel pps_sync
+

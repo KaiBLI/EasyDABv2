@@ -1,0 +1,23 @@
+[Inputs]
+aresetn
+aclk
+input_TVALID
+output_TREADY
+=packed_data_ext_V_Din_A[7:0]=
+=input_TDATA[7:0]=
+=input_TLAST[0:0]=
+[Outputs]
+packed_data_ext_V_Clk_A
+packed_data_ext_V_Rst_A
+packed_data_ext_V_EN_A
+input_TREADY
+output_TVALID
+=packed_data_ext_V_WEN_A[0:0]=
+=packed_data_ext_V_Addr_A[31:0]=
+=packed_data_ext_V_Dout_A[7:0]=
+=output_TDATA[7:0]=
+=output_TLAST[0:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel puncturing_top
+

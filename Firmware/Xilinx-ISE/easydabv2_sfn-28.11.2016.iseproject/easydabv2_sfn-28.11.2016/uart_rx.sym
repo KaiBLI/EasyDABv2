@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<symbol version="7" name="uart_rx">
+    <symboltype>BLOCK</symboltype>
+    <timestamp>2016-5-12T11:52:14</timestamp>
+    <attr value="uart_rx" name="VeriModel" />
+    <pin polarity="Input" x="0" y="-224" name="clk" />
+    <pin polarity="Input" x="0" y="-160" name="rst_n" />
+    <pin polarity="Input" x="0" y="-96" name="output_axis_tready" />
+    <pin polarity="Input" x="0" y="-32" name="rxd" />
+    <pin polarity="Output" x="560" y="-224" name="output_axis_tvalid" />
+    <pin polarity="Output" x="560" y="-32" name="output_axis_tdata(7:0)" />
+    <graph>
+        <rect width="432" x="64" y="-256" height="256" />
+        <attrtext style="alignment:BCENTER;fontsize:56;fontname:Arial" attrname="SymbolName" x="280" y="-264" type="symbol" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-224" type="pin clk" />
+        <line x2="0" y1="-224" y2="-224" x1="64" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-160" type="pin rst_n" />
+        <line x2="0" y1="-160" y2="-160" x1="64" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-96" type="pin output_axis_tready" />
+        <line x2="0" y1="-96" y2="-96" x1="64" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-32" type="pin rxd" />
+        <line x2="0" y1="-32" y2="-32" x1="64" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="488" y="-224" type="pin output_axis_tvalid" />
+        <line x2="560" y1="-224" y2="-224" x1="496" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="488" y="-32" type="pin output_axis_tdata(7:0)" />
+        <rect width="64" x="496" y="-44" height="24" />
+        <line x2="560" y1="-32" y2="-32" x1="496" />
+    </graph>
+</symbol>

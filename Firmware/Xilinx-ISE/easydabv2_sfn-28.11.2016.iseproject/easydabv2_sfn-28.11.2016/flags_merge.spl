@@ -1,0 +1,12 @@
+[Inputs]
+gps_flag0
+gps_osc_ok
+status_flag0
+sram_found_n
+=proc_flags[3:0]=
+[Outputs]
+=flags[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel flags_merge
+

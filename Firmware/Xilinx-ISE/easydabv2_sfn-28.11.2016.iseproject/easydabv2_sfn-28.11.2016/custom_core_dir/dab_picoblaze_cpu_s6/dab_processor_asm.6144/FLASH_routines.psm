@@ -1,0 +1,137 @@
+                       ;--------------------------------------------------------------------------------------
+                       ; Routine to Read the ID from SPI FLASH memory (M25P16)
+                       ;--------------------------------------------------------------------------------------
+    read_spi_flash_ID: LOAD s2, 9F                                  ;RDID instruction
+                       CALL SPI_FLASH_tx_rx                         ;transmit instruction
+                       CALL SPI_FLASH_tx_rx                         ;receive Manufacturer ID
+                       LOAD s9, s2
+                       CALL SPI_FLASH_tx_rx                         ;receive Memory Type
+                       LOAD s8, s2
+                       CALL SPI_FLASH_tx_rx_last                    ;receive Memory Capacity
+                       LOAD s7, s2
+                       RETURN
+                       ;--------------------------------------------------------------------------------------
+                       ; Routine to Read 1-Byte from SPI FLASH memory (M25P16)
+                       ;--------------------------------------------------------------------------------------
+                       ;
+                       ; This routine transmits the 'READ' instruction (03 hex) to the flash memory followed
+                       ; by a 24-bit address supplied in register set [s9,s8,s7].. Then one byte of data is
+                       ; received and returned in register s2.
+  read_spi_flash_byte: LOAD s2, 03                                  ;READ instruction
+                       CALL SPI_FLASH_tx_rx                         ;transmit instruction
+                       LOAD s2, s9                                  ;Transmit 24-bit address
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, s8
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, s7
+                       CALL SPI_FLASH_tx_rx
+                       JUMP SPI_FLASH_tx_rx_last                    ;read data byte **
+
+
+  read_spi_flash_2spm: LOAD s2, 03                                  ;READ instruction
+                       CALL SPI_FLASH_tx_rx                         ;transmit instruction
+                       LOAD s2, s9                                  ;Transmit 24-bit address
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, s8
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, s7
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s3, 00
+read_spi_flash_2spm_continue:
+                       CALL SPI_FLASH_tx_rx                    ;read data byte **
+                       STORE s2, (s3)
+                       COMPARE s3, FF ; SPM=256 bytes
+;                       COMPARE s3, 7F ; SPM=128 bytes
+                       JUMP Z, read_spi_flash_2spm_out
+                       ADD s3, 1'd
+                       JUMP read_spi_flash_2spm_continue
+read_spi_flash_2spm_out:
+                       OUTPUTK SPI_transfer_end, SPI_control_out_port
+                       RETURN
+
+
+
+       write_spi_byte: LOAD sD, s2                                  ; Preserve data to be written
+                       CALL set_spi_flash_WREN                      ;set write enable latch
+                       ;
+                       LOAD s2, 02                                  ;PP instruction
+                       CALL SPI_FLASH_tx_rx                         ;transmit instruction
+                       LOAD s2, s9                                  ;Transmit 24-bit address
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, s8
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, s7
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, sD                                  ;Transmit data byte **
+                       CALL SPI_FLASH_tx_rx_last
+                       ;
+       page_prog_wait: CALL read_spi_flash_status                   ;read M25P16 status
+                       TEST s2, 00000001'b                          ;test WIP bit until finished
+                       JUMP NZ, page_prog_wait
+                       ;
+                       CALL reset_spi_flash_WREN                    ;clear write enable latch
+                       RETURN 
+                       ; The M25P16 memory is 2M-bytes and organised into 32 Sectors. Each Sector contains
+                       ; 256 Pages which in turn contain 256 Bytes. So in terms of the 24-bit address...
+                       ;
+                       ;       address[23:16] = Sector       (Register 's9')
+                       ;       address[15:9]  = Page         (Register 's8')
+                       ;       address[7:0]   = Byte         (Register 's7')
+                       ;
+                       ; A Sector is generally the smallest zone of memory that can be erased (all bytes
+                       ; become FF hex) and therefore this routine will erase 65,536 bytes (64KB).
+                       ;
+                       ; This routine will erase the sector in which the address supplied in register set
+                       ; [s9,s8,s7] is located. In other words, the contents of 's9' define the Sector.
+     erase_spi_sector: CALL set_spi_flash_WREN                      ;set write enable latch
+                       ;
+                       LOAD s2, D8                                  ;SE instruction
+                       CALL SPI_FLASH_tx_rx                         ;transmit instruction
+                       LOAD s2, s9                                  ;Transmit 24-bit address
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, s8
+                       CALL SPI_FLASH_tx_rx
+                       LOAD s2, s7
+                       CALL SPI_FLASH_tx_rx_last
+                       ;
+    sector_erase_wait: CALL read_spi_flash_status                   ;read M25P16 status
+                       TEST s2, 00000001'b                          ;test WIP bit until finished
+                       JUMP NZ, sector_erase_wait
+                       RETURN
+
+                       ;--------------------------------------------------------------------------------------
+                       ; Routine to Read Status Register from SPI FLASH memory (M25P16)
+                       ;--------------------------------------------------------------------------------------
+                       ;
+                       ; This routine transmits the 'RDSR' instruction (05 hex) to the flash memory and then
+                       ; receives the one byte response which is returned in register s2. A summary of the
+                       ; status bits are shown below but please see the M25P16 data sheet for details.
+                       ;
+                       ; Hint - The 'WIP' bit is generally the bit of most interest.
+                       ;
+                       ;   bit    meaning
+                       ;    7    SRWD  Status Register Write Protect
+                       ;    6    0
+                       ;    5    0
+                       ;    4    BP2   Block protect bit*
+                       ;    3    BP1   Block protect bit*
+                       ;    2    BP0   Block protect bit*
+                       ;    1    WEL   Write Enable Latch Bit (1 = Latch is Set)
+                       ;    0    WIP   Write In Progress bit (1 = busy)
+                       ;
+                       ;      * Block protect bits are non-volatile (written by WRSR instruction) and
+                       ;        define the size of memory protected against writes and erase operations.
+                       ;
+read_spi_flash_status: LOAD s2, 05                                  ;RDSR instruction
+                       CALL SPI_FLASH_tx_rx                         ;transmit instruction
+                       JUMP SPI_FLASH_tx_rx_last                    ;Receive status register information
+                       ;--------------------------------------------------------------------------------------
+                       ; Routine to Set the Write Enable Latch (M25P16)
+                       ;--------------------------------------------------------------------------------------
+   set_spi_flash_WREN: LOAD s2, 06                                  ;Set write enable mode instruction
+                       JUMP SPI_FLASH_tx_rx_last                    ;transmit instruction
+                       ;--------------------------------------------------------------------------------------
+                       ; Routine to Reset the Write Enable Latch (M25P16)
+                       ;--------------------------------------------------------------------------------------
+ reset_spi_flash_WREN: LOAD s2, 04                                  ;Reset write enable mode instruction
+                       JUMP SPI_FLASH_tx_rx_last                    ;transmit instruction

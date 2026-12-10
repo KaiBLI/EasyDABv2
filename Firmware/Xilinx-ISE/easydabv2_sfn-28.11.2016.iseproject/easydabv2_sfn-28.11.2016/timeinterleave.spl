@@ -1,0 +1,22 @@
+[Inputs]
+ap_clk
+ap_rst_n
+input_TVALID
+output_TREADY
+=input_TDATA[7:0]=
+=input_TLAST[0:0]=
+=sram_databus_V_i[7:0]=
+[Outputs]
+input_TREADY
+output_TVALID
+sram_databus_t
+sram_noe
+sram_nwe
+=output_TDATA[7:0]=
+=output_TLAST[0:0]=
+=sram_addr_V[16:0]=
+=sram_databus_V_o[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel timeinterleave
+

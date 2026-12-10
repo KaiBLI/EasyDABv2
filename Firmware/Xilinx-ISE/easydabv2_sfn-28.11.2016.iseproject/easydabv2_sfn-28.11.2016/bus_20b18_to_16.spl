@@ -1,0 +1,9 @@
+[Inputs]
+=din[47:0]=
+[Outputs]
+overflow
+=dout[35:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel bus_20b18_to_16
+

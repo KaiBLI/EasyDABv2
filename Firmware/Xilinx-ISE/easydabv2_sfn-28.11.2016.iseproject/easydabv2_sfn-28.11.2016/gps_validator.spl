@@ -1,0 +1,9 @@
+[Inputs]
+gps_valid
+=time_in[43:0]=
+[Outputs]
+=time_out[43:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel gps_validator
+

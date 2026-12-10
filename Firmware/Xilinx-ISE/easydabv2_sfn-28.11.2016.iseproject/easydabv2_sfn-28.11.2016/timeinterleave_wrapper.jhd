@@ -1,0 +1,5 @@
+MODULE timeinterleave_wrapper
+	SUBMODULE timeinterleave_top
+		INSTANCE XLXI_10
+	SUBMODULE iobuf8
+		INSTANCE XLXI_11

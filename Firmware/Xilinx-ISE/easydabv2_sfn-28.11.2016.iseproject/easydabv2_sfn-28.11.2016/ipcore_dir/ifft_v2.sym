@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<symbol version="7" name="ifft_v2">
+    <symboltype>BLOCK</symboltype>
+    <timestamp>2016-5-17T15:48:10</timestamp>
+    <pin polarity="Input" x="0" y="80" name="xn_re(15:0)" />
+    <pin polarity="Output" x="576" y="80" name="xk_re(15:0)" />
+    <pin polarity="Input" x="0" y="112" name="xn_im(15:0)" />
+    <pin polarity="Input" x="0" y="176" name="start" />
+    <pin polarity="Input" x="0" y="208" name="unload" />
+    <pin polarity="Input" x="0" y="304" name="cp_len(10:0)" />
+    <pin polarity="Input" x="0" y="336" name="cp_len_we" />
+    <pin polarity="Input" x="0" y="400" name="fwd_inv" />
+    <pin polarity="Output" x="576" y="176" name="xn_index(10:0)" />
+    <pin polarity="Output" x="576" y="208" name="xk_index(10:0)" />
+    <pin polarity="Output" x="576" y="240" name="rfd" />
+    <pin polarity="Output" x="576" y="272" name="busy" />
+    <pin polarity="Output" x="576" y="304" name="dv" />
+    <pin polarity="Output" x="576" y="336" name="edone" />
+    <pin polarity="Output" x="576" y="368" name="done" />
+    <pin polarity="Output" x="576" y="400" name="cpv" />
+    <pin polarity="Output" x="576" y="112" name="xk_im(15:0)" />
+    <pin polarity="Input" x="0" y="432" name="fwd_inv_we" />
+    <pin polarity="Output" x="576" y="496" name="ovflo" />
+    <pin polarity="Input" x="0" y="480" name="scale_sch(21:0)" />
+    <pin polarity="Input" x="0" y="512" name="scale_sch_we" />
+    <pin polarity="Input" x="0" y="544" name="sclr" />
+    <pin polarity="Input" x="0" y="576" name="clk" />
+    <pin polarity="Input" x="0" y="608" name="ce" />
+    <graph>
+        <text style="fontsize:40;fontname:Arial" x="32" y="32">ifft_v2</text>
+        <rect width="512" x="32" y="64" height="552" />
+        <line x2="32" y1="80" y2="80" style="linewidth:W" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="80" type="pin xn_re(15:0)" />
+        <line x2="544" y1="80" y2="80" style="linewidth:W" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="80" type="pin xk_re(15:0)" />
+        <line x2="32" y1="112" y2="112" style="linewidth:W" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="112" type="pin xn_im(15:0)" />
+        <line x2="544" y1="112" y2="112" style="linewidth:W" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="112" type="pin xk_im(15:0)" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="176" type="pin start" />
+        <line x2="32" y1="176" y2="176" x1="0" />
+        <line x2="32" y1="208" y2="208" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="208" type="pin unload" />
+        <line x2="32" y1="304" y2="304" style="linewidth:W" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="304" type="pin cp_len(10:0)" />
+        <line x2="32" y1="336" y2="336" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="336" type="pin cp_len_we" />
+        <line x2="32" y1="400" y2="400" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="400" type="pin fwd_inv" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="176" type="pin xn_index(10:0)" />
+        <line x2="544" y1="176" y2="176" style="linewidth:W" x1="576" />
+        <line x2="544" y1="208" y2="208" style="linewidth:W" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="208" type="pin xk_index(10:0)" />
+        <line x2="544" y1="240" y2="240" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="240" type="pin rfd" />
+        <line x2="544" y1="272" y2="272" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="272" type="pin busy" />
+        <line x2="544" y1="304" y2="304" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="304" type="pin dv" />
+        <line x2="544" y1="336" y2="336" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="336" type="pin edone" />
+        <line x2="544" y1="368" y2="368" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="368" type="pin done" />
+        <line x2="544" y1="400" y2="400" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="400" type="pin cpv" />
+        <line x2="32" y1="432" y2="432" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="432" type="pin fwd_inv_we" />
+        <line x2="544" y1="496" y2="496" x1="576" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="540" y="496" type="pin ovflo" />
+        <line x2="32" y1="480" y2="480" style="linewidth:W" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="480" type="pin scale_sch(21:0)" />
+        <line x2="32" y1="512" y2="512" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="512" type="pin scale_sch_we" />
+        <line x2="32" y1="544" y2="544" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="544" type="pin sclr" />
+        <line x2="32" y1="576" y2="576" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="576" type="pin clk" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="608" type="pin ce" />
+        <line x2="32" y1="608" y2="608" x1="0" />
+    </graph>
+</symbol>

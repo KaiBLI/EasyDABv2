@@ -1,0 +1,13 @@
+# Ignore everything
+*
+
+# But not these files...
+!.gitignore
+!*.xco
+!*.sym
+!*.coe
+!*.dat
+# etc...
+
+# ...even if they are in subdirectories
+!*/

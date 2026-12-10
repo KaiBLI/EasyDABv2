@@ -1,0 +1,112 @@
+##############################################################
+#
+# Xilinx Core Generator version 14.7
+# Date: Wed Feb 15 19:58:31 2017
+#
+##############################################################
+#
+#  This file contains the customisation parameters for a
+#  Xilinx CORE Generator IP GUI. It is strongly recommended
+#  that you do not manually alter this file as it may cause
+#  unexpected and unsupported behavior.
+#
+##############################################################
+#
+#  Generated from component: xilinx.com:ip:fir_compiler:6.3
+#
+##############################################################
+#
+# BEGIN Project Options
+SET addpads = false
+SET asysymbol = true
+SET busformat = BusFormatAngleBracketNotRipped
+SET createndf = false
+SET designentry = Verilog
+SET device = xc6slx9
+SET devicefamily = spartan6
+SET flowvendor = Other
+SET formalverification = false
+SET foundationsym = false
+SET implementationfiletype = Ngc
+SET package = tqg144
+SET removerpms = false
+SET simulationfiles = Behavioral
+SET speedgrade = -2
+SET verilogsim = true
+SET vhdlsim = false
+# END Project Options
+# BEGIN Select
+SELECT FIR_Compiler xilinx.com:ip:fir_compiler:6.3
+# END Select
+# BEGIN Parameters
+CSET bestprecision=true
+CSET channel_sequence=Basic
+CSET clock_frequency=100
+CSET coefficient_buffer_type=Automatic
+CSET coefficient_file=no_coe_file_loaded
+CSET coefficient_fractional_bits=13
+CSET coefficient_reload=false
+CSET coefficient_sets=1
+CSET coefficient_sign=Signed
+CSET coefficient_structure=Non_Symmetric
+CSET coefficient_width=17
+CSET coefficientsource=Vector
+CSET coefficientvector="-0.000156, -0.000509, -0.001167, -0.002118, -0.003186, -0.003990, -0.003990, -0.002644, 0.000363, 0.004866, 0.010071, 0.014616, 0.016895, 0.015604, 0.010345, 0.002044, -0.007042, -0.013863, -0.015582, -0.010736, -0.000126, 0.013026, 0.023869, 0.027560, 0.021233, 0.005558, -0.014868, -0.032663, -0.040194, -0.032665, -0.010604, 0.019429, 0.046508, 0.059113, 0.049781, 0.018848, -0.024433, -0.064295, -0.083937, -0.072294, -0.029473, 0.031603, 0.088609, 0.117614, 0.102703, 0.043685, -0.041556, -0.121811, -0.163458, -0.143920, -0.062497, 0.056231, 0.168857, 0.228204, 0.202058, 0.088484, -0.078939, -0.239498, -0.325895, -0.290480, -0.127581, 0.117450, 0.357936, 0.493298, 0.446321, 0.197682, -0.195399, -0.605278, -0.865805, -0.822053, -0.382876, 0.440989, 1.527108, 2.665216, 3.609473, 4.144333, 4.144333, 3.609473, 2.665216, 1.527108, 0.440989, -0.382876, -0.822053, -0.865805, -0.605278, -0.195399, 0.197682, 0.446321, 0.493298, 0.357936, 0.117450, -0.127581, -0.290480, -0.325895, -0.239498, -0.078939, 0.088484, 0.202058, 0.228204, 0.168857, 0.056231, -0.062497, -0.143920, -0.163458, -0.121811, -0.041556, 0.043685, 0.102703, 0.117614, 0.088609, 0.031603, -0.029473, -0.072294, -0.083937, -0.064295, -0.024433, 0.018848, 0.049781, 0.059113, 0.046508, 0.019429, -0.010604, -0.032665, -0.040194, -0.032663, -0.014868, 0.005558, 0.021233, 0.027560, 0.023869, 0.013026, -0.000126, -0.010736, -0.015582, -0.013863, -0.007042, 0.002044, 0.010345, 0.015604, 0.016895, 0.014616, 0.010071, 0.004866, 0.000363, -0.002644, -0.003990, -0.003990, -0.003186, -0.002118, -0.001167, -0.000509, -0.000156"
+CSET columnconfig=1
+CSET component_name=fir_2x
+CSET data_buffer_type=Automatic
+CSET data_fractional_bits=0
+CSET data_has_tlast=Not_Required
+CSET data_sign=Signed
+CSET data_tuser_width=1
+CSET data_width=16
+CSET decimation_rate=32
+CSET displayreloadorder=false
+CSET filter_architecture=Systolic_Multiply_Accumulate
+CSET filter_selection=1
+CSET filter_type=Interpolation
+CSET gen_mif_files=false
+CSET gen_mif_from_coe=false
+CSET gen_mif_from_spec=false
+CSET gui_behaviour=Coregen
+CSET hardwareoversamplingrate=1
+CSET has_aclken=false
+CSET has_aresetn=true
+CSET input_buffer_type=Automatic
+CSET inter_column_pipe_length=4
+CSET interpolation_rate=125
+CSET m_data_has_tready=true
+CSET m_data_has_tuser=Not_Required
+CSET multi_column_support=Automatic
+CSET num_reload_slots=1
+CSET number_channels=2
+CSET number_paths=1
+CSET optimization_goal=Area
+CSET output_buffer_type=Automatic
+CSET output_rounding_mode=Truncate_LSBs
+CSET output_width=20
+CSET passband_max=0.1875
+CSET passband_min=0.0
+CSET pattern_list=P4-0,P4-1,P4-2,P4-3,P4-4
+CSET preference_for_other_storage=Automatic
+CSET quantization=Quantize_Only
+CSET rate_change_type=Fixed_Fractional
+CSET ratespecification=Frequency_Specification
+CSET reload_file=no_coe_file_loaded
+CSET reset_data_vector=true
+CSET s_config_method=Single
+CSET s_config_sync_mode=On_Vector
+CSET s_data_has_fifo=true
+CSET s_data_has_tuser=Not_Required
+CSET sample_frequency=2.048
+CSET sampleperiod=1
+CSET select_pattern=All
+CSET stopband_max=1.0
+CSET stopband_min=0.2
+CSET zero_pack_factor=1
+# END Parameters
+# BEGIN Extra information
+MISC pkg_timestamp=2013-07-22T10:45:45Z
+# END Extra information
+GENERATE
+# CRC:  dda46a8

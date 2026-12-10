@@ -1,0 +1,41 @@
+# Ignore everything
+*
+
+# But not these files...
+!.gitignore
+!*.v
+!*.vhd
+!*.psm
+!*.sh
+!.hstaccess
+!headers_*
+!*.html
+!*.js
+!*.vhdl
+!*.ngc
+!*.sym
+!*.coe
+!*ram.dat
+!*rom.dat
+!*.h
+!*.c
+!*.cpp
+!*.tcl
+!*.app
+!*.aps
+!*.directive
+# etc...
+
+# ...even if they are in subdirectories
+!*/
+
+.autopilot/
+csim/
+syn/
+.impl_run_ise.tcl
+run_ise.tcl
+settings.tcl
+extraction.tcl
+impl.sh
+impl/verilog/
+impl/vhdl/

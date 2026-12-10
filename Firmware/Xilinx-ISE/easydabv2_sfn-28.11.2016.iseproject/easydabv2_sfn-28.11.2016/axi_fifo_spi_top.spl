@@ -1,0 +1,24 @@
+[Inputs]
+aresetn
+aclk
+input_V_V_empty_n
+inbuff_empty
+output_V_V_full_n
+outbuff_full
+tx_done
+disable_spi
+disable_sfn
+=input_V_V_dout[7:0]=
+=spi_di_V[7:0]=
+[Outputs]
+input_V_V_read
+output_V_V_write
+tx_start
+=output_V_V_din[7:0]=
+=spi_ce_n_V[1:0]=
+=spi_do_V[7:0]=
+=fillness_V[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel axi_fifo_spi_top
+

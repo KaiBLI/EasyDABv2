@@ -1,0 +1,9 @@
+[Inputs]
+=in_data[1:0]=
+[Outputs]
+d0
+d1
+[BiDir]
+[ATTRIBUTES]
+VeriModel split2x1
+

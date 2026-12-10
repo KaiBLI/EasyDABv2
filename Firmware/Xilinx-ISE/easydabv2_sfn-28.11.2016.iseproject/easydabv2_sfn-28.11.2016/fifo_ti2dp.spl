@@ -1,0 +1,14 @@
+[Inputs]
+clk
+reset
+if_read
+if_write
+=if_din[8:0]=
+[Outputs]
+if_empty_n
+if_full_n
+=if_dout[8:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel fifo_ti2dp
+

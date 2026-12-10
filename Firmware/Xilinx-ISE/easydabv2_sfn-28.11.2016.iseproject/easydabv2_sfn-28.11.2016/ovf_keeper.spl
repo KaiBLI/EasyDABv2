@@ -1,0 +1,11 @@
+[Inputs]
+fft_ovf_in
+int_ovf_in
+aclk
+aresetn
+[Outputs]
+=ovf_out[3:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel ovf_keeper
+

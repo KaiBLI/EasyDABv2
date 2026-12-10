@@ -1,0 +1,16 @@
+[Inputs]
+clk
+reset
+if_read_ce
+if_read
+if_write_ce
+if_write
+=if_din[31:0]=
+[Outputs]
+if_empty_n
+if_full_n
+=if_dout[31:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel FIFO_fft
+

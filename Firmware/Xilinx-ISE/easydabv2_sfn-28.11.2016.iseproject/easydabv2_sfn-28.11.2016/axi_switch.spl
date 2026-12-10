@@ -1,0 +1,17 @@
+[Inputs]
+in_s_axi_valid
+t_out_axi_valid
+out_m_axi_tready
+t_out_axi_tready
+disable_block
+=in_s_axi_data[7:0]=
+=t_out_axi_data[7:0]=
+[Outputs]
+out_m_axi_tvalid
+in_s_axi_tready
+t_in_axi_tready
+=out_m_axi_data[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel axi_switch
+

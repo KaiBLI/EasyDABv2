@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyDAB v2</title>
+<link rel="icon" href="data:,">
+<style>/*SHELL*/</style>
+</head>
+<body>
+<div id="boot">Loading control panel&hellip;</div>
+<div id="app" hidden>
+<aside class="side">
+<div class="brand"><i>DAB</i><div><b>EasyDAB v2</b><span>Modulator</span></div></div>
+<nav id="nav">
+<a data-p="ov" class="on"><s>&#9673;</s>Overview</a>
+<a data-p="eti"><s>&#8644;</s>ETI input</a>
+<a data-p="rf"><s>&#8779;</s>RF output</a>
+<a data-p="proc"><s>&#9707;</s>Processing</a>
+<a data-p="net"><s>&#8961;</s>Network</a>
+<a data-p="sec"><s>&#9671;</s>Security</a>
+<a data-p="sys"><s>&#9881;</s>System</a>
+</nav>
+<div class="ver">Firmware $VERSION_STR$</div>
+</aside>
+<main>
+<header class="top">
+<h1 id="ttl">Overview</h1>
+<label class="live"><input type="checkbox" id="auto" checked> Live</label>
+<button class="btn o" id="refresh">Refresh</button>
+<div class="pill idle" id="pill">Connecting</div>
+</header>
+
+<section class="pg on" id="p-ov">
+<div class="cards">
+<div class="card st idle" id="c-air"><div class="rd">&#9673;</div><div><h3>Broadcast</h3><b id="s-air">&ndash;</b><span id="s-air2"></span></div></div>
+<div class="card st idle" id="c-eti"><div class="rd">&#8644;</div><div><h3>ETI input</h3><b id="s-eti">&ndash;</b><span id="s-eti2"></span></div></div>
+<div class="card st idle" id="c-rf"><div class="rd">&#8779;</div><div><h3>RF frontend</h3><b id="s-rf">&ndash;</b><span id="s-rf2"></span></div></div>
+<div class="card st idle" id="c-gps"><div class="rd">&#8982;</div><div><h3>GPS</h3><b id="s-gps">&ndash;</b><span id="s-gps2"></span></div></div>
+</div>
+<div class="grid">
+<article class="card pad"><div class="hd"><h2>Transmitter</h2><span class="chip" id="o-blk">&ndash;</span></div>
+<h1 class="big" id="o-freq">&ndash;</h1><div class="sub" id="o-sub">&nbsp;</div><div class="kv" id="o-kv"></div></article>
+<article class="card pad"><div class="hd"><h2>ETI buffer</h2></div>
+<div class="donut" id="o-don"><div><b id="o-pct">&ndash;</b><span>% full</span></div></div>
+<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline id="o-spk"/></svg><div class="cap">Last 3 minutes</div></article>
+<article class="card pad"><div class="hd"><h2>Controls</h2></div><div class="ctl">
+<button class="btn" id="b-eti" disabled>ETI input</button>
+<button class="btn" id="b-rf" disabled>RF frontend</button>
+<button class="btn a" id="b-rst">Restart device</button>
+<p>Turning ETI or RF on/off here lasts until the next restart. Saved settings decide the state after a restart.</p>
+</div></article>
+</div>
+<article class="card pad"><div class="hd"><h2>Signal health</h2></div><div class="health" id="o-hl"></div></article>
+</section>
+<section class="pg" id="p-eti"></section>
+<section class="pg" id="p-rf"></section>
+<section class="pg" id="p-proc"></section>
+<section class="pg" id="p-net"></section>
+<section class="pg" id="p-sec"></section>
+<section class="pg" id="p-sys"></section>
+</main>
+<div class="card bar" id="bar" hidden><span id="bar-t">Unsaved changes</span>
+<button class="btn o" id="b-undo">Discard</button><button class="btn" id="b-save">Save to board</button></div>
+<div id="toasts"></div>
+<dialog id="dlg"><h2 id="dlg-t"></h2><div id="dlg-b"></div><div class="acts"><button class="btn o" id="dlg-n">Cancel</button><button class="btn" id="dlg-y">OK</button></div></dialog>
+</div>
+<script>
+// The board serves one connection at a time: load the other files strictly one after another.
+(function () {
+  var files = /*FILES*/[], i = 0;
+  function next() {
+    if (i >= files.length) return;
+    var name = files[i], css = /\.css$/.test(name), tries = 0;
+    (function load() {
+      var el = document.createElement(css ? 'link' : 'script'), url = name + (tries ? '?r' + tries : '');
+      if (css) { el.rel = 'stylesheet'; el.href = url; } else { el.src = url; }
+      el.onload = function () { i++; setTimeout(next, 30); };
+      el.onerror = function () {
+        el.remove();
+        if (++tries < 4) setTimeout(load, 500);
+        else document.getElementById('boot').textContent = 'Could not load ' + name + ' from the board. Reload the page to try again.';
+      };
+      document.head.appendChild(el);
+    })();
+  }
+  next();
+})();
+</script>
+</body>
+</html>

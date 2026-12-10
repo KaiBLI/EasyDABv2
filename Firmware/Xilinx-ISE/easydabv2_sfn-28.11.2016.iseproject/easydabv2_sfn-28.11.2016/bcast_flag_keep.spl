@@ -1,0 +1,12 @@
+[Inputs]
+clk
+pps
+aresetn
+flag_in
+[Outputs]
+flag_out
+flag_rst_n
+[BiDir]
+[ATTRIBUTES]
+VeriModel bcast_flag_keep
+

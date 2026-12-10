@@ -1,0 +1,15 @@
+[Inputs]
+async_rst
+input_clk
+input_axis_tvalid
+output_clk
+output_axis_tready
+=input_axis_tdata[35:0]=
+[Outputs]
+input_axis_tready
+output_axis_tvalid
+=output_axis_tdata[35:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel axis_async_fifo36x512
+

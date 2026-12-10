@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<symbol version="7" name="tist_fifo">
+    <symboltype>BLOCK</symboltype>
+    <timestamp>2016-5-22T10:51:59</timestamp>
+    <pin polarity="Output" x="0" y="464" name="full" />
+    <pin polarity="Input" x="0" y="368" name="wr_clk" />
+    <pin polarity="Input" x="0" y="400" name="din(7:0)" />
+    <pin polarity="Input" x="0" y="432" name="wr_en" />
+    <pin polarity="Input" x="0" y="336" name="rst" />
+    <pin polarity="Output" x="832" y="400" name="dout(7:0)" />
+    <pin polarity="Input" x="832" y="432" name="rd_en" />
+    <pin polarity="Input" x="832" y="368" name="rd_clk" />
+    <pin polarity="Output" x="832" y="464" name="empty" />
+    <graph>
+        <line x2="32" y1="464" y2="464" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="464" type="pin full" />
+        <rect width="768" x="32" y="324" height="152" />
+        <line x2="32" y1="432" y2="432" x1="0" />
+        <line x2="32" y1="400" y2="400" style="linewidth:W" x1="0" />
+        <line x2="32" y1="368" y2="368" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="368" type="pin wr_clk" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="400" type="pin din(7:0)" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="432" type="pin wr_en" />
+        <line x2="32" y1="336" y2="336" x1="0" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="36" y="336" type="pin rst" />
+        <line x2="800" y1="432" y2="432" x1="832" />
+        <line x2="800" y1="400" y2="400" style="linewidth:W" x1="832" />
+        <line x2="800" y1="368" y2="368" x1="832" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="796" y="368" type="pin rd_clk" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="796" y="400" type="pin dout(7:0)" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="796" y="432" type="pin rd_en" />
+        <line x2="800" y1="464" y2="464" x1="832" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="796" y="464" type="pin empty" />
+        <text style="fontsize:40;fontname:Arial" x="36" y="308">tist_fifo</text>
+    </graph>
+</symbol>

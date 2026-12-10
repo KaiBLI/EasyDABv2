@@ -1,0 +1,12 @@
+[Inputs]
+MISO
+TX_Start
+clk
+rst_n
+=TX_Data[7:0]=
+[Outputs]
+MOSI
+SCLK
+TX_Done
+=RX_Data[7:0]=
+[BiDir]

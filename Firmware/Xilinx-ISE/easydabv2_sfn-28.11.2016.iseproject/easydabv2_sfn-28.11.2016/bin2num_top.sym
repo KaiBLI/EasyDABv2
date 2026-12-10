@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<symbol version="7" name="bin2num_top">
+    <symboltype>BLOCK</symboltype>
+    <timestamp>2016-9-12T16:31:37</timestamp>
+    <attr value="bin2num_top" name="VeriModel" />
+    <pin polarity="Input" x="0" y="-288" name="S_AXIS_TVALID" />
+    <pin polarity="Input" x="0" y="-224" name="aresetn" />
+    <pin polarity="Input" x="0" y="-160" name="aclk" />
+    <pin polarity="Input" x="0" y="-96" name="nmea_disable" />
+    <pin polarity="Input" x="0" y="-32" name="S_AXIS_TDATA(7:0)" />
+    <pin polarity="Output" x="544" y="-288" name="S_AXIS_TREADY" />
+    <pin polarity="Output" x="544" y="-208" name="time_out_vld" />
+    <pin polarity="Output" x="544" y="-128" name="osc_is_ok" />
+    <pin polarity="Output" x="544" y="-48" name="time_out_V(31:0)" />
+    <graph>
+        <rect width="416" x="64" y="-320" height="320" />
+        <attrtext style="alignment:BCENTER;fontsize:56;fontname:Arial" attrname="SymbolName" x="272" y="-328" type="symbol" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-288" type="pin S_AXIS_TVALID" />
+        <line x2="0" y1="-288" y2="-288" x1="64" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-224" type="pin aresetn" />
+        <line x2="0" y1="-224" y2="-224" x1="64" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-160" type="pin aclk" />
+        <line x2="0" y1="-160" y2="-160" x1="64" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-96" type="pin nmea_disable" />
+        <line x2="0" y1="-96" y2="-96" x1="64" />
+        <attrtext style="fontsize:24;fontname:Arial" attrname="PinName" x="72" y="-32" type="pin S_AXIS_TDATA(7:0)" />
+        <rect width="64" x="0" y="-44" height="24" />
+        <line x2="0" y1="-32" y2="-32" x1="64" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="472" y="-288" type="pin S_AXIS_TREADY" />
+        <line x2="544" y1="-288" y2="-288" x1="480" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="472" y="-208" type="pin time_out_vld" />
+        <line x2="544" y1="-208" y2="-208" x1="480" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="472" y="-128" type="pin osc_is_ok" />
+        <line x2="544" y1="-128" y2="-128" x1="480" />
+        <attrtext style="alignment:RIGHT;fontsize:24;fontname:Arial" attrname="PinName" x="472" y="-48" type="pin time_out_V(31:0)" />
+        <rect width="64" x="480" y="-60" height="24" />
+        <line x2="544" y1="-48" y2="-48" x1="480" />
+    </graph>
+</symbol>

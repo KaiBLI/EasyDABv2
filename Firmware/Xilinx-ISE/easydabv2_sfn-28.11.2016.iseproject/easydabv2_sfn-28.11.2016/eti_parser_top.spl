@@ -1,0 +1,26 @@
+[Inputs]
+M_AXIS_TREADY
+M_TIST_AXIS_TREADY
+S_AXIS_TVALID
+aresetn
+aclk
+=stc_buff_V_Din_A[7:0]=
+=S_AXIS_TDATA[7:0]=
+[Outputs]
+stc_buff_V_Clk_A
+stc_buff_V_Rst_A
+stc_buff_V_EN_A
+M_AXIS_TVALID
+M_TIST_AXIS_TVALID
+S_AXIS_TREADY
+out_aresetn
+=stc_buff_V_WEN_A[0:0]=
+=stc_buff_V_Addr_A[31:0]=
+=stc_buff_V_Dout_A[7:0]=
+=M_AXIS_TDATA[7:0]=
+=M_AXIS_TLAST[0:0]=
+=M_TIST_AXIS_TDATA[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel eti_parser_top
+

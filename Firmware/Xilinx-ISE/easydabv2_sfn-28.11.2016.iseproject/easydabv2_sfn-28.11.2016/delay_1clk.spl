@@ -1,0 +1,10 @@
+[Inputs]
+clk
+aresetn
+[Outputs]
+we
+we_done
+[BiDir]
+[ATTRIBUTES]
+VeriModel delay_1clk
+

@@ -1,0 +1,7 @@
+[Inputs]
+[Outputs]
+=cval[39:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel constFFT
+

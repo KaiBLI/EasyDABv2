@@ -1,0 +1,8 @@
+[Inputs]
+=din[35:0]=
+[Outputs]
+=dout[39:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel bus_36_to_40
+

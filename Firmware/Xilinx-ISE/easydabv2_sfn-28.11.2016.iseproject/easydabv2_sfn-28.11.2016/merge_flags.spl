@@ -1,0 +1,10 @@
+[Inputs]
+gps_flags0
+=dab_flags[3:0]=
+=gps_flags[2:0]=
+[Outputs]
+=out_flags[7:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel merge_flags
+

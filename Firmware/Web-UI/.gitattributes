@@ -1,0 +1,4 @@
+# Files the board serves byte for byte (CRLF HTTP headers, 0x00 terminators):
+# never convert line endings.
+src/device/** -text
+dist/** -text

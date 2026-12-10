@@ -1,0 +1,236 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.7
+//  \   \         Application : sch2hdl
+//  /   /         Filename : spi_fifo_wrapper.vf
+// /___/   /\     Timestamp : 05/18/2016 22:12:15
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/dab_prep_s6/dab_prep/solution1/impl/pcores/dab_prep_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/timeinterleave_s6/timeinterleave/solution1/impl/pcores/timeinterleave_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/dab_bytework_s6/dab_bytework/solution1/impl/pcores/dab_bytework_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/custom_core_dir/axi_fifo_spi_s6/axi_fifo_spi/solution1/impl/pcores/axi_fifo_spi_top_v1_00_a/netlist -sympath /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/ipcore_dir -intstyle ise -family spartan6 -verilog /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/spi_fifo_wrapper.vf -w /home/tipok/xilinx_dab/easydabv2.8_SFN_2048to6144/spi_fifo_wrapper.sch
+//Design Name: spi_fifo_wrapper
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 100 ps / 10 ps
+
+module FJKC_HXILINX_spi_fifo_wrapper(Q, C, CLR, J, K);
+   
+   output             Q;
+
+   input 	      C;	
+   input 	      CLR;	
+   input              J;
+   input              K;
+   
+   parameter INIT = 1'b0;
+   reg                Q = INIT;
+
+
+   always @(posedge C or posedge CLR)
+     begin
+	if (CLR)
+	  Q <= 1'b0;
+	else
+        begin
+           if(!J)
+           begin
+              if(K)
+              Q <= 1'b0;
+           end
+           else
+           begin
+              if(!K)
+              Q <= 1'b1;
+              else 
+              Q <= !Q;
+           end
+        end
+     end
+   
+endmodule
+`timescale 1ns / 1ps
+
+module spi_fifo_wrapper(aclk, 
+                        alt_spiram_miso, 
+                        alt_spiram_sw, 
+                        delay_resetn, 
+                        disable_sfn, 
+                        disable_spi, 
+                        main_reset, 
+                        m_read, 
+                        spiram_miso, 
+                        s_data, 
+                        s_write, 
+                        alt_spiram_ce_n, 
+                        alt_spiram_mosi, 
+                        alt_spiram_sclk, 
+                        clear_data_n_cpu, 
+                        fillness, 
+                        m_data, 
+                        m_empty_n, 
+                        spiram_ce_n, 
+                        spiram_mosi, 
+                        spiram_sclk, 
+                        s_full_n, 
+                        clear_data_n);
+
+    input aclk;
+    input alt_spiram_miso;
+    input alt_spiram_sw;
+    input delay_resetn;
+    input disable_sfn;
+    input disable_spi;
+    input main_reset;
+    input m_read;
+    input spiram_miso;
+    input [7:0] s_data;
+    input s_write;
+   output [1:0] alt_spiram_ce_n;
+   output alt_spiram_mosi;
+   output alt_spiram_sclk;
+   output clear_data_n_cpu;
+   output [7:0] fillness;
+   output [7:0] m_data;
+   output m_empty_n;
+   output spiram_ce_n;
+   output spiram_mosi;
+   output spiram_sclk;
+   output s_full_n;
+    inout clear_data_n;
+   
+   wire [7:0] XLXN_1570;
+   wire XLXN_1575;
+   wire XLXN_1576;
+   wire XLXN_1577;
+   wire XLXN_1582;
+   wire XLXN_1583;
+   wire XLXN_1590;
+   wire XLXN_1591;
+   wire XLXN_1593;
+   wire XLXN_1596;
+   wire XLXN_1700;
+   wire XLXN_1702;
+   wire XLXN_1717;
+   wire [7:0] XLXN_1718;
+   wire [7:0] XLXN_1722;
+   wire XLXN_1723;
+   wire XLXN_1724;
+   wire XLXN_1725;
+   wire XLXN_1726;
+   wire XLXN_1729;
+   wire [7:0] XLXN_1732;
+   wire XLXN_1733;
+   wire XLXN_1734;
+   wire XLXN_1737;
+   wire XLXN_1738;
+   wire XLXN_1739;
+   wire XLXN_1740;
+   wire alt_spiram_mosi_DUMMY;
+   wire [1:0] alt_spiram_ce_n_DUMMY;
+   wire alt_spiram_sclk_DUMMY;
+   
+   assign XLXN_1575 = 1;
+   assign XLXN_1576 = 1;
+   assign XLXN_1590 = 0;
+   assign XLXN_1717 = 0;
+   assign alt_spiram_ce_n[1:0] = alt_spiram_ce_n_DUMMY[1:0];
+   assign alt_spiram_mosi = alt_spiram_mosi_DUMMY;
+   assign alt_spiram_sclk = alt_spiram_sclk_DUMMY;
+   (* HU_SET = "XLXI_402_2" *) 
+   FJKC_HXILINX_spi_fifo_wrapper  XLXI_402 (.C(aclk), 
+                                           .CLR(XLXN_1717), 
+                                           .J(XLXN_1575), 
+                                           .K(XLXN_1576), 
+                                           .Q(XLXN_1577));
+   split2x1  XLXI_406 (.in_data(alt_spiram_ce_n_DUMMY[1:0]), 
+                      .d0(spiram_ce_n), 
+                      .d1(XLXN_1593));
+   (* HU_SET = "XLXI_407_3" *) 
+   FJKC_HXILINX_spi_fifo_wrapper  XLXI_407 (.C(aclk), 
+                                           .CLR(main_reset), 
+                                           .J(XLXN_1591), 
+                                           .K(XLXN_1590), 
+                                           .Q(XLXN_1583));
+   (* IOSTANDARD = "DEFAULT" *) (* SLEW = "SLOW" *) (* DRIVE = "12" *) (* 
+         IBUF_DELAY_VALUE = "0" *) (* IFD_DELAY_VALUE = "AUTO" *) 
+   IOBUF  XLXI_408 (.I(XLXN_1593), 
+                   .T(XLXN_1582), 
+                   .O(clear_data_n_cpu), 
+                   .IO(clear_data_n));
+   INV  XLXI_409 (.I(XLXN_1583), 
+                 .O(XLXN_1582));
+   INV  XLXI_410 (.I(XLXN_1593), 
+                 .O(XLXN_1591));
+   MUXCY  XLXI_412 (.CI(spiram_miso), 
+                   .DI(alt_spiram_miso), 
+                   .S(alt_spiram_sw), 
+                   .O(XLXN_1596));
+   BUF  XLXI_413 (.I(alt_spiram_mosi_DUMMY), 
+                 .O(spiram_mosi));
+   BUF  XLXI_414 (.I(alt_spiram_sclk_DUMMY), 
+                 .O(spiram_sclk));
+   axi_fifo_spi_top  XLXI_430 (.aclk(aclk), 
+                              .aresetn(delay_resetn), 
+                              .disable_sfn(disable_sfn), 
+                              .disable_spi(disable_spi), 
+                              .inbuff_empty(XLXN_1734), 
+                              .input_V_V_dout(XLXN_1732[7:0]), 
+                              .input_V_V_empty_n(XLXN_1738), 
+                              .outbuff_full(XLXN_1726), 
+                              .output_V_V_full_n(XLXN_1724), 
+                              .spi_di_V(XLXN_1570[7:0]), 
+                              .tx_done(XLXN_1702), 
+                              .fillness_V(fillness[7:0]), 
+                              .input_V_V_read(XLXN_1733), 
+                              .output_V_V_din(XLXN_1722[7:0]), 
+                              .output_V_V_write(XLXN_1723), 
+                              .spi_ce_n_V(alt_spiram_ce_n_DUMMY[1:0]), 
+                              .spi_do_V(XLXN_1718[7:0]), 
+                              .tx_start(XLXN_1700));
+   INV  XLXI_432 (.I(delay_resetn), 
+                 .O(XLXN_1737));
+   INV  XLXI_433 (.I(XLXN_1725), 
+                 .O(XLXN_1724));
+   fifo_in_add  XLXI_434 (.clk(aclk), 
+                         .din(s_data[7:0]), 
+                         .rd_en(XLXN_1733), 
+                         .rst(XLXN_1737), 
+                         .wr_en(s_write), 
+                         .dout(XLXN_1732[7:0]), 
+                         .empty(XLXN_1739), 
+                         .full(XLXN_1729), 
+                         .prog_empty(XLXN_1734), 
+                         .valid());
+   INV  XLXI_435 (.I(XLXN_1729), 
+                 .O(s_full_n));
+   INV  XLXI_436 (.I(XLXN_1739), 
+                 .O(XLXN_1738));
+   fifo_in  XLXI_437 (.clk(aclk), 
+                     .din(XLXN_1722[7:0]), 
+                     .rd_en(m_read), 
+                     .rst(XLXN_1737), 
+                     .wr_en(XLXN_1723), 
+                     .dout(m_data[7:0]), 
+                     .empty(XLXN_1740), 
+                     .full(XLXN_1725), 
+                     .prog_full(XLXN_1726), 
+                     .valid());
+   INV  XLXI_438 (.I(XLXN_1740), 
+                 .O(m_empty_n));
+   SPI_Master_sram  XLXI_440 (.clk(XLXN_1577), 
+                             .MISO(XLXN_1596), 
+                             .rst_n(delay_resetn), 
+                             .TX_Data(XLXN_1718[7:0]), 
+                             .TX_Start(XLXN_1700), 
+                             .MOSI(alt_spiram_mosi_DUMMY), 
+                             .RX_Data(XLXN_1570[7:0]), 
+                             .SCLK(alt_spiram_sclk_DUMMY), 
+                             .TX_Done(XLXN_1702));
+endmodule

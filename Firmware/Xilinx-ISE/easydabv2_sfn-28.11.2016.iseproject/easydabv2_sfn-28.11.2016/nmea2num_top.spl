@@ -1,0 +1,14 @@
+[Inputs]
+S_AXIS_TVALID
+aresetn
+aclk
+=S_AXIS_TDATA[7:0]=
+[Outputs]
+S_AXIS_TREADY
+time_out_vld
+osc_is_ok
+=time_out_V[31:0]=
+[BiDir]
+[ATTRIBUTES]
+VeriModel nmea2num_top
+
