@@ -1,3 +1,4 @@
 mock_flash.bin
 mock_flash.tmp
 __pycache__/
+backups/

@@ -2,6 +2,8 @@
 
 A redesigned management page for the EasyDABv2 board (SFN firmware 28.11.2016), styled after [ODCC](https://github.com/KaiBLI/ODCC). There's also a mock board for developing and testing it without real hardware. Only Python 3 is needed, with no extra packages.
 
+**Broken pages on a board?** Run `python upload_web.py <board> --rollback`, or `--original-ui`. See [Rolling back broken web pages](#rolling-back-broken-web-pages).
+
 ```
 python build.py          # pack src/ into dist/ (or: python build.py --watch)
 python mock_device.py    # serve dist/ at http://127.0.0.1:8080/  (admin / admin)
@@ -32,6 +34,8 @@ The mock reloads `dist/` whenever it changes. With `build.py --watch` running in
 | `src/device/` | Unchanged board files: HTTP header blobs, 401 page, backup-firmware page. |
 | `build.py` | Packs `src/` into `dist/` and enforces the board's limits. |
 | `mock_device.py` | The mock board. |
+| `upload_web.py` | Writes the UI to a real board (see below). |
+| `board_layout.py` | Flash addresses and slot packing, shared by the mock and the uploader. |
 
 ## Board limits that `build.py` enforces
 
@@ -56,7 +60,59 @@ The exact sizes print on every build.
 
 ## Deploying to a board
 
-**Not yet:** `update_web.sh` only knows the original UI's four files and their addresses. The new layout needs an upload tool that writes all seven slots plus the header blob at `0x06FF00`. Until that exists, use the mock.
+> **Not yet tried on real hardware.** It has been tested against the mock only, including the board's real timing (`--realistic`). The first time, try it on a board you can reach over JTAG.
+
+The new page uses the board's existing HTTP protocol, so it runs on the stock firmware and doesn't need the 2K ROM build.
+
+```sh
+python build.py
+python upload_web.py 192.168.1.2 --password <board password>   # or set EASYDAB_PASSWORD
+```
+
+What it does:
+
+1. Checks that the board answers and the login works.
+2. Saves the board's current 64 KB web sector to `backups/web-sector-<board>-<time>.bin`.
+3. Stops the ETI input. **The transmitter goes off air** for the upload, which takes about 1½ minutes.
+4. Erases the web sector, writes every slot (the `0x06FF00` header blob first), then reads everything back and compares it. If anything differs, it erases and writes once more.
+5. Puts the ETI input back in the mode it was in (server or client).
+
+It only ever writes to the web sector (`0x060000`–`0x06FFFF`). Settings (`0x070000`) and both bitstreams are never touched, so the worst case is a board with broken web pages that still transmits.
+
+| Option | Effect |
+|---|---|
+| `--dry-run` | Show what would be written and check the login. Changes nothing. |
+| `--rollback` | Undo the last upload: restore this board's newest sound backup. |
+| `--original-ui` | Upload Sergiy's original UI instead (from the SFN project). |
+| `--restore FILE` | Write a saved backup back, byte for byte. |
+| `--ui-dir DIR` | Upload another built UI folder. |
+| `--user`, `--password` | Login (defaults `admin` / `$EASYDAB_PASSWORD` or `admin`). |
+| `--no-backup`, `--yes` | Skip the backup / the confirmation prompt. |
+
+## Rolling back broken web pages
+
+Broken pages don't stop the board transmitting or answering the uploader. The uploader talks to the board's built-in commands, not to the pages, so it works even if the web sector is completely erased. To recover, use one of these, easiest first:
+
+```sh
+python upload_web.py 192.168.1.2 --rollback       # undo the last upload
+python upload_web.py 192.168.1.2 --original-ui    # Sergiy's original pages; needs no backup
+python upload_web.py 192.168.1.2 --restore backups/web-sector-192.168.1.2-20261209-214604.bin
+```
+
+- **`--rollback`** restores the newest backup for that board address from `backups/`. Every upload saves one first. Running it twice gives the same result.
+- **`--original-ui`** always works from this repo, so use it when there is no backup (another computer, or a new board).
+- **`--restore FILE`** picks a specific backup.
+
+How backups are named and chosen:
+
+- A backup's name holds the board address and time. `--rollback` matches the address exactly as you typed it, so use the same form (`192.168.1.2`, not a hostname).
+- If the board's pages were already broken when the backup was taken (for example, re-running after an interrupted upload), the file is saved with a `-damaged` suffix. `--rollback` never picks it.
+- Backups taken during a rollback get a `-before-rollback` suffix and are also skipped. That's why `--rollback` doesn't swing back to the pages you just undid.
+- `backups/` is in `.gitignore`, so the files exist only on the computer that did the upload. Keep the one from your first upload to each board: it holds that board's factory pages.
+
+When an upload fails, or after a successful one, the tool prints the exact rollback command for that board. If an upload is interrupted, running the same command again is also safe, because it always starts with a fresh erase.
+
+Don't use the old `update_web.sh` to recover. It knows only the original UI's four files, and it also writes the backup bitstream at `0x000000` if it doesn't find it on the board.
 
 ## Mock board options
 
