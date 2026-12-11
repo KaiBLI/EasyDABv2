@@ -16,6 +16,7 @@ The mock reloads `dist/` whenever it changes. With `build.py --watch` running in
 - **Overview:** live status every 3 seconds (On air / Not broadcasting / RF off / Unreachable, using ODCC's terms), the ETI input state, the RF frontend, GPS lock, a gauge and a 3-minute history of buffer fullness, and signal-health tiles (iFFT, FIR, GPS, SPI SRAM). There are buttons to start or stop the ETI input, turn RF on or off, and restart the board.
 - **ETI input, RF output, Processing, Network, Security:** these pages hold the same settings as the original UI, with inline checks on each field. The RF page adds a Band III channel picker using the same table as ODCC, and "Apply now" for the transmit power.
 - **Unsaved changes:** changed fields and pages are marked, and a bar offers Discard or Save to board. Saving asks for confirmation and lists what changed. It then stops the ETI input, erases and writes the settings, **reads them back to check them**, and offers a restart. When the IP address changes, the page links to the new one.
+- **Help:** explains the iFFT and FIR filter health tiles in plain words: what each stage does, what overflow and clipping mean, why the "right now" state is almost never seen, and what clears the "earlier" warnings. The Overview's Signal health card links to it.
 - **System:** reload the settings, load factory defaults (your network address and login are kept), download a backup of the settings or restore one, and restart.
 - **Compatibility:** the board's protocol and the settings' byte layout are unchanged, so ODCC, ha-dabtx and the old shell scripts keep working. The new page also fixes a bug in the original UI: it showed a "Bad conn mode" alert after saving with ETI set to Off.
 
@@ -31,6 +32,7 @@ The mock reloads `dist/` whenever it changes. With `build.py --watch` running in
 | `src/settings.js` | Settings pages, built from one field list. |
 | `src/save.js` | Validation, change tracking, saving. |
 | `src/system.js` | System page, navigation, start-up. |
+| `src/help.js` | Help page: what the iFFT and FIR filter health tiles mean. |
 | `src/device/` | Unchanged board files: HTTP header blobs, 401 page, backup-firmware page. |
 | `build.py` | Packs `src/` into `dist/` and enforces the board's limits. |
 | `mock_device.py` | The mock board. |
@@ -47,14 +49,14 @@ Current layout:
 
 | Slot | File | Packed size (of 8,000 bytes) |
 |---|---|---|
-| `0x060000` | `index.html` (with the frame styles) | ~6.7 KB |
-| `0x062000` | `style.css` | ~6.7 KB |
+| `0x060000` | `index.html` (with the frame styles) | ~6.9 KB |
+| `0x062000` | `style.css` | ~6.8 KB |
 | `0x064000` | `core.js` | ~7.1 KB |
 | `0x066000` | `status.js` | ~5.8 KB |
 | `0x068000` | `settings.js` | ~6.4 KB |
 | `0x06A000` | `save.js` | ~4.4 KB |
 | `0x06C000` | `system.js` | ~5.4 KB |
-| `0x06E000` | free, 7,679 bytes | |
+| `0x06E000` | `help.js` | ~4.8 KB |
 
 The exact sizes print on every build.
 

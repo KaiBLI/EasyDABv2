@@ -43,6 +43,8 @@
 .health div { background: #08141e; border: 1px solid var(--ln2); border-radius: 9px; padding: 11px; }
 .health span { display: block; color: var(--mu); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
 .health b { display: block; margin-top: 3px; }
+.hl { color: var(--or); font-size: 12px; font-weight: 700; text-decoration: none; }
+.hl:hover { text-decoration: underline; }
 
 /* Buttons */
 .btn { border: 0; border-radius: 7px; color: #fff; font: inherit; font-weight: 800; padding: 10px 14px; cursor: pointer; background: var(--or); }

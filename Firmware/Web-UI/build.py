@@ -41,6 +41,7 @@ MANIFEST = [
     ("settings.js", 0x068000),
     ("save.js", 0x06A000),
     ("system.js", 0x06C000),
+    ("help.js", 0x06E000),      # last slot: ends at 0x06FE00, where the 401 page starts
 ]
 INLINE_CSS = "shell.css"        # put into index.html's <style>/*SHELL*/</style>
 DEVICE_FILES = ["headers_200_bin", "headers_200_html", "headers_200_js", "headers_200_css",
